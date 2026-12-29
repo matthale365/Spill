@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-:root{--bg:#14121d;--ink:#fff;--board:#08070d;--tile:#262338;--ok:#5fe39a;--panel:color-mix(in srgb,var(--ink) 10%,var(--bg));--soft:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+:root{--bg:#14121d;--ink:#fff;--board:#08070d;--tile:#262338;--ok:#5fe39a;--star:#ffd23f;--panel:color-mix(in srgb,var(--ink) 10%,var(--bg));--soft:color-mix(in srgb,var(--ink) 72%,var(--bg))}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overscroll-behavior:none}@supports(height:100dvh){html,body{height:100dvh}}
 body{margin:0;color:var(--ink);font:600 17px/1.4 Nunito,"Avenir Next",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;font-weight:800;color:inherit;border:0;border-radius:14px;min-height:48px;padding:0 12px;background:var(--panel);cursor:pointer;touch-action:manipulation}
@@ -25,7 +25,7 @@ button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(-
 .roll{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -14px;padding:0 14px 20px;min-height:0}
 .roll h3{font-size:18px;margin:18px 0 8px}.roll h3:first-child{margin-top:2px}
 svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
-#wash{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.13;pointer-events:none}html{background:var(--bg)}
+#wash{position:fixed;inset:-70px;width:calc(100% + 140px);height:calc(100% + 140px);z-index:-1;opacity:.34;pointer-events:none;filter:blur(30px);transform:translateZ(0)}html{background:var(--bg)}
 </style></head><body>
 <style>
 #home{justify-content:center;gap:12px;text-align:center}#home h1{margin:0;font-size:clamp(64px,22vw,104px);font-weight:900;line-height:1;letter-spacing:-.02em;display:flex;justify-content:center;gap:.05em}
@@ -45,30 +45,32 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .ok{color:var(--ok)}
 #levels .top h2{font-size:27px}#count{font-weight:800;font-size:18px;padding-right:4px}
 #pages{flex:1;min-height:0;margin:0 -14px;padding:0 14px;scroll-padding:0 14px;display:flex;gap:26px;align-items:center;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#pages::-webkit-scrollbar{display:none}
-.page{flex:0 0 min(86%,56vh);scroll-snap-align:start}.page:last-child{scroll-snap-align:end}.page h3{margin:0 0 14px;font-size:22px;font-weight:800}
+.page{flex:0 0 min(76%,48vh);scroll-snap-align:start}.page:last-child{scroll-snap-align:end}.page h3{margin:0 0 14px;font-size:22px;font-weight:800}
 .page div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.page button{aspect-ratio:1;min-height:0;padding:0;border-radius:26%;position:relative;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--c) 30%,var(--bg));color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,var(--bg))}
-.page .on{background:var(--c);color:var(--n);box-shadow:none}.page .i{position:absolute;inset:0;margin:auto;font-size:min(13vw,54px);color:var(--m)}.page b{position:relative}
+.page button{aspect-ratio:1;min-height:0;padding:0;border-radius:15%;position:relative;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--c) 30%,var(--bg));color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,var(--bg))}
+.page .on{background:var(--c);color:var(--n);box-shadow:none}.page .i{position:absolute;inset:0;margin:auto;font-size:min(11vw,46px);color:var(--m)}.page b{position:relative}
 .page .now{outline:3px solid var(--ink);outline-offset:2px}
 .page .no{opacity:.5}.page .no .i{font-size:min(7vw,30px);color:var(--ink);opacity:.5}.page .no b{display:none}
 #dots{display:flex;justify-content:center;flex:none}#dots button{background:none;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}#dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.35}#dots [aria-current=true]::before{opacity:1}
 </style>
-<section class="scr" id="packs" hidden><div class="top"><button data-go="home" aria-label="Back">‹</button><h2>Choose a pack</h2></div><div class="roll" id="packlist"></div></section>
-<section class="scr" id="levels" hidden><div class="top"><button data-go="packs" aria-label="Back to packs">‹</button><h2 id="packname"></h2><span id="count"></span></div><div id="pages"></div><div id="dots"><button data-page="0" aria-label="Levels 1 to 25"></button><button data-page="1" aria-label="Levels 26 to 50"></button></div></section>
+<section class="scr" id="packs" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Choose a pack</h2></div><div class="roll" id="packlist"></div></section>
+<section class="scr" id="levels" hidden><div class="top"><button data-go="packs" aria-label="Back to packs" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2 id="packname"></h2><span id="count"></span></div><div id="pages"></div><div id="dots"><button data-page="0" aria-label="Levels 1 to 25"></button><button data-page="1" aria-label="Levels 26 to 50"></button></div></section>
 <style>
-#play .top h2{text-align:center;font-size:21px}#stat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:14px;color:var(--soft);line-height:1.2;flex:none}#stat b{display:block;font-size:19px;color:var(--ink)}
+.ic,.top .ic{width:50px;height:50px;min-width:50px;min-height:50px;padding:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 3px currentColor;display:grid;place-items:center;flex:none}.ic .g{width:28px;height:28px;display:block}
+#ltitle{display:flex;align-items:baseline;gap:9px;font-size:28px;white-space:nowrap;overflow:hidden}#ltitle small{font-size:19px;font-weight:700;color:var(--soft);overflow:hidden;text-overflow:ellipsis}#ltitle .i{flex:none;font-size:24px;align-self:center}
+#stat{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;width:100%;font-size:min(3.900vw,17px);font-weight:700;line-height:1.2;padding:0 4px 8px;flex:none;white-space:nowrap}#stat span:last-child{text-align:right}#stat i{font-style:normal;margin-left:.6em}
 #say{margin:0;min-height:2.8em;text-align:center;font-size:15px;line-height:1.4;flex:none}
-#stage{flex:1;min-height:0;position:relative;touch-action:none}#stage>svg{position:absolute;inset:0;width:100%;height:100%}
-#bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:none;min-height:56px}#bar button{min-height:56px}
+#stage{flex:1;min-height:0;position:relative;touch-action:none;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center}#sv{flex:none;width:min(100cqw,(100cqh - 30px)*var(--r,1));aspect-ratio:var(--r,1)}
+#bar{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:min(3.600vw,18px);align-items:center;flex:none}#bar .ic{width:min(14vw,56px);height:min(14vw,56px)}#bar .ic .g{width:56%;height:56%}#undo{grid-column:1}#prev{grid-column:2}#reset{grid-column:3}#nxt{grid-column:4}#hint{grid-column:5;justify-self:end;color:var(--star)}#hint[hidden]{display:none}
 #bar.off{visibility:hidden}
 #won{position:absolute;inset:0;display:grid;place-items:center;z-index:2;animation:fade .2s both}#won[hidden]{display:none}@keyframes fade{from{opacity:0}}
 #won>div{width:min(310px,92%);background:var(--bg);border:4px solid var(--c);border-radius:26px;padding:24px 20px 20px;text-align:center;box-shadow:0 14px 50px #000a;animation:up .35s cubic-bezier(.2,1.500,.5,1) both}@keyframes up{from{transform:scale(.7)}}
 #won b{display:block;font-size:42px;line-height:1.05;font-weight:900;color:var(--t)}#won p{margin:8px 0 18px;font-size:19px}#won button{width:100%;min-height:58px;font-size:21px}#won #replay{min-height:50px;margin-top:10px;font-size:19px}
 .hop{animation:hop .5s both;transform-box:fill-box;transform-origin:center}@keyframes hop{40%{transform:scale(1.07)}}
 </style>
-<section class="scr" id="play" hidden><div class="top"><button data-go="levels" aria-label="Back to levels">‹</button><h2 id="ltitle"></h2><button id="prev" aria-label="Previous level">←</button><button id="nxt" aria-label="Next level">→</button></div>
-<div id="stat"></div><div id="stage"><svg id="sv" role="img" aria-label="Paint board"></svg><div id="won" role="dialog" aria-labelledby="cheer" hidden><div><b id="cheer"></b><p id="took"></p><button class="main" id="next"></button><button id="replay">Replay</button></div></div></div><p id="say" aria-live="polite"></p>
-<div id="bar"><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button></div>
+<section class="scr" id="play" hidden><div class="top"><button data-go="levels" aria-label="Back to levels" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2 id="ltitle"></h2><button data-go="set" aria-label="Settings" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.800"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.640 5.640l1.700 1.700M16.660 16.660l1.700 1.700M5.640 18.360l1.700-1.700M16.660 7.340l1.700-1.700"/></g></svg></button></div>
+<div id="stage"><div id="stat"></div><svg id="sv" role="img" aria-label="Paint board"></svg><div id="won" role="dialog" aria-labelledby="cheer" hidden><div><b id="cheer"></b><p id="took"></p><button class="main" id="next"></button><button id="replay">Replay</button></div></div></div><p id="say" aria-live="polite"></p>
+<div id="bar"><button id="undo" aria-label="Undo" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 14L4 9.500 8.500 5M4.500 9.500H14a5 5 0 0 1 0 10h-3"/></g></svg></button><button id="prev" aria-label="Previous level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><button id="reset" aria-label="Reset" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12.500a7.500 7.500 0 1 1-2.300-6M19 3v4.500h-4.500"/></g></svg></button><button id="nxt" aria-label="Next level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13.500M12.500 5.500L19 12l-6.500 6.500"/></g></svg></button><button id="hint" aria-label="Hint" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 18.200h5M10.500 21.300h3M12 3a6 6 0 0 0-3.500 10.900c.7.6 1 1.200 1 2h5c0-.8.3-1.400 1-2A6 6 0 0 0 12 3z"/></g></svg></button></div>
 </section>
 <style>
 .demo{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 16px}.demo b{display:block;font-size:19px;line-height:1.2}.demo p{margin:3px 0 0;color:var(--soft)}.demo .i{font-size:64px;margin:auto;display:block}
@@ -81,8 +83,8 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.big span{display:block;text-align:center;font-size:15px;margin-top:3px}
 .note{color:var(--soft);font-size:15px;margin:8px 0 0}
 </style>
-<section class="scr" id="how" hidden><div class="top"><button data-go="home" aria-label="Back">‹</button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
-<section class="scr" id="set" hidden><div class="top"><button data-go="home" aria-label="Back">‹</button><h2>Settings</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="opts"></div></section>
+<section class="scr" id="how" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
+<section class="scr" id="set" hidden><div class="top"><button id="setback" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Settings</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="opts"></div></section>
 <script>
 // Every pack: size, then 50 levels, two letters a cup.
 const PACKS = [
@@ -184,7 +186,7 @@ const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) 
 const onto = h => lum(h) > .22 ? '#1b1730' : '#ffffff';
 function dress() {
   const s = document.documentElement.style, ink = onto(opt.bg), light = ink !== '#ffffff';
-  s.setProperty('--bg', opt.bg); s.setProperty('--ink', ink); s.setProperty('--board', opt.board); s.setProperty('--tile', opt.tile); s.setProperty('--on', onto(opt.board)); s.setProperty('--ok', light ? '#12813f' : '#5fe39a');
+  s.setProperty('--bg', opt.bg); s.setProperty('--ink', ink); s.setProperty('--board', opt.board); s.setProperty('--tile', opt.tile); s.setProperty('--on', onto(opt.board)); s.setProperty('--star', light ? '#c07400' : '#ffd23f'); s.setProperty('--ok', light ? '#12813f' : '#5fe39a');
   document.body.style.colorScheme = light ? 'light' : 'dark';
   $('logo').innerHTML = [...'Spill'].map((c, i) => `<span style="color:${readable(opt.paint[[0, 3, 2, 1, 4][i]])}">${c}</span>`).join('');
   document.querySelector('meta[name=theme-color]').content = opt.bg;
@@ -222,13 +224,13 @@ function tint(L) {
 const DEMO = tint({ W: 4, H: 4, k: Array(16).fill('.'), cups: [{ at: 0, n: 3 }, { at: 3, n: 4 }, { at: 14, n: 3 }, { at: 8, n: 2 }, { at: 5, n: 2 }] });
 
 /* drawing */
-const rad = s => .27 * s, wide = L => opt.lane === 'slim' ? 26 : L.hex ? 46 : 54;
+const rad = s => .17 * s, wide = L => opt.lane === 'slim' ? 26 : L.hex ? 46 : 54;
 const pos = (L, i) => { const r = Math.floor(i / L.W), c = i % L.W; return L.hex ? [(c + .5 + (r % 2) / 2) * Z, (r * .866 + .577) * Z] : [(c + .5) * Z, (r + .5) * Z]; };
 const hexAt = (x, y, R, fill) => `<path d="M${[0, 1, 2, 3, 4, 5].map(a => (x + R * Math.sin(a * Math.PI / 3)).toFixed(1) + ' ' + (y - R * Math.cos(a * Math.PI / 3)).toFixed(1)).join('L')}z" fill="${fill}" stroke="${fill}" stroke-width="5" stroke-linejoin="round"/>`;
 function floorOf(L) {
   const { W, H, k } = L, each = f => k.map((c, i) => c === ' ' ? '' : f(...pos(L, i), c, i)).join(''); let s = '';
   if (L.hex) return each((x, y) => hexAt(x, y, 38, opt.board)) + each((x, y) => hexAt(x, y, 28, opt.tile));
-  if (k.includes(' ')) s += each((x, y) => `<rect x="${x - 36}" y="${y - 36}" width="72" height="72" rx="14" fill="${opt.board}"/>`);
+  if (k.includes(' ')) s += each((x, y) => `<rect x="${x - 36}" y="${y - 36}" width="72" height="72" rx="10" fill="${opt.board}"/>`);
   else s += `<rect x="-7" y="-7" width="${W * Z + 14}" height="${H * Z + 14}" rx="${rad(40) + 9}" fill="${opt.board}"/>`;
   if (L.warp) { let a = ''; for (let c = 0; c < W; c++) { const x = c * Z + 30; a += `M${x - 9} -13l9 -9l9 9zM${x - 9} ${H * Z + 13}l9 9l9 -9z`; } for (let c = 0; c < H; c++) { const y = c * Z + 30; a += `M-13 ${y - 9}l-9 9l9 9zM${W * Z + 13} ${y - 9}l9 9l-9 9z`; } s += `<path d="${a}" fill="${onto(opt.bg)}" opacity=".6"/>`; }
   return s + each((x, y, c) => c === '+' ? `<rect x="${x - 19}" y="${y - 30}" width="38" height="60" fill="${opt.tile}"/><rect x="${x - 30}" y="${y - 17}" width="60" height="34" fill="${opt.board}"/><rect x="${x - 30}" y="${y - 14}" width="60" height="28" fill="${opt.tile}"/><path d="M${x - 30} ${y - 16}h60m-60 32h60" stroke="${onto(opt.tile)}" stroke-width="3" opacity=".75"/>` : `<rect x="${x - 27}" y="${y - 27}" width="54" height="54" rx="${rad(48)}" fill="${opt.tile}"/>`);
@@ -293,11 +295,11 @@ let ac; function blip(f, d = .12, v = .08) {
 }
 
 /* screens */
-let screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
+let cameFrom = 'home', screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
 const tally = p => [...(prog[PACKS[p].id] || '')].filter(c => c > 0).length;
 const groups = [...new Set(PACKS.map(p => p.group))], hue = p => opt.paint[[2, 0, 3, 1, 4, 6, 5, 7, 8, 9, 2, 4, 0][groups.indexOf(PACKS[p].group)]];
 function show(s) {
-  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set']) $(x).hidden = x !== s; $('wash').style.opacity = s === 'play' ? 0 : '';
+  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set']) $(x).hidden = x !== s;
   if (s === 'home') {
     const t = PACKS.reduce((a, _, i) => a + tally(i), 0); $('total').textContent = t ? `${t} of ${PACKS.length * 50} completed` : `${PACKS.length} packs, ${PACKS.length * 50} levels`;
   }
@@ -311,12 +313,12 @@ function show(s) {
     const n = tally(pk), mine = cur?.id === PACKS[pk].id ? cur.i : -1, first = Array.from({ length: 50 }, (_, i) => i).find(i => !mark(pk, i)), here = mine >= 0 ? mine : first ?? 0;
     $('packname').innerHTML = `<span style="color:${legible(hue(pk))}">${label(pk)} Pack</span> ${n === 50 ? DONE : ''}`; $('count').textContent = `${n} / 50`;
     $('pages').innerHTML = [0, 1].map(g => { const at = opt.paint.indexOf(hue(pk)), col = g ? opt.paint[(at + 4) % 12] : hue(pk);
-      return `<section class="page" style="--c:${col};--n:${onto(col)};--m:${onto(col) === '#ffffff' ? '#0005' : '#fff8'}"><h3>${PACKS[pk].hard ? (g ? '26 to 50' : '1 to 25, one at a time') : g ? '26 to 50, harder' : '1 to 25, easier'}</h3><div>${Array.from({ length: 25 }, (_, j) => { const i = g * 25 + j, on = mark(pk, i), no = locked(pk, i); return `<button data-lv="${i}" ${no ? 'disabled' : ''} class="${on ? 'on' : no ? 'no' : ''}${i === here ? ' now' : ''}" aria-label="Level ${i + 1}${on ? ', completed' : no ? ', locked' : ''}">${on ? DONE : no ? LOCK : ''}<b>${i + 1}</b></button>`; }).join('')}</div></section>`; }).join('');
+      return `<section class="page" style="--c:${col};--n:${onto(col)};--m:${onto(col) === '#ffffff' ? '#0005' : '#fff8'}"><h3>${g ? '26-50' : '1-25'}</h3><div>${Array.from({ length: 25 }, (_, j) => { const i = g * 25 + j, on = mark(pk, i), no = locked(pk, i); return `<button data-lv="${i}" ${no ? 'disabled' : ''} class="${on ? 'on' : no ? 'no' : ''}${i === here ? ' now' : ''}" aria-label="Level ${i + 1}${on ? ', completed' : no ? ', locked' : ''}">${on ? DONE : no ? LOCK : ''}<b>${i + 1}</b></button>`; }).join('')}</div></section>`; }).join('');
     turn(here < 25 ? 0 : 1, true);
   }
   if (s === 'how') $('howto').innerHTML = HOW();
   if (s === 'set') settings();
-  if (s === 'play' && L) { build(); ui(); }
+  if (s === 'play' && L) { build(); ui(); if (won) $('won').hidden = false; }
 }
 // The two pages of levels swipe sideways; the dots and arrow keys turn them too
 function turn(g, now) { const p = $('pages'); p.scrollTo({ left: g ? p.scrollWidth : 0, behavior: now || calm ? 'instant' : 'smooth' }); lit(g); }
@@ -342,7 +344,7 @@ function open(p, i, back) {
 // Remembers the level in progress; once it is solved, the marker moves to the next one
 function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped } : lv < 49 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
 function build() {
-  $('sv').setAttribute('viewBox', frameOf(L)); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
+  const fr = frameOf(L).split(' '); $('sv').setAttribute('viewBox', frameOf(L)); $('sv').style.setProperty('--r', fr[2] / fr[3]); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
   els = L.cups.map(() => ['gv', 'gh', 'gc'].map(id => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); $(id).append(e); return e; })); vis.forEach(v => { v.stale = true; }); paint();
 }
 function paint() {
@@ -359,10 +361,10 @@ function paint() {
 const wake = () => { if (!raf && L) raf = requestAnimationFrame(paint); };
 function ui() {
   const m = mark(pk, lv), b = best[record()];
-  $('ltitle').innerHTML = `${label(pk)}<br>Level ${lv + 1} ${m ? DONE : ''}`;
-  $('stat').innerHTML = `<span><b>${order.length}/${pourable()}</b>poured</span><span><b>${moves}</b>moves</span><span><b>${b || '–'}</b>best</span><span><b>${Math.floor(filled() / total() * 100)}%</b>filled</span>`;
+  $('ltitle').innerHTML = `<span style="color:${legible(hue(pk))}">Level ${lv + 1}</span><small>${label(pk)}</small>${m ? DONE : ''}`;
+  $('stat').innerHTML = `<span>spills: ${order.length}/${pourable()}</span><span>moves: ${moves}<i>best: ${b || '–'}</i></span><span>spill: ${Math.floor(filled() / total() * 100)}%</span>`;
   $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? '∞ cups have no set number: 2 to 5 tiles.' : '');
-  $('undo').disabled = !prev; $('reset').disabled = !order.length; $('prev').disabled = !lv; $('nxt').disabled = lv === 49 || locked(pk, lv + 1); $('hint').hidden = !!PACKS[pk].hard; $('bar').style.gridTemplateColumns = PACKS[pk].hard ? '1fr 1fr' : ''; $('gr').innerHTML = topOf(L, taken(-1));
+  $('undo').disabled = !prev; $('reset').disabled = !order.length; $('prev').disabled = !lv; $('nxt').disabled = lv === 49 || locked(pk, lv + 1); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
   $('bar').classList.toggle('off', won); if (!won) $('won').hidden = true; wake();
 }
 const snap = () => { prev = { pick: pick.slice(), lens: lens.slice(), order: order.slice() }; };
@@ -442,7 +444,7 @@ $('hint').onclick = () => {
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < 49 ? open(pk, lv + 1) : show('packs');
 $('prev').onclick = () => open(pk, lv - 1); $('nxt').onclick = () => open(pk, lv + 1);
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.go) show(d.go); else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.page) turn(+d.page); else if (d.lv) open(pk, +d.lv, true); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (b.id === 'setback') show(cameFrom); else if (d.go) { if (d.go === 'set') cameFrom = screen; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.page) turn(+d.page); else if (d.lv) open(pk, +d.lv, true); });
 addEventListener('keydown', e => { if (screen === 'levels' && /^Arrow(Left|Right)$/.test(e.key)) turn(e.key === 'ArrowRight' ? 1 : 0); if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') show('levels'); });
 
 /* how to play and settings */
