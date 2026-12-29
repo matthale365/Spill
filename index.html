@@ -260,7 +260,9 @@ function laneOf(L, c, d, len, n) {
   }
   runs.forEach(u => { const [vx, vy] = V[u.d], a = Math.round(Math.atan2(vy, vx) * 180 / Math.PI), g = !L.hex && u.d % 2 === 0 ? 0 : 1; out[g] += `<rect x="${-w / 2}" y="${-w / 2}" width="${u.l * Z + w}" height="${w}" rx="${L.hex ? w / 2 : rad(w)}" fill="${p}" transform="translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) rotate(${a})"/>` + u.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${t}" opacity=".5"/>`).join(''); });
   const f = `fill="${t === '#ffffff' ? '#000' : '#fff'}" opacity=".4"`;
-  out[2] = (L.hex ? `<circle cx="${cx}" cy="${cy}" r="26" fill="${p}"/><circle cx="${cx}" cy="${cy}" r="20" ${f}/>` : `<rect x="${cx - 27}" y="${cy - 27}" width="54" height="54" rx="${rad(54)}" fill="${p}"/><rect x="${cx - 21}" y="${cy - 21}" width="42" height="42" rx="${rad(42)}" ${f}/>`) + `<text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="29" font-weight="900" fill="${t}">${c.q ? n > 1 && d >= 0 ? n : '?' : c.n}</text>`;
+  // A numbered cup is light with its length; a cup with no set number is dark with an infinity sign, poured or not
+  const plate = c.q ? 'fill="#17131f"' : f, cup = L.hex ? `<circle cx="${cx}" cy="${cy}" r="26" fill="${p}"/><circle cx="${cx}" cy="${cy}" r="21" ${plate}/>` : `<rect x="${cx - 27}" y="${cy - 27}" width="54" height="54" rx="${rad(54)}" fill="${p}"/><rect x="${cx - 21}" y="${cy - 21}" width="42" height="42" rx="${rad(42)}" ${plate}/>`;
+  out[2] = cup + (c.q ? `<path transform="translate(${cx} ${cy})" d="M0 0C-4 -7 -14 -9 -14 0S-4 7 0 0S14 -9 14 0S4 7 0 0z" fill="none" stroke="#fff" stroke-width="4.500" stroke-linejoin="round"/>` : `<text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="29" font-weight="900" fill="${t}">${c.n}</text>`);
   return out;
 }
 const frameOf = L => { if (L.hex) { const p = L.k.map((c, i) => c === ' ' ? null : pos(L, i)).filter(Boolean), x = p.map(a => a[0]), y = p.map(a => a[1]), a = Math.min(...x) - 40, b = Math.min(...y) - 45; return `${a} ${b} ${Math.max(...x) + 40 - a} ${Math.max(...y) + 45 - b}`; } const m = L.warp ? 24 : 9; return `${-m} ${-m} ${L.W * Z + 2 * m} ${L.H * Z + 2 * m}`; };
@@ -359,7 +361,7 @@ function ui() {
   const m = mark(pk, lv), b = best[record()];
   $('ltitle').innerHTML = `${label(pk)}<br>Level ${lv + 1} ${m ? DONE : ''}`;
   $('stat').innerHTML = `<span><b>${order.length}/${pourable()}</b>poured</span><span><b>${moves}</b>moves</span><span><b>${b || '–'}</b>best</span><span><b>${Math.floor(filled() / total() * 100)}%</b>filled</span>`;
-  $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : '');
+  $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? '∞ cups have no set number: 2 to 5 tiles.' : '');
   $('undo').disabled = !prev; $('reset').disabled = !order.length; $('prev').disabled = !lv; $('nxt').disabled = lv === 49 || locked(pk, lv + 1); $('hint').hidden = !!PACKS[pk].hard; $('bar').style.gridTemplateColumns = PACKS[pk].hard ? '1fr 1fr' : ''; $('gr').innerHTML = topOf(L, taken(-1));
   $('bar').classList.toggle('off', won); if (!won) $('won').hidden = true; wake();
 }
@@ -369,8 +371,8 @@ function place(i, d, n) {
   snap(); lift(i); pick[i] = d; lens[i] = n; order.push(i); moves++; msg = ''; blip(260 + 420 * order.length / pourable(), .16);
   if (filled() === total()) { if (order.length === pourable()) finish(); else msg = 'Full, but every cup has to pour.'; } else if (order.length === pourable()) msg = 'Every cup is poured, but there are gaps.'; hold(); ui();
 }
-const TIPS = { Bridges: 'Bridges need paint across and up-down.', Warps: 'Paint that leaves one side comes back in on the other.', Walls: 'Paint cannot get through a wall.', Bends: 'A bend turns your paint around the corner.', Portals: 'Paint goes in one portal and out of its match.', Hexes: 'Swipe any of six ways: sideways or on a slant.', 'Mystery cups': 'A ? is 2 to 5 long. Drag as far as you want it to go.',
-  h1: 'A ? is 2 to 5 long. Drag as far as you want it to go.', h2: 'Six ways to pour, and some cups hide their number.', h3: 'Most of these cups hide their number.', h4: 'Bends, a bridge and mystery cups.', h5: 'Warps, portals and mystery cups.', h6: 'Everything at once. Take your time.' };
+const TIPS = { Bridges: 'Bridges need paint across and up-down.', Warps: 'Paint that leaves one side comes back in on the other.', Walls: 'Paint cannot get through a wall.', Bends: 'A bend turns your paint around the corner.', Portals: 'Paint goes in one portal and out of its match.', Hexes: 'Swipe any of six ways: sideways or on a slant.', 'Mystery cups': 'An ∞ cup has no set number. Drag it 2 to 5 tiles long.',
+  h1: 'An ∞ cup has no set number. Drag it 2 to 5 tiles long.', h2: 'Six ways to pour, and ∞ cups have no set number.', h3: 'Most of these are ∞ cups, with no set number.', h4: 'Bends, a bridge and mystery cups.', h5: 'Warps, portals and mystery cups.', h6: 'Everything at once. Take your time.' };
 const WORDS = ['Awesome!', 'Great job!', 'Nice pour!', 'Well done!', 'Brilliant!'];
 function finish() {
   won = true; prev = null; const id = PACKS[pk].id, was = tally(pk), a = Array.from({ length: 50 }, (_, i) => mark(pk, i)); a[lv] = a[lv] || 1; prog[id] = a.join('');
@@ -411,7 +413,7 @@ $('reset').onclick = () => { pick = pick.map(() => -1); order = []; prev = null;
 $('hint').onclick = () => {
   helped = true; snap(); const keepPrev = prev; L.cups.forEach((c, i) => { if (pick[i] >= 0 && (pick[i] !== c.d || span(i) !== c.n)) lift(i); });
   const ways = i => VECS().reduce((a, _, d) => a + room(i, d).ends.length, 0), i = L.cups.map((_, i) => i).filter(i => pick[i] < 0 && L.cups[i].n > 1).sort((a, b) => ways(a) - ways(b))[0]; if (i === undefined) return ui();
-  const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This ? is ${L.cups[i].n} long.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
+  const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This ∞ cup should cover ${L.cups[i].n}.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
 };
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < 49 ? open(pk, lv + 1) : show('packs');
@@ -432,7 +434,7 @@ const HOW = () => [
   [mini(3, 2, [{ at: 0, n: 4 }], [1], '../  .'.replace('/', '\\')), 'Bends', 'Paint turns the corner and keeps going.'],
   [mini(4, 2, [{ at: 0, n: 4 }], [1], '.a    a.'), 'Portals', 'Paint goes in one and out of the one with the same shape, still heading the same way.'],
   [mini(3, 3, [{ at: 0, n: 3 }, { at: 1, n: 2 }, { at: 3, n: 2 }], [2, 2, 2], '.. .... .', { hex: 1 }), 'Hexes', 'Six ways to pour instead of four.'],
-  [mini(3, 1, [{ at: 0, n: 3, q: 1 }], [-1]), 'Mystery cups', 'A ? hides its length, from 2 to 5. Drag until the paint is as long as you want.'],
+  [mini(3, 2, [{ at: 0, n: 3, q: 1 }, { at: 3, n: 2, q: 1 }, { at: 5, n: 2 }], [1, -1, -1]), 'Mystery cups', 'Dark cups with an ∞ have no set number. You decide how long they are, from 2 to 5 tiles: drag until the paint is as long as you want.'],
   [LOCK, 'Really hard', 'One level at a time. You have to finish a level to open the next, with no hints and no skipping. Every one can be worked out without guessing.'],
   ['', 'Where paint can stop', 'Paint must finish on a plain tile, never on a bridge, bend or portal.'],
 ].map(([a, b, c]) => `<div class="demo"><div>${a}</div><div><b>${b}</b><p>${c}</p></div></div>`).join('');
