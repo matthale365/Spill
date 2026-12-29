@@ -290,17 +290,29 @@ function wear(o) { const hex = v => /^#[0-9a-f]{6}$/i.test(v); for (const k in C
 const store = local;
 
 /* sound */
-// The soundtrack: put the file beside this page and its name here. It loops, starts on the first tap and stops when the game is hidden.
-const TRACK = '';
-let song = null, songVol = null;
+// The soundtrack. The file is one full loop with half a second of its own end before it and of its own start after it,
+// so any small delay an MP3 decoder adds still lands on matching sound and the join cannot be heard.
+const TRACK = 'music.mp3', LOOP = 192 * 60 / 70, LEAD = .25;
+let tune = null, fetching = false, song = null, songVol = null, began = 0, spot0 = 0;
+const wantMusic = () => TRACK && opt.music === 'on' && opt.mvol > 0 && !document.hidden;
 function music() {
-  if (!TRACK) return; const on = opt.music === 'on' && opt.mvol > 0 && !document.hidden;
   try {
-    if (on && !song) { ac ||= new (window.AudioContext || window.webkitAudioContext)(); song = new Audio(TRACK); song.loop = true; songVol = ac.createGain(); ac.createMediaElementSource(song).connect(songVol).connect(ac.destination); }
-    if (!song) return; songVol.gain.value = (opt.mvol / 100) ** 1.500; if (on) { ac.resume(); song.play().catch(() => {}); } else song.pause();
+    if (song && !wantMusic()) { const t = ac.currentTime; spot0 = (spot0 + t - began) % LOOP; songVol.gain.setTargetAtTime(0, t, .06); song.stop(t + .4); song = null; if (document.hidden) setTimeout(() => { if (document.hidden) ac.suspend(); }, 450); return; }
+    if (!wantMusic()) return;
+    ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume();
+    if (!tune) {
+      if (fetching) return; fetching = true;
+      // Unpacked at a lower rate than usual to go easy on phone memory
+      fetch(TRACK).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 32000).decodeAudioData(b, ok, no))).then(b => { tune = b; music(); }).catch(() => { fetching = false; }); return;
+    }
+    const v = (opt.mvol / 100) ** 1.500 * .9, t = ac.currentTime;
+    if (song) { songVol.gain.setTargetAtTime(v, t, .05); return; }
+    song = ac.createBufferSource(); song.buffer = tune; song.loop = true; song.loopStart = LEAD; song.loopEnd = LEAD + LOOP;
+    songVol = ac.createGain(); songVol.gain.setValueAtTime(0, t); songVol.gain.setTargetAtTime(v, t, .6); song.connect(songVol).connect(ac.destination); song.start(t, LEAD + spot0); began = t;
   } catch {}
 }
-addEventListener('click', () => { if (!song || song.paused) music(); }); document.addEventListener('visibilitychange', music);
+// Phones only allow sound after a tap
+addEventListener('click', () => { if (wantMusic() && (!song || ac.state !== 'running')) music(); }); document.addEventListener('visibilitychange', music);
 let ac; function blip(f, d = .12, v = .08) {
   if (opt.tone === 'off' || !opt.vol) return; v *= opt.vol / 60; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, m = (f, type, d, v, g) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (g) o.frequency.exponentialRampToValueAtTime(f * g, t + d); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d); };
     m(f, 'sine', d, v, 1.350);

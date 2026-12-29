@@ -27,6 +27,7 @@ Replace the changed files and push. Players get the new version the second time 
 ## Files
 
 - `index.html`: the whole game, levels included
+- `music.mp3`: the soundtrack, cut to loop without a gap
 - `sw.js`: offline play
 - `manifest.webmanifest`, `icons/`: name and icon on the Home Screen
 - `fonts/`: Nunito, under the SIL Open Font License
