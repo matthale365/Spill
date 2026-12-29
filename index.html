@@ -61,7 +61,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 #stat{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;width:100%;font-size:min(3.900vw,17px);font-weight:700;line-height:1.2;padding:0 4px 8px;flex:none;white-space:nowrap}#stat span:last-child{text-align:right}#stat i{font-style:normal;margin-left:.6em}
 #say{margin:0;min-height:2.8em;text-align:center;font-size:15px;line-height:1.4;flex:none}
 #stage{flex:1;min-height:0;position:relative;touch-action:none;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center}#sv{flex:none;width:min(100cqw,(100cqh - 30px)*var(--r,1));aspect-ratio:var(--r,1)}
-#bar{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:min(3.600vw,18px);align-items:center;flex:none}#bar .ic{width:min(14vw,56px);height:min(14vw,56px)}#bar .ic .g{width:56%;height:56%}#undo{grid-column:1}#prev{grid-column:2}#reset{grid-column:3}#nxt{grid-column:4}#hint{grid-column:5;justify-self:end;color:var(--star)}#hint[hidden]{display:none}
+#bar{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:24px;align-items:center;flex:none;padding:4px 2px}#play .ic{width:36px;height:36px;min-width:36px;min-height:36px;position:relative;box-shadow:inset 0 0 0 2.500px currentColor}#play .ic::after{content:"";position:absolute;inset:-9px}#play .top .ic .g{width:20px;height:20px}#bar .ic{width:40px;height:40px}#bar .ic .g{width:56%;height:56%}#undo{grid-column:1}#prev{grid-column:2}#reset{grid-column:3}#nxt{grid-column:4}#hint{grid-column:5;justify-self:end;color:var(--star)}#hint[hidden]{display:none}#hint b{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--star);color:var(--bg);font-size:14px;line-height:20px;text-align:center}#hint.out{opacity:.4}
 #bar.off{visibility:hidden}
 #won{position:absolute;inset:0;display:grid;place-items:center;z-index:2;animation:fade .2s both}#won[hidden]{display:none}@keyframes fade{from{opacity:0}}
 #won>div{width:min(310px,92%);background:var(--bg);border:4px solid var(--c);border-radius:26px;padding:24px 20px 20px;text-align:center;box-shadow:0 14px 50px #000a;animation:up .35s cubic-bezier(.2,1.500,.5,1) both}@keyframes up{from{transform:scale(.7)}}
@@ -70,7 +70,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 </style>
 <section class="scr" id="play" hidden><div class="top"><button data-go="levels" aria-label="Back to levels" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2 id="ltitle"></h2><button data-go="set" aria-label="Settings" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.800"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.640 5.640l1.700 1.700M16.660 16.660l1.700 1.700M5.640 18.360l1.700-1.700M16.660 7.340l1.700-1.700"/></g></svg></button></div>
 <div id="stage"><div id="stat"></div><svg id="sv" role="img" aria-label="Paint board"></svg><div id="won" role="dialog" aria-labelledby="cheer" hidden><div><b id="cheer"></b><p id="took"></p><button class="main" id="next"></button><button id="replay">Replay</button></div></div></div><p id="say" aria-live="polite"></p>
-<div id="bar"><button id="undo" aria-label="Undo" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 14L4 9.500 8.500 5M4.500 9.500H14a5 5 0 0 1 0 10h-3"/></g></svg></button><button id="prev" aria-label="Previous level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><button id="reset" aria-label="Reset" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12.500a7.500 7.500 0 1 1-2.300-6M19 3v4.500h-4.500"/></g></svg></button><button id="nxt" aria-label="Next level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13.500M12.500 5.500L19 12l-6.500 6.500"/></g></svg></button><button id="hint" aria-label="Hint" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 18.200h5M10.500 21.300h3M12 3a6 6 0 0 0-3.500 10.900c.7.6 1 1.200 1 2h5c0-.8.3-1.400 1-2A6 6 0 0 0 12 3z"/></g></svg></button></div>
+<div id="bar"><button id="undo" aria-label="Undo" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 14L4 9.500 8.500 5M4.500 9.500H14a5 5 0 0 1 0 10h-3"/></g></svg></button><button id="prev" aria-label="Previous level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><button id="reset" aria-label="Reset" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12.500a7.500 7.500 0 1 1-2.300-6M19 3v4.500h-4.500"/></g></svg></button><button id="nxt" aria-label="Next level" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13.500M12.500 5.500L19 12l-6.500 6.500"/></g></svg></button><button id="hint" aria-label="Hint" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 18.200h5M10.500 21.300h3M12 3a6 6 0 0 0-3.500 10.900c.7.6 1 1.200 1 2h5c0-.8.3-1.400 1-2A6 6 0 0 0 12 3z"/></g></svg><b id="left"></b></button></div>
 </section>
 <style>
 .demo{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 16px}.demo b{display:block;font-size:19px;line-height:1.2}.demo p{margin:3px 0 0;color:var(--soft)}.demo .i{font-size:64px;margin:auto;display:block}
@@ -81,6 +81,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sw label,.big label{position:relative;display:block;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent);cursor:pointer}
 .sw input,.big input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.big span{display:block;text-align:center;font-size:15px;margin-top:3px}
+.vol{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:44px}.vol input{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}.vol input:disabled{opacity:.4}.vol output{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
 .note{color:var(--soft);font-size:15px;margin:8px 0 0}
 </style>
 <section class="scr" id="how" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
@@ -180,8 +181,9 @@ const SETS = {
 };
 const THEMES = [['Night', '#14121d', '#08070d', '#262338', 'Vivid'], ['Sunny', '#ffcf33', '#2a2350', '#40386e', 'Pastel'], ['Paper', '#f4f4f6', '#ffffff', '#e3e4ea', 'Vivid'], ['Ocean', '#063a4f', '#032430', '#0e5069', 'Fruit'], ['Candy', '#ffc2d6', '#8d2f63', '#a8477c', 'Pastel'], ['Forest', '#1d3a2a', '#10231a', '#2c5440', 'Fruit'], ['Sunset', '#f2704e', '#4a1838', '#6b2a50', 'Pastel'], ['Clay', '#e9d3bb', '#5b3a2e', '#775043', 'Earth']];
 const themed = i => ({ theme: i, bg: THEMES[i][1], board: THEMES[i][2], tile: THEMES[i][3], paint: SETS[THEMES[i][4]].slice() });
-const CHOICE = { lane: ['Paint width', { full: 'Full', slim: 'Pipe' }], tone: ['Sound', { drop: 'On', off: 'Off' }] };
-let opt = { ...themed(0), lane: 'full', tone: 'drop', at: 0 };
+const CHOICE = { lane: ['Paint width', { full: 'Full', slim: 'Pipe' }], dots: ['Dots in spills', { on: 'On', off: 'Off' }], tone: ['Sound effects', { drop: 'On', off: 'Off' }], music: ['Soundtrack', { on: 'On', off: 'Off' }] };
+const SLIDER = { tone: 'vol', music: 'mvol' };
+let opt = { ...themed(0), lane: 'full', dots: 'on', tone: 'drop', vol: 60, music: 'on', mvol: 50, at: 0 };
 const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .04 ? c / 12.920 : ((c + .055) / 1.055) ** 2.400); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 const onto = h => lum(h) > .22 ? '#1b1730' : '#ffffff';
 function dress() {
@@ -260,7 +262,7 @@ function laneOf(L, c, d, len, n) {
       if (dot) run.dots.push(dot); here = st.i;
     });
   }
-  runs.forEach(u => { const [vx, vy] = V[u.d], a = Math.round(Math.atan2(vy, vx) * 180 / Math.PI), g = !L.hex && u.d % 2 === 0 ? 0 : 1; out[g] += `<rect x="${-w / 2}" y="${-w / 2}" width="${u.l * Z + w}" height="${w}" rx="${L.hex ? w / 2 : rad(w)}" fill="${p}" transform="translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) rotate(${a})"/>` + u.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${t}" opacity=".5"/>`).join(''); });
+  runs.forEach(u => { const [vx, vy] = V[u.d], a = Math.round(Math.atan2(vy, vx) * 180 / Math.PI), g = !L.hex && u.d % 2 === 0 ? 0 : 1; out[g] += `<rect x="${-w / 2}" y="${-w / 2}" width="${u.l * Z + w}" height="${w}" rx="${L.hex ? w / 2 : rad(w)}" fill="${p}" transform="translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) rotate(${a})"/>` + (opt.dots === 'off' ? [] : u.dots).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${t}" opacity=".5"/>`).join(''); });
   const f = `fill="${t === '#ffffff' ? '#000' : '#fff'}" opacity=".4"`;
   // A numbered cup is light with its length; a cup with no set number is dark with an infinity sign, poured or not
   const plate = c.q ? 'fill="#17131f"' : f, cup = L.hex ? `<circle cx="${cx}" cy="${cy}" r="26" fill="${p}"/><circle cx="${cx}" cy="${cy}" r="21" ${plate}/>` : `<rect x="${cx - 27}" y="${cy - 27}" width="54" height="54" rx="${rad(54)}" fill="${p}"/><rect x="${cx - 21}" y="${cy - 21}" width="42" height="42" rx="${rad(42)}" ${plate}/>`;
@@ -284,18 +286,29 @@ function merge(o) {
   if (o?.opt && +o.opt.at > opt.at) wear(o.opt);
 }
 // Take only choices this version knows
-function wear(o) { const hex = v => /^#[0-9a-f]{6}$/i.test(v); for (const k in CHOICE) if (CHOICE[k][1][o[k]]) opt[k] = o[k]; for (const k of ['bg', 'board', 'tile']) if (hex(o[k])) opt[k] = o[k]; if (Array.isArray(o.paint) && o.paint.length === 12 && o.paint.every(hex)) opt.paint = o.paint.slice(); opt.theme = THEMES[o.theme] ? o.theme : -1; opt.at = +o.at || 0; }
+function wear(o) { const hex = v => /^#[0-9a-f]{6}$/i.test(v); for (const k in CHOICE) if (CHOICE[k][1][o[k]]) opt[k] = o[k]; for (const k of ['vol', 'mvol']) if (o[k] >= 0 && o[k] <= 100) opt[k] = +o[k]; for (const k of ['bg', 'board', 'tile']) if (hex(o[k])) opt[k] = o[k]; if (Array.isArray(o.paint) && o.paint.length === 12 && o.paint.every(hex)) opt.paint = o.paint.slice(); opt.theme = THEMES[o.theme] ? o.theme : -1; opt.at = +o.at || 0; }
 const store = local;
 
 /* sound */
+// The soundtrack: put the file beside this page and its name here. It loops, starts on the first tap and stops when the game is hidden.
+const TRACK = '';
+let song = null, songVol = null;
+function music() {
+  if (!TRACK) return; const on = opt.music === 'on' && opt.mvol > 0 && !document.hidden;
+  try {
+    if (on && !song) { ac ||= new (window.AudioContext || window.webkitAudioContext)(); song = new Audio(TRACK); song.loop = true; songVol = ac.createGain(); ac.createMediaElementSource(song).connect(songVol).connect(ac.destination); }
+    if (!song) return; songVol.gain.value = (opt.mvol / 100) ** 1.500; if (on) { ac.resume(); song.play().catch(() => {}); } else song.pause();
+  } catch {}
+}
+addEventListener('click', () => { if (!song || song.paused) music(); }); document.addEventListener('visibilitychange', music);
 let ac; function blip(f, d = .12, v = .08) {
-  if (opt.tone === 'off') return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, m = (f, type, d, v, g) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (g) o.frequency.exponentialRampToValueAtTime(f * g, t + d); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d); };
+  if (opt.tone === 'off' || !opt.vol) return; v *= opt.vol / 60; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, m = (f, type, d, v, g) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (g) o.frequency.exponentialRampToValueAtTime(f * g, t + d); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d); };
     m(f, 'sine', d, v, 1.350);
   } catch {}
 }
 
 /* screens */
-let cameFrom = 'home', screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
+let hints = 2, cameFrom = 'home', screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
 const tally = p => [...(prog[PACKS[p].id] || '')].filter(c => c > 0).length;
 const groups = [...new Set(PACKS.map(p => p.group))], hue = p => opt.paint[[2, 0, 3, 1, 4, 6, 5, 7, 8, 9, 2, 4, 0][groups.indexOf(PACKS[p].group)]];
 function show(s) {
@@ -338,11 +351,11 @@ const filled = () => taken(-1).size, total = () => L.k.reduce((a, c) => a + (c =
 function open(p, i, back) {
   if (locked(p, i)) return; pk = p; lv = i; L = read(p, i); drag = null; won = false; msg = ''; prev = null;
   const c = back && cur?.id === PACKS[p].id && cur.i === i && cur.v === PACKS[p].v && cur.pick?.length === L.cups.length ? cur : null;
-  pick = c ? c.pick.slice() : L.cups.map(() => -1); order = c ? c.order.slice() : []; moves = c ? c.moves : 0; helped = !!c?.helped; lens = c?.lens?.length === L.cups.length ? c.lens.slice() : L.cups.map(() => 0); vis = L.cups.map(() => ({ d: -1, len: 0 }));
+  pick = c ? c.pick.slice() : L.cups.map(() => -1); order = c ? c.order.slice() : []; moves = c ? c.moves : 0; helped = !!c?.helped; hints = c?.hints ?? 2; lens = c?.lens?.length === L.cups.length ? c.lens.slice() : L.cups.map(() => 0); vis = L.cups.map(() => ({ d: -1, len: 0 }));
   hold(); show('play');
 }
 // Remembers the level in progress; once it is solved, the marker moves to the next one
-function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped } : lv < 49 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
+function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped, hints } : lv < 49 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
 function build() {
   const fr = frameOf(L).split(' '); $('sv').setAttribute('viewBox', frameOf(L)); $('sv').style.setProperty('--r', fr[2] / fr[3]); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
   els = L.cups.map(() => ['gv', 'gh', 'gc'].map(id => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); $(id).append(e); return e; })); vis.forEach(v => { v.stale = true; }); paint();
@@ -364,7 +377,7 @@ function ui() {
   $('ltitle').innerHTML = `<span style="color:${legible(hue(pk))}">Level ${lv + 1}</span><small>${label(pk)}</small>${m ? DONE : ''}`;
   $('stat').innerHTML = `<span>spills: ${order.length}/${pourable()}</span><span>moves: ${moves}<i>best: ${b || '–'}</i></span><span>spill: ${Math.floor(filled() / total() * 100)}%</span>`;
   $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? '∞ cups have no set number: 2 to 5 tiles.' : '');
-  $('undo').disabled = !prev; $('reset').disabled = !order.length; $('prev').disabled = !lv; $('nxt').disabled = lv === 49 || locked(pk, lv + 1); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
+  $('undo').disabled = !prev; $('reset').disabled = !order.length && hints === 2; $('left').textContent = hints; $('hint').classList.toggle('out', !hints); $('hint').setAttribute('aria-label', `Hint, ${hints} left`); $('prev').disabled = !lv; $('nxt').disabled = lv === 49 || locked(pk, lv + 1); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
   $('bar').classList.toggle('off', won); if (!won) $('won').hidden = true; wake();
 }
 const snap = () => { prev = { pick: pick.slice(), lens: lens.slice(), order: order.slice() }; };
@@ -435,11 +448,12 @@ stage.onpointerup = stage.onpointercancel = e => {
   msg = q.stuck || (c.q && q.m) ? 'Paint has to stop on a plain tile.' : c.q ? 'No room that way.' : `Only room for ${q.m + 1} that way. This cup needs ${c.n}.`; blip(130, .1); ui();
 };
 $('undo').onclick = () => { if (!prev) return; ({ pick, lens, order } = prev); prev = null; msg = 'Undo is ready again after your next pour.'; blip(220, .08); hold(); ui(); };
-$('reset').onclick = () => { pick = pick.map(() => -1); order = []; prev = null; moves = 0; helped = false; msg = ''; hold(); ui(); };
+$('reset').onclick = () => { pick = pick.map(() => -1); order = []; prev = null; moves = 0; helped = false; hints = 2; msg = ''; hold(); ui(); };
 $('hint').onclick = () => {
+  if (!hints) { msg = 'No hints left. Reset the puzzle to get 2 more.'; return ui(); }
   helped = true; snap(); const keepPrev = prev; L.cups.forEach((c, i) => { if (pick[i] >= 0 && (pick[i] !== c.d || span(i) !== c.n)) lift(i); });
   const ways = i => VECS().reduce((a, _, d) => a + room(i, d).ends.length, 0), i = L.cups.map((_, i) => i).filter(i => pick[i] < 0 && L.cups[i].n > 1).sort((a, b) => ways(a) - ways(b))[0]; if (i === undefined) return ui();
-  const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This ∞ cup should cover ${L.cups[i].n}.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
+  hints--; const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This ∞ cup should cover ${L.cups[i].n}.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
 };
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < 49 ? open(pk, lv + 1) : show('packs');
@@ -469,13 +483,15 @@ function settings() {
   $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]);
   $('opts').innerHTML = `<h3>Themes</h3><div class="themes">${THEMES.map((t, i) => `<button data-theme="${i}" aria-pressed="${opt.theme === i}" style="background:${t[1]};color:${onto(t[1])}"><i>${SETS[t[4]].slice(0, 5).map(c => `<u style="background:${c}"></u>`).join('')}</i>${t[0]}</button>`).join('')}</div>
 <h3>Colors</h3><p class="note" style="margin:0 0 8px">Tap one to change it.</p><div class="big">${box('c-bg', opt.bg, 'Background')}${box('c-board', opt.board, 'Board')}</div><div class="sw" style="margin-top:10px">${opt.paint.map((c, i) => box('p' + i, c, 'Paint ' + (i + 1))).join('')}</div>
-${Object.entries(CHOICE).map(([k, [name, o]]) => `<h3>${name}</h3><div class="pick">${Object.entries(o).map(([v, t]) => `<button data-opt="${k}" data-v="${v}" aria-pressed="${opt[k] === v}">${t}</button>`).join('')}</div>`).join('')}
+${Object.entries(CHOICE).map(([k, [name, o]]) => `<h3>${name}</h3><div class="pick">${Object.entries(o).map(([v, t]) => `<button data-opt="${k}" data-v="${v}" aria-pressed="${opt[k] === v}">${t}</button>`).join('')}</div>${SLIDER[k] ? `<label class="vol"><span>Volume</span><input type="range" id="v-${SLIDER[k]}" min="0" max="100" step="5" value="${opt[SLIDER[k]]}" ${opt[k] === 'off' ? 'disabled' : ''}><output>${opt[SLIDER[k]]}%</output></label>` : ''}${k === 'music' && !TRACK ? '<p class="note">Music is coming soon. Your choice here will be ready for it.</p>' : ''}`).join('')}
 <p class="note">Your levels and look are saved on this device. Clearing your browser data erases them.</p>`;
   $('opts').scrollTop = y;
 }
 const changed = () => { opt.at = Date.now(); dress(); store(); };
-$('opts').addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if (d.theme) Object.assign(opt, themed(+d.theme)); else if (d.opt) { opt[d.opt] = d.v; } changed(); settings(); blip(440); });
-$('opts').addEventListener('input', e => { const { id, value } = e.target; if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); document.querySelectorAll('[data-theme][aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', false)); });
+$('opts').addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if (d.theme) Object.assign(opt, themed(+d.theme)); else if (d.opt) { opt[d.opt] = d.v; } changed(); settings(); music(); blip(440); });
+// Hear the new level once the slider is let go
+$('opts').addEventListener('change', e => { if (e.target.id === 'v-vol') blip(440); });
+$('opts').addEventListener('input', e => { const { id, value } = e.target; if (id.startsWith('v-')) { opt[id.slice(2)] = +value; e.target.nextElementSibling.textContent = value + '%'; opt.at = Date.now(); store(); music(); return; } if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); document.querySelectorAll('[data-theme][aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', false)); });
 
 const load = o => { merge({ ...o, opt: null }); if (o?.opt) wear(o.opt); if (o?.cur && o.cur.id in byId) cur = o.cur; };
 try { load(JSON.parse(localStorage.getItem('spill.v2'))); } catch {}
