@@ -307,6 +307,26 @@ let ac; function blip(f, d = .12, v = .08) {
   } catch {}
 }
 
+// Level complete: a root, fifth and high third, each a warm electric piano note, one after another with a long tail
+let chordBuf = null;
+function chord() {
+  if (opt.tone === 'off' || !opt.vol) return;
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const sr = 22050, n = sr * 1.700, TAU = Math.PI * 2;
+    if (!chordBuf) {
+      const o = new Float32Array(n), w = TAU * 2100 / sr, al = Math.sin(w) / 1.200, c = Math.cos(w), b1 = (1 - c) / (1 + al), b0 = b1 / 2; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, peak = 0;
+      const notes = [[0, 1], [7, .75], [16, .6]].map(([k, v], j) => ({ f: 261.626 * 2 ** (k / 12), at: j * 90, v }));
+      for (let i = 0; i < n; i++) {
+        let x = 0; const t = i / sr * 1000;
+        for (const q of notes) { const u = t - q.at; if (u < 0) continue; const a = TAU * q.f * u / 1000, e = Math.sin(Math.min(1, u / 40) * Math.PI / 2) * Math.exp(-Math.max(0, u - 40) / 520); x += (Math.sin(a + Math.sin(a * 2) * .325 * Math.exp(-u / 260)) * .8 + Math.sin(a * 1.0035) * .25 + Math.asin(Math.sin(a)) * .12) * e * q.v; }
+        const y = b0 * x + b1 * x1 + b0 * x2 + (2 * c * y1 - (1 - al) * y2) / (1 + al); x2 = x1; x1 = x; y2 = y1; y1 = y; o[i] = y * Math.min(1, (n - 1 - i) / (sr * .25)); peak = Math.max(peak, Math.abs(o[i]));
+      }
+      chordBuf = ac.createBuffer(1, n, sr); chordBuf.copyToChannel(o.map(v => v / peak * .318), 0);
+    }
+    const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = opt.vol / 60; s.buffer = chordBuf; s.connect(g).connect(ac.destination); s.start();
+  } catch {}
+}
+
 /* screens */
 let hints = 2, cameFrom = 'home', screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
 const tally = p => [...(prog[PACKS[p].id] || '')].filter(c => c > 0).length;
@@ -399,7 +419,7 @@ function finish() {
   // Let the finished board show for a moment first
   const board = L; setTimeout(() => { if (won && L === board && screen === 'play') { $('won').hidden = false; $('next').focus({ preventScroll: true }); } }, calm ? 200 : 950);
   L.cups.forEach((_, i) => { const e = els[i]; setTimeout(() => e.forEach(x => x.classList.add('hop')), 250 + order.indexOf(i) * 300 / L.cups.length); });
-  [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, .26), 200 + i * 95));
+  setTimeout(chord, 200);
 }
 const stage = $('stage'), spot = e => { const m = $('sv').getScreenCTM(); return [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d, m.a]; };
 const VECS = () => L.hex ? HEX : VEC;
