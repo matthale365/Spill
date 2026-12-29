@@ -389,22 +389,46 @@ function finish() {
 const stage = $('stage'), spot = e => { const m = $('sv').getScreenCTM(); return [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d, m.a]; };
 const VECS = () => L.hex ? HEX : VEC;
 const near = (x, y, i) => { const [a, b] = pos(L, i); return Math.hypot(a - x, b - y); };
+// Holding poured paint, not its cup, moves the end along the spill's own path. It never turns the spill another way.
+function gripOf(i, x, y) {
+  const d = pick[i], max = room(i, d).m, path = [{ i: L.cups[i].at }, ...trail(L, L.cups[i].at, d, max + 1)].map(p => ({ at: pos(L, p.i), jump: p.hop || p.far }));
+  const g = { d, max, path, s: 0, from: span(i) - 1 }; let b = 1e9; path.forEach((p, j) => { const q = Math.hypot(p.at[0] - x, p.at[1] - y); if (j <= g.from && q < b) { b = q; g.s = j; } }); g.s = g.s0 = along(g, x, y); return g;
+}
+// Where the finger is on that path, in tiles from the cup. It slides to a nearby spot, or goes straight to a tile the finger is on,
+// which is how paint can be followed round an edge or through a portal.
+function along(g, x, y) {
+  let s = g.s;
+  for (let t = 0; t < 6; t++) {
+    let best = s, b = 1e9; const test = (a, c, v) => { const q = Math.hypot(a - x, c - y); if ((Math.abs(v - s) <= 1.500 || q < Z * .4) && q < b) { b = q; best = v; } };
+    g.path.forEach((p, j) => { test(...p.at, j); const n = g.path[j + 1]; if (!n || n.jump) return; const vx = n.at[0] - p.at[0], vy = n.at[1] - p.at[1], u = ((x - p.at[0]) * vx + (y - p.at[1]) * vy) / (vx * vx + vy * vy); if (u > 0 && u < 1) test(p.at[0] + u * vx, p.at[1] + u * vy, j + u); });
+    if (Math.abs(best - s) < .001) break; s = best;
+  }
+  return s;
+}
+const takeBack = i => { snap(); lift(i); msg = ''; blip(200, .08); hold(); ui(); };
 stage.onpointerdown = e => {
   if (won || drag) return; const [x, y, z] = spot(e); let t = -1, b = Z * .62; L.k.forEach((k, j) => { if (k !== ' ' && near(x, y, j) < b) { b = near(x, y, j); t = j; } });
-  let i = L.cups.findIndex(k => k.at === t); if (i < 0 && t >= 0 && L.k[t] !== '+') i = L.cups.findIndex((k, j) => pick[j] >= 0 && lane(j).some(q => q.i === t));
+  let grab = null, i = L.cups.findIndex(k => k.at === t); if (i < 0 && t >= 0 && L.k[t] !== '+') { i = L.cups.findIndex((k, j) => pick[j] >= 0 && lane(j).some(q => q.i === t)); if (i >= 0) grab = gripOf(i, x, y); }
   // On big boards a near miss still finds the cup
   if (i < 0) { let b = Math.max(45, 26 / z); L.cups.forEach((k, j) => { const q = near(x, y, k.at); if (k.n > 1 && q < b) { b = q; i = j; } }); }
-  if (i < 0 || L.cups[i].n < 2) return; drag = { i, x, y, z, d: -1, len: 0, id: e.pointerId }; try { stage.setPointerCapture(e.pointerId); } catch {}
+  if (i < 0 || L.cups[i].n < 2) return; drag = { i, x, y, z, d: -1, len: 0, id: e.pointerId, grab, moved: false }; try { stage.setPointerCapture(e.pointerId); } catch {}
 };
 stage.onpointermove = e => {
   if (!drag || e.pointerId !== drag.id) return; const [x, y] = spot(e), dx = x - drag.x, dy = y - drag.y, far = Math.hypot(dx, dy);
+  if (far * drag.z >= 12) drag.moved = true;
+  if (drag.grab) { const g = drag.grab; if (!drag.moved) return; g.s = along(g, x, y); drag.d = g.d; drag.len = Math.max(0, Math.min(L.cups[drag.i].q ? g.max : g.from, g.from + g.s - g.s0)); return wake(); }
   if (far * drag.z < 12) { drag.d = -1; return wake(); }
   const V = L.hex ? HEX : VEC; let b = -1; V.forEach(([a, c], k) => { const s = a * dx + c * dy; if (s > b) { b = s; drag.d = k; } }); drag.far = far / Z; drag.len = Math.min(room(drag.i, drag.d).m, Math.max(.3, far / Z)); wake();
 };
 stage.onpointerup = stage.onpointercancel = e => {
-  if (!drag || e.pointerId !== drag.id) return; const { i, d, far } = drag, c = L.cups[i]; drag = null; vis[i].stale = true; if (e.type !== 'pointerup') return wake();
-  if (d < 0) { if (pick[i] >= 0) { snap(); lift(i); msg = ''; blip(200, .08); hold(); } return ui(); }
+  if (!drag || e.pointerId !== drag.id) return; const { i, d, far, grab, moved, len } = drag, c = L.cups[i]; drag = null; vis[i].stale = true; if (e.type !== 'pointerup') return wake();
+  if (!moved) return pick[i] >= 0 ? takeBack(i) : ui();
+  if (d < 0) return wake();
   const q = room(i, d);
+  if (grab) {
+    if (c.q ? len < .5 : grab.from - len > .3) return takeBack(i);
+    const n = c.q ? q.ends.reduce((a, b) => Math.abs(b - len - 1) < Math.abs(a - len - 1) ? b : a) : c.n; return n === span(i) ? wake() : place(i, d, n);
+  }
   if (q.fits) { const want = Math.round(far) + 1, n = c.q ? q.ends.reduce((a, b) => Math.abs(b - want) < Math.abs(a - want) ? b : a) : c.n; if (d === pick[i] && n === span(i)) return wake(); return place(i, d, n); }
   msg = q.stuck || (c.q && q.m) ? 'Paint has to stop on a plain tile.' : c.q ? 'No room that way.' : `Only room for ${q.m + 1} that way. This cup needs ${c.n}.`; blip(130, .1); ui();
 };
