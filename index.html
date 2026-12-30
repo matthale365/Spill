@@ -266,19 +266,19 @@ function flow(u, j, last, seed, col, age, len) {
 }
 // A square can from above. As it tips, its side comes into view and its mouth turns to face the pour.
 // The rim is drawn in two halves, so that the front half can sit behind the paint.
-const mouthAt = tip => { const a = tip * Math.PI / 2; return [41 * Math.sin(a) / 2 - 1.500 * tip, Math.max(3.600, 20.500 * Math.cos(a))]; };
+const mouthAt = tip => { const a = tip * Math.PI / 2; return [41 * Math.sin(a) / 2 - 1.500 * tip, Math.max(3.600, 22 * Math.cos(a))]; };
 function rimOf(tip, col, q, way) {
   const [m, rx] = mouthAt(tip), k = Math.min(9, rx), half = (w, h, k) => `M${(m - way * .6).toFixed(1)} ${-h}h${(way * (w - k + .6)).toFixed(1)}q${(way * k).toFixed(1)} 0 ${(way * k).toFixed(1)} ${k.toFixed(1)}V${(h - k).toFixed(1)}q0 ${k.toFixed(1)} ${(-way * k).toFixed(1)} ${k.toFixed(1)}H${(m - way * .6).toFixed(1)}`;
-  return `<path d="${half(rx, 22, k)}" fill="#eceef5" stroke="#7d8196" stroke-width="1"/><path d="${half(rx - 2, 20, Math.max(1, k - 2))}" fill="${tip > .5 || q ? col : mixed(col, 255, .3)}"/>`;
+  return `<path d="${half(rx, 22, k)}" fill="#b4b9c9" stroke="#5d6176" stroke-width="1"/><path d="${half(rx - 2, 20, Math.max(1, k - 2))}" fill="${tip > .5 || q ? col : mixed(col, 255, .3)}"/>`;
 }
 function canOf(tip, col, q) {
   const r = 21, len = 41 * Math.sin(tip * Math.PI / 2), [mouth, rx] = mouthAt(tip), back = mouth - len, w = Math.max(0, len - 4), pale = q ? '#17131f' : mixed(col, 255, .5), side = q ? col : mixed(col, 255, .22);
   const box = (x, w, h, k, fill, more = '') => `<rect x="${x.toFixed(1)}" y="${(-h).toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${(h * 2).toFixed(1)}" rx="${k.toFixed(1)}" fill="${fill}"${more}/>`; let s = '';
   if (tip > .02) {
-    s += box(back - 1.500, 7, r, 1.500, '#7d8196') + box(back + 1, 5, r, 1, '#b9bdcd') + box(back + 4, w, r, 0, pale) + (len > 14 ? `<path d="M${(back + 7).toFixed(1)} -17H${(mouth - 6).toFixed(1)}M${(back + 7).toFixed(1)} 17H${(mouth - 6).toFixed(1)}" stroke="${side}" stroke-width="1.800"/>` : '');
+    s += box(back - 1.500, 7, r, 1.500, '#6a6e84') + box(back + 1, 5, r, 1, '#a2a7b9') + box(back + 4, w, r, 0, pale) + (len > 14 ? `<path d="M${(back + 7).toFixed(1)} -17H${(mouth - 6).toFixed(1)}M${(back + 7).toFixed(1)} 17H${(mouth - 6).toFixed(1)}" stroke="${side}" stroke-width="1.800"/>` : '');
     const d = 9 * tip, e = mouth + 1; s += `<path d="M${e.toFixed(1)} -20H${(e - d).toFixed(1)}a3.300 3.300 0 0 0 0 6.600H${(e - 3).toFixed(1)}V14.200H${(e - d * .55).toFixed(1)}a2.900 2.900 0 0 0 0 5.800H${e.toFixed(1)}z" fill="${col}"/>`;
   }
-  const k = Math.min(9, rx); s += tip > .02 ? rimOf(tip, col, q, -1) : box(mouth - rx, rx * 2, r + 1, k, '#eceef5', ' stroke="#7d8196" stroke-width="1"') + box(mouth - rx + 2, rx * 2 - 4, r - 1, Math.max(1, k - 2), tip > .5 || q ? col : mixed(col, 255, .3));
+  const k = Math.min(9, rx); s += tip > .02 ? rimOf(tip, col, q, -1) : box(mouth - rx, rx * 2, r + 1, k, '#b4b9c9', ' stroke="#5d6176" stroke-width="1"') + box(mouth - rx + 2, rx * 2 - 4, r - 1, Math.max(1, k - 2), tip > .5 || q ? col : mixed(col, 255, .3));
   return s + (q && tip < .5 ? box(mouth - rx + 5, rx * 2 - 10, r - 4, Math.max(1, k - 4), '#17131f') : '');
 }
 // What a can says: its length, or an infinity sign when it has no set number
