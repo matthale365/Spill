@@ -255,25 +255,30 @@ const mixed = (h, to, m) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice
 const blob = p => { const m = (a, b) => `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; return 'M' + m(p[p.length - 1], p[0]) + p.map((a, i) => `Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m(a, p[(i + 1) % p.length])}`).join('') + 'z'; };
 // One straight stretch of paint, drawn pointing right. The last stretch ends in a splat.
 function flow(u, j, last, seed, col, age, len) {
-  const e = u.l * Z, from = j ? u.cut ? -4 : -13 : 18, to = last ? e : e + 13, loose = 1 - age, top = [], bot = []; let s = '';
-  const half = (x, k) => 18.500 * (.74 + .26 * Math.min(1, Math.max(0, (e - x) / 80) + age)) + 2.800 * chance(seed + k * 9 + j * 5, Math.round(x)) + loose * 3.200 * Math.sin(x * .15 + seed * 2 + k * 2 - len * 3 + age * 8);
+  const e = u.l * Z, from = j ? u.cut ? -4 : -13 : 6, to = last ? e : e + 13, loose = 1 - age, top = [], bot = []; let s = '';
+  const half = (x, k) => Math.min(!j && x < 32 ? 17.500 : 99, 18.500 * (.74 + .26 * Math.min(1, Math.max(0, (e - x) / 80) + age)) + 2.800 * chance(seed + k * 9 + j * 5, Math.round(x)) + loose * 3.200 * Math.sin(x * .15 + seed * 2 + k * 2 - len * 3 + age * 8));
   for (let x = from; x < to; x += 14) { top.push([x, -half(x, 0)]); bot.unshift([x, half(x, 1)]); }
   if (top.length) { if (j) { top.unshift([from - 5, -9]); bot.push([from - 5, 9]); } s += `<path d="${blob([...top, [to + 5, last ? -17 : -11], [to + 5, last ? 17 : 11], ...bot])}" fill="${col}"/>`; }
   if (!last) return s;
   const N = 14, turn = chance(seed, 3), size = (16.500 + 5 * age + 3 * Math.sin(Math.PI * age)) * Math.min(1, .7 + len * .5);
   s += `<path d="${blob(Array.from({ length: N }, (_, i) => { const a = (i + turn) / N * 6.283, q = size + (i % 2 ? 1.500 + 4 * age : -1.500) + 2 * chance(seed, i + 20) + loose * 2.600 * Math.sin(i * 1.900 - len * 5 + age * 9); return [e + Math.cos(a) * q, Math.sin(a) * q]; }))}" fill="${col}"/>`;
-  if (age > .15) s += `<circle cx="${(e + (seed % 3 ? 22 : -19) * age).toFixed(1)}" cy="${((seed % 2 ? 23 : -23) * age).toFixed(1)}" r="${(3.200 * age).toFixed(1)}" fill="${col}"/>`;
   return s;
 }
 // A square can from above. As it tips, its side comes into view and its mouth turns to face the pour.
+// The rim is drawn in two halves, so that the front half can sit behind the paint.
+const mouthAt = tip => { const a = tip * Math.PI / 2; return [41 * Math.sin(a) / 2 - 1.500 * tip, Math.max(3.600, 20.500 * Math.cos(a))]; };
+function rimOf(tip, col, q, way) {
+  const [m, rx] = mouthAt(tip), k = Math.min(9, rx), half = (w, h, k) => `M${(m - way * .6).toFixed(1)} ${-h}h${(way * (w - k + .6)).toFixed(1)}q${(way * k).toFixed(1)} 0 ${(way * k).toFixed(1)} ${k.toFixed(1)}V${(h - k).toFixed(1)}q0 ${k.toFixed(1)} ${(-way * k).toFixed(1)} ${k.toFixed(1)}H${(m - way * .6).toFixed(1)}`;
+  return `<path d="${half(rx, 22, k)}" fill="#eceef5" stroke="#7d8196" stroke-width="1"/><path d="${half(rx - 2, 20, Math.max(1, k - 2))}" fill="${tip > .5 || q ? col : mixed(col, 255, .3)}"/>`;
+}
 function canOf(tip, col, q) {
-  const a = tip * Math.PI / 2, r = 21, len = 41 * Math.sin(a), rx = Math.max(3.600, 20.500 * Math.cos(a)), mouth = len / 2 - 1.500 * tip, back = mouth - len, w = Math.max(0, len - 4), pale = q ? '#17131f' : mixed(col, 255, .5), side = q ? col : mixed(col, 255, .22);
+  const r = 21, len = 41 * Math.sin(tip * Math.PI / 2), [mouth, rx] = mouthAt(tip), back = mouth - len, w = Math.max(0, len - 4), pale = q ? '#17131f' : mixed(col, 255, .5), side = q ? col : mixed(col, 255, .22);
   const box = (x, w, h, k, fill, more = '') => `<rect x="${x.toFixed(1)}" y="${(-h).toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${(h * 2).toFixed(1)}" rx="${k.toFixed(1)}" fill="${fill}"${more}/>`; let s = '';
   if (tip > .02) {
     s += box(back - 1.500, 7, r, 1.500, '#7d8196') + box(back + 1, 5, r, 1, '#b9bdcd') + box(back + 4, w, r, 0, pale) + (len > 14 ? `<path d="M${(back + 7).toFixed(1)} -17H${(mouth - 6).toFixed(1)}M${(back + 7).toFixed(1)} 17H${(mouth - 6).toFixed(1)}" stroke="${side}" stroke-width="1.800"/>` : '');
     const d = 9 * tip, e = mouth + 1; s += `<path d="M${e.toFixed(1)} -20H${(e - d).toFixed(1)}a3.300 3.300 0 0 0 0 6.600H${(e - 3).toFixed(1)}V14.200H${(e - d * .55).toFixed(1)}a2.900 2.900 0 0 0 0 5.800H${e.toFixed(1)}z" fill="${col}"/>`;
   }
-  const k = Math.min(9, rx); s += box(mouth - rx, rx * 2, r + 1, k, '#eceef5', ' stroke="#7d8196" stroke-width="1"') + box(mouth - rx + 2, rx * 2 - 4, r - 1, Math.max(1, k - 2), tip > .5 || q ? col : mixed(col, 255, .3));
+  const k = Math.min(9, rx); s += tip > .02 ? rimOf(tip, col, q, -1) : box(mouth - rx, rx * 2, r + 1, k, '#eceef5', ' stroke="#7d8196" stroke-width="1"') + box(mouth - rx + 2, rx * 2 - 4, r - 1, Math.max(1, k - 2), tip > .5 || q ? col : mixed(col, 255, .3));
   return s + (q && tip < .5 ? box(mouth - rx + 5, rx * 2 - 10, r - 4, Math.max(1, k - 4), '#17131f') : '');
 }
 // What a can says: its length, or an infinity sign when it has no set number
@@ -291,8 +296,10 @@ function laneOf(L, c, d, len, n, tip = d >= 0 && len > 0 ? 1 : 0, age = 1) {
     });
   }
   if (!simple()) {
+    const turned = d < 0 ? '' : ` rotate(${Math.round(Math.atan2(V[d][1], V[d][0]) * 180 / Math.PI)})`, spot = `translate(${cx} ${cy})${L.hex ? ' scale(.94)' : ''}${turned}`;
+    if (tip > .02 && d >= 0) out[!L.hex && d % 2 === 0 ? 0 : 1] += `<g transform="${spot}">${rimOf(tip, p, c.q, 1)}</g>`;
     runs.forEach((u, j) => { const [vx, vy] = V[u.d]; out[!L.hex && u.d % 2 === 0 ? 0 : 1] += `<g transform="translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) rotate(${Math.round(Math.atan2(vy, vx) * 180 / Math.PI)})">${flow(u, j, j === runs.length - 1, c.at + 1, p, age, len)}</g>`; });
-    out[2] = `<g transform="translate(${cx} ${cy})${L.hex ? ' scale(.94)' : ''}${d < 0 ? '' : ` rotate(${Math.round(Math.atan2(V[d][1], V[d][0]) * 180 / Math.PI)})`}">${canOf(tip, p, c.q)}</g>` + face(c, cx, cy, onto(mixed(p, 255, .4))); return out;
+    out[2] = `<g transform="${spot}">${canOf(tip, p, c.q)}</g>` + face(c, cx, cy, onto(mixed(p, 255, .4))); return out;
   }
   runs.forEach(u => { const [vx, vy] = V[u.d], a = Math.round(Math.atan2(vy, vx) * 180 / Math.PI), g = !L.hex && u.d % 2 === 0 ? 0 : 1; out[g] += `<rect x="${-w / 2}" y="${-w / 2}" width="${u.l * Z + w}" height="${w}" rx="${L.hex ? w / 2 : rad(w)}" fill="${p}" transform="translate(${u.x.toFixed(1)} ${u.y.toFixed(1)}) rotate(${a})"/>` + (bare ? [] : u.dots).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${t}" opacity=".5"/>`).join(''); });
   const f = `fill="${t === '#ffffff' ? '#000' : '#fff'}" opacity=".4"`;
