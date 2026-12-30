@@ -38,10 +38,13 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 <section class="scr" id="home"><div id="hero" aria-hidden="true"></div><h1 id="logo" aria-label="Spill"></h1>
 <button class="main" data-go="packs">Play</button><div class="two"><button data-go="how">How to play</button><button data-go="set">Settings</button></div><p id="total"></p><div id="add" hidden><p></p><button id="install" class="main" hidden>Install</button><button id="noadd" aria-label="Close tip">✕</button></div></section>
 <style>
-#packlist{padding:0 0 24px}#packlist h3{margin:0;padding:2px 18px 1px 22px;font-size:24px;font-weight:800;display:flex;align-items:center;background:color-mix(in srgb,var(--c) 34%,var(--bg));border-bottom:3px solid var(--c)}
-#packlist h3 span,#packlist button span{flex:1;text-align:left}#packlist div{margin-bottom:4px}
-#packlist button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 18px 0 22px;border-radius:0;background:none;font-size:24px;color:var(--t)}#packlist button:active{background:var(--panel)}
-#packlist small{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}#packlist em{width:40px;display:flex;justify-content:flex-end;font-size:25px}#packlist button:focus-visible{outline-offset:-4px}
+.list{padding:0 0 24px}.list h3{margin:0;padding:2px 18px 1px 22px;font-size:24px;font-weight:800;display:flex;align-items:center;background:color-mix(in srgb,var(--c) 34%,var(--bg));border-bottom:3px solid var(--c)}
+.list h3 span,.list button span{flex:1;text-align:left}.list div{margin-bottom:4px}
+.list button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 18px 0 22px;border-radius:0;background:none;font-size:24px;color:var(--t)}.list button:active{background:var(--panel)}
+.list small{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.list em{width:40px;display:flex;justify-content:flex-end;font-size:25px}.list button:focus-visible{outline-offset:-4px}
+#opts button,.line{font-size:20px;font-weight:700;color:var(--ink)}#opts em{width:auto;font-style:normal;font-size:20px;align-items:center}#opts em span{flex:none}#opts em .g{width:24px;height:24px}#opts div{padding-bottom:8px;margin:0}
+#opts .line{display:flex;align-items:center;min-height:44px;padding:0 8px 0 22px}.line>span{flex:1}#opts .line button{flex:none;width:46px;padding:0;font-size:26px;display:grid;place-items:center}.line b{width:44px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+#opts .ask{padding:6px 18px 10px 22px}#opts .ask p{margin:0 0 10px}#opts .ask span{display:flex;gap:8px}#opts .ask button{justify-content:center;border-radius:12px;background:var(--panel);font-size:18px}#opts .ask .yes{background:var(--c);color:var(--n)}#opts>.note{padding:4px 22px}
 .ok{color:var(--ok)}
 #levels .top h2{font-size:27px}#count{font-weight:800;font-size:18px;padding-right:4px}
 #pages{flex:1;min-height:0;margin:0 -14px;padding:0 14px;scroll-padding:0 14px;display:flex;gap:26px;align-items:center;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#pages::-webkit-scrollbar{display:none}
@@ -53,7 +56,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .page .no{opacity:.5}.page .no .i{font-size:min(7vw,30px);color:var(--ink);opacity:.5}.page .no b{display:none}
 #dots{display:flex;justify-content:center;flex:none}#dots button{background:none;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}#dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.35}#dots [aria-current=true]::before{opacity:1}
 </style>
-<section class="scr" id="packs" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Choose a pack</h2></div><div class="roll" id="packlist"></div></section>
+<section class="scr" id="packs" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Choose a pack</h2></div><div class="roll list" id="packlist"></div></section>
 <section class="scr" id="levels" hidden><div class="top"><button data-go="packs" aria-label="Back to packs" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2 id="packname"></h2><span id="count"></span></div><div id="pages"></div><div id="dots"><button data-page="0" aria-label="Levels 1 to 25"></button><button data-page="1" aria-label="Levels 26 to 50"></button></div></section>
 <style>
 .ic,.top .ic{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 2.300px currentColor;display:grid;place-items:center;flex:none;position:relative}.ic::after{content:"";position:absolute;inset:-10px}.ic .g{width:19px;height:19px;display:block}.top{min-height:40px}
@@ -74,18 +77,18 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 </section>
 <style>
 .demo{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 16px}.demo b{display:block;font-size:19px;line-height:1.2}.demo p{margin:3px 0 0;color:var(--soft)}.demo .i{font-size:64px;margin:auto;display:block}
-#set .prev{width:min(250px,62vw,27vh);margin:0 auto;flex:none}#set .prev>svg{display:block;width:100%}
+#look .prev{width:min(250px,62vw,27vh);margin:0 auto;flex:none}#look .prev>svg{display:block;width:100%}
 .themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.themes button{padding:8px 6px;min-height:72px;font-size:15px;display:grid;gap:6px;border:3px solid transparent}.themes i{display:flex;justify-content:center;gap:3px}.themes i u{width:11px;height:14px;border-radius:5px}
 [aria-pressed=true]{border-color:var(--ink)!important}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{flex:1 1 auto;border:3px solid transparent;min-height:46px}
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sw label,.big label{position:relative;display:block;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent);cursor:pointer}
 .sw input,.big input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.big span{display:block;text-align:center;font-size:15px;margin-top:3px}
-.vol{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:44px}.vol:focus-within{outline:none}.slide{flex:1;height:44px;cursor:pointer;touch-action:pan-y}.vol input{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink);pointer-events:none}.vol input:disabled{opacity:.4}.vol output{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
 .note{color:var(--soft);font-size:15px;margin:8px 0 0}
 </style>
-<section class="scr" id="how" hidden><div class="top"><button data-go="home" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
-<section class="scr" id="set" hidden><div class="top"><button id="setback" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Settings</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="opts"></div></section>
+<section class="scr" id="how" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
+<section class="scr" id="set" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2 id="settitle" aria-label="Settings"></h2></div><div class="roll list" id="opts"></div></section>
+<section class="scr" id="look" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.500M11.500 5.500L5 12l6.500 6.500"/></g></svg></button><h2>Theme and colors</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="looks"></div></section>
 <script>
 // Every pack: size, then 50 levels, two letters a cup.
 const PACKS = [
@@ -182,7 +185,8 @@ const SETS = {
 const THEMES = [['Night', '#14121d', '#08070d', '#262338', 'Vivid'], ['Sunny', '#ffcf33', '#2a2350', '#40386e', 'Pastel'], ['Paper', '#f4f4f6', '#ffffff', '#e3e4ea', 'Vivid'], ['Ocean', '#063a4f', '#032430', '#0e5069', 'Fruit'], ['Candy', '#ffc2d6', '#8d2f63', '#a8477c', 'Pastel'], ['Forest', '#1d3a2a', '#10231a', '#2c5440', 'Fruit'], ['Sunset', '#f2704e', '#4a1838', '#6b2a50', 'Pastel'], ['Clay', '#e9d3bb', '#5b3a2e', '#775043', 'Earth']];
 const themed = i => ({ theme: i, bg: THEMES[i][1], board: THEMES[i][2], tile: THEMES[i][3], paint: SETS[THEMES[i][4]].slice() });
 const CHOICE = { lane: ['Paint width', { full: 'Full', slim: 'Pipe' }], dots: ['Dots in spills', { on: 'On', off: 'Off' }], tone: ['Sound effects', { drop: 'On', off: 'Off' }], music: ['Soundtrack', { on: 'On', off: 'Off' }] };
-const SLIDER = { tone: 'vol', music: 'mvol' };
+// Volumes go from 0 (off) to 10, kept as 0 to 100
+const STEP = { mvol: ['Music', 'music', 'on'], vol: ['Sound effects', 'tone', 'drop'] }, loud = k => opt[STEP[k][1]] === 'off' ? 0 : Math.round(opt[k] / 10);
 let opt = { ...themed(0), lane: 'full', dots: 'on', tone: 'drop', vol: 60, music: 'on', mvol: 50, at: 0 };
 const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .04 ? c / 12.920 : ((c + .055) / 1.055) ** 2.400); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 const onto = h => lum(h) > .22 ? '#1b1730' : '#ffffff';
@@ -275,12 +279,13 @@ const paintBox = (L, s) => L.warp ? `<svg x="0" y="0" width="${L.W * Z}" height=
 function picture(L, pick) { const g = ['', '', ''], got = new Set(); L.cups.forEach((c, i) => { const o = laneOf(L, c, pick[i], pick[i] < 0 ? 0 : c.n - 1, c.n); g.forEach((_, j) => { g[j] += o[j]; }); if (pick[i] >= 0) trail(L, c.at, pick[i], c.n).forEach(x => got.add(x.lay)); }); return `<svg viewBox="${frameOf(L)}">${floorOf(L)}${paintBox(L, g.join(''))}${topOf(L, got)}</svg>`; }
 
 /* saving: everything stays on this device */
-let prog = {}, best = {}, cur = null;
+let wiped = 0, prog = {}, best = {}, cur = null;
 // Packs whose puzzles were replaced (v) keep their checks but start fresh on best moves
 const record = () => PACKS[pk].id + (PACKS[pk].v ? '~' + PACKS[pk].v : '') + '.' + lv;
 const mark = (p, i) => +(prog[PACKS[p].id]?.[i] || 0);
-const local = () => { try { localStorage.setItem('spill.v2', JSON.stringify({ prog, best, cur, opt })); } catch {} };
+const local = () => { try { localStorage.setItem('spill.v2', JSON.stringify({ prog, best, cur, opt, wiped })); } catch {} };
 function merge(o) {
+  const w = +o?.wiped || 0; if (w > wiped) { prog = {}; best = {}; cur = null; wiped = w; } if (w < wiped) o = { opt: o?.opt };
   for (const id in o?.prog || {}) if (id in byId && typeof o.prog[id] === 'string') prog[id] = Array.from({ length: 50 }, (_, i) => Math.max(+(prog[id]?.[i] || 0), +(o.prog[id][i] || 0) || 0)).join('');
   for (const k in o?.best || {}) if (+o.best[k]) best[k] = Math.min(best[k] || 999, +o.best[k]);
   if (o?.opt && +o.opt.at > opt.at) wear(o.opt);
@@ -293,7 +298,7 @@ const store = local;
 // The soundtrack. The file is one full loop with half a second of its own end before it and of its own start after it,
 // so any small delay an MP3 decoder adds still lands on matching sound and the join cannot be heard.
 const TRACK = 'music.mp3', LOOP = 192 * 60 / 70, LEAD = .25;
-let tune = null, fetching = false, song = null, songVol = null, began = 0, spot0 = 0;
+let tune = null, fetching = false, song = null, songVol = null, began = 0, spot0 = 32 * 60 / 70; // opens where the full band comes in, not on the quiet intro
 const wantMusic = () => TRACK && opt.music === 'on' && opt.mvol > 0 && !document.hidden;
 function music() {
   try {
@@ -305,14 +310,16 @@ function music() {
       // Unpacked at a lower rate than usual to go easy on phone memory
       fetch(TRACK).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 1, 32000).decodeAudioData(b, ok, no))).then(b => { tune = b; music(); }).catch(() => { fetching = false; }); return;
     }
-    const v = (opt.mvol / 100) ** 1.500 * .9, t = ac.currentTime;
+    const v = (opt.mvol / 100) ** 1.200 * .8, t = ac.currentTime;
     if (song) { songVol.gain.setTargetAtTime(v, t, .05); return; }
     song = ac.createBufferSource(); song.buffer = tune; song.loop = true; song.loopStart = LEAD; song.loopEnd = LEAD + LOOP;
-    songVol = ac.createGain(); songVol.gain.setValueAtTime(0, t); songVol.gain.setTargetAtTime(v, t, .6); song.connect(songVol).connect(ac.destination); song.start(t, LEAD + spot0); began = t;
+    songVol = ac.createGain(); songVol.gain.setValueAtTime(0, t); songVol.gain.setTargetAtTime(v, t, .07); song.connect(songVol).connect(ac.destination); song.start(t, LEAD + spot0); began = t;
   } catch {}
 }
-// Phones only allow sound after a tap
-addEventListener('click', () => { if (wantMusic() && (!song || ac.state !== 'running')) music(); }); document.addEventListener('visibilitychange', music);
+// The song is fetched, unpacked and lined up while the page opens. Phones hold all sound until the first touch, so that touch only has to let it go.
+const unlock = () => { if (wantMusic() && (!song || ac.state !== 'running')) music(); };
+for (const n of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(n, unlock, { passive: true }); document.addEventListener('visibilitychange', music);
+setTimeout(music, 0);
 let ac; function blip(f, d = .12, v = .08) {
   if (opt.tone === 'off' || !opt.vol) return; v *= opt.vol / 60; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, m = (f, type, d, v, g) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (g) o.frequency.exponentialRampToValueAtTime(f * g, t + d); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d); };
     m(f, 'sine', d, v, 1.350);
@@ -340,11 +347,11 @@ function chord() {
 }
 
 /* screens */
-let hints = 2, cameFrom = 'home', screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
+let hints = 2, back = {}, screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
 const tally = p => [...(prog[PACKS[p].id] || '')].filter(c => c > 0).length;
 const groups = [...new Set(PACKS.map(p => p.group))], hue = p => opt.paint[[2, 0, 3, 1, 4, 6, 5, 7, 8, 9, 2, 4, 0][groups.indexOf(PACKS[p].group)]];
 function show(s) {
-  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set']) $(x).hidden = x !== s;
+  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look']) $(x).hidden = x !== s;
   if (s === 'home') {
     const t = PACKS.reduce((a, _, i) => a + tally(i), 0); $('total').textContent = t ? `${t} of ${PACKS.length * 50} completed` : `${PACKS.length} packs, ${PACKS.length * 50} levels`;
   }
@@ -362,7 +369,7 @@ function show(s) {
     turn(here < 25 ? 0 : 1, true);
   }
   if (s === 'how') $('howto').innerHTML = HOW();
-  if (s === 'set') settings();
+  if (s === 'set') settings(); if (s === 'look') looks();
   if (s === 'play' && L) { build(); ui(); if (won) $('won').hidden = false; }
 }
 // The two pages of levels swipe sideways; the dots and arrow keys turn them too
@@ -490,7 +497,7 @@ $('hint').onclick = () => {
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < 49 ? open(pk, lv + 1) : show('packs');
 $('prev').onclick = () => open(pk, lv - 1); $('nxt').onclick = () => open(pk, lv + 1);
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (b.id === 'setback') show(cameFrom); else if (d.go) { if (d.go === 'set') cameFrom = screen; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.page) turn(+d.page); else if (d.lv) open(pk, +d.lv, true); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look)$/.test(d.go)) back[d.go] = screen; asking = false; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.page) turn(+d.page); else if (d.lv) open(pk, +d.lv, true); });
 addEventListener('keydown', e => { if (screen === 'levels' && /^Arrow(Left|Right)$/.test(e.key)) turn(e.key === 'ArrowRight' ? 1 : 0); if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') show('levels'); });
 
 /* how to play and settings */
@@ -510,27 +517,40 @@ const HOW = () => [
   [LOCK, 'Really hard', 'One level at a time. You have to finish a level to open the next, with no hints and no skipping. Every one can be worked out without guessing.'],
   ['', 'Where paint can stop', 'Paint must finish on a plain tile, never on a bridge, bend or portal.'],
 ].map(([a, b, c]) => `<div class="demo"><div>${a}</div><div><b>${b}</b><p>${c}</p></div></div>`).join('');
+const IC = p => `<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const ICONS = { more: IC('<path d="M9 5l7 7-7 7"/>'), how: IC('<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17.200v.1"/>'), share: IC('<path d="M12 15V3.500M8 7l4-4 4 4M6.500 11H5v10h14V11h-1.500"/>'), reset: IC('<path d="M4.500 12.500a7.500 7.500 0 1 0 2.300-6M5 3v4.500h4.500"/>') };
+const PAGE = !!document.querySelector('link[rel=manifest]'), rainbow = t => [...t].map((c, i) => `<span style="color:${readable(opt.paint[[0, 3, 2, 1, 4, 5][i % 6]])}">${c}</span>`).join('');
+let asking = false, shared = '';
 function settings() {
-  const y = $('opts').scrollTop, box = (id, v, name) => `<div><label style="background:${v}"><input type="color" id="${id}" value="${v}" aria-label="${name}"></label>${id[0] === 'p' ? '' : `<span>${name}</span>`}</div>`;
-  $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]);
-  $('opts').innerHTML = `<h3>Themes</h3><div class="themes">${THEMES.map((t, i) => `<button data-theme="${i}" aria-pressed="${opt.theme === i}" style="background:${t[1]};color:${onto(t[1])}"><i>${SETS[t[4]].slice(0, 5).map(c => `<u style="background:${c}"></u>`).join('')}</i>${t[0]}</button>`).join('')}</div>
-<h3>Colors</h3><p class="note" style="margin:0 0 8px">Tap one to change it.</p><div class="big">${box('c-bg', opt.bg, 'Background')}${box('c-board', opt.board, 'Board')}</div><div class="sw" style="margin-top:10px">${opt.paint.map((c, i) => box('p' + i, c, 'Paint ' + (i + 1))).join('')}</div>
-${Object.entries(CHOICE).map(([k, [name, o]]) => `<h3>${name}</h3><div class="pick">${Object.entries(o).map(([v, t]) => `<button data-opt="${k}" data-v="${v}" aria-pressed="${opt[k] === v}">${t}</button>`).join('')}</div>${SLIDER[k] ? `<label class="vol"><span>Volume</span><span class="slide"><input type="range" id="v-${SLIDER[k]}" min="0" max="100" step="5" value="${opt[SLIDER[k]]}" ${opt[k] === 'off' ? 'disabled' : ''}></span><output>${opt[SLIDER[k]]}%</output></label>` : ''}${k === 'music' && !TRACK ? '<p class="note">Music is coming soon. Your choice here will be ready for it.</p>' : ''}`).join('')}
-<p class="note">Your levels and look are saved on this device. Clearing your browser data erases them.</p>`;
+  const y = $('opts').scrollTop, band = (name, c, rows) => `<div style="--c:${opt.paint[c]};--n:${onto(opt.paint[c])}"><h3><span>${name}</span></h3>${rows.join('')}</div>`;
+  const step = k => `<div class="line" role="group" aria-label="${STEP[k][0]}"><span>${STEP[k][0]}</span><button data-step="${k}" data-by="-1" aria-label="${STEP[k][0]} quieter" ${loud(k) ? '' : 'disabled'}>−</button><b aria-live="polite">${loud(k) || 'off'}</b><button data-step="${k}" data-by="1" aria-label="${STEP[k][0]} louder" ${loud(k) < 10 ? '' : 'disabled'}>+</button></div>`;
+  const flip = k => `<button data-flip="${k}"><span>${CHOICE[k][0]}</span><em>${CHOICE[k][1][opt[k]].toLowerCase()}</em></button>`, row = (a, name, v) => `<button ${a}><span>${name}</span><em>${v}</em></button>`;
+  $('settitle').innerHTML = rainbow('Settings');
+  $('opts').innerHTML = band('Sound', 2, [step('mvol'), step('vol')]) + band('Look', 0, [row('data-go="look"', 'Theme and colors', rainbow((THEMES[opt.theme]?.[0] || 'custom').toLowerCase())), flip('lane'), flip('dots')])
+    + band('Help', 1, [row('data-go="how"', 'How to play', ICONS.how), ...(PAGE ? [row('data-act="share"', 'Share with friends', shared || ICONS.share)] : [])])
+    + band('Reset', 7, [asking ? '<div class="ask"><p>Erase every completed level and best score? This cannot be undone.</p><span><button data-act="keep">Keep them</button><button data-act="wipe" class="yes">Erase all</button></span></div>' : row('data-act="ask"', 'Reset progress', ICONS.reset)])
+    + `<p class="note">Your levels and look are saved on this device. Clearing your browser data erases them.</p>`;
   $('opts').scrollTop = y;
 }
+function looks() {
+  const y = $('looks').scrollTop, box = (id, v, name) => `<div><label style="background:${v}"><input type="color" id="${id}" value="${v}" aria-label="${name}"></label>${id[0] === 'p' ? '' : `<span>${name}</span>`}</div>`;
+  $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]);
+  $('looks').innerHTML = `<h3>Themes</h3><div class="themes">${THEMES.map((t, i) => `<button data-theme="${i}" aria-pressed="${opt.theme === i}" style="background:${t[1]};color:${onto(t[1])}"><i>${SETS[t[4]].slice(0, 5).map(c => `<u style="background:${c}"></u>`).join('')}</i>${t[0]}</button>`).join('')}</div>
+<h3>Colors</h3><p class="note" style="margin:0 0 8px">Tap one to change it.</p><div class="big">${box('c-bg', opt.bg, 'Background')}${box('c-board', opt.board, 'Board')}</div><div class="sw" style="margin-top:10px">${opt.paint.map((c, i) => box('p' + i, c, 'Paint ' + (i + 1))).join('')}</div>`;
+  $('looks').scrollTop = y;
+}
 const changed = () => { opt.at = Date.now(); dress(); store(); };
-$('opts').addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if (d.theme) Object.assign(opt, themed(+d.theme)); else if (d.opt) { opt[d.opt] = d.v; } changed(); settings(); music(); blip(440); });
-// Touch a slider anywhere and the knob jumps there and stays under your finger
-let sliding = null;
-const slideTo = e => { const b = sliding.getBoundingClientRect(), v = Math.max(0, Math.min(100, Math.round((e.clientX - b.left - 8) / (b.width - 16) * 20) * 5)); if (v !== +sliding.value) { sliding.value = v; sliding.dispatchEvent(new Event('input', { bubbles: true })); } };
-$('opts').addEventListener('pointerdown', e => { const a = e.target.closest('.slide'), i = a?.firstElementChild; if (!i || i.disabled || e.button) return; sliding = i; try { a.setPointerCapture(e.pointerId); } catch {} slideTo(e); });
-$('opts').addEventListener('click', e => { if (e.target.closest('.vol')) e.preventDefault(); });
-$('opts').addEventListener('pointermove', e => { if (sliding) slideTo(e); });
-for (const n of ['pointerup', 'pointercancel']) $('opts').addEventListener(n, () => { if (sliding) { const i = sliding; sliding = null; i.dispatchEvent(new Event('change', { bubbles: true })); } });
-// Hear the new level once the slider is let go
-$('opts').addEventListener('change', e => { if (e.target.id === 'v-vol') blip(440); });
-$('opts').addEventListener('input', e => { const { id, value } = e.target; if (id.startsWith('v-')) { opt[id.slice(2)] = +value; e.target.closest('.vol').querySelector('output').textContent = value + '%'; opt.at = Date.now(); store(); music(); return; } if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); document.querySelectorAll('[data-theme][aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', false)); });
+$('opts').addEventListener('click', async e => {
+  const d = e.target.closest('button')?.dataset; if (!d || d.go) return;
+  if (d.step) { const [, on, yes] = STEP[d.step], n = Math.max(0, Math.min(10, loud(d.step) + +d.by)); opt[on] = n ? yes : 'off'; opt[d.step] = n * 10; changed(); settings(); music(); if (d.step === 'vol') blip(440); $('opts').querySelector(`[data-step=${d.step}][data-by="${d.by}"]`)?.focus({ preventScroll: true }); return; }
+  if (d.flip) { const k = Object.keys(CHOICE[d.flip][1]); opt[d.flip] = k[(k.indexOf(opt[d.flip]) + 1) % k.length]; changed(); }
+  if (d.act === 'ask' || d.act === 'keep') asking = d.act === 'ask';
+  if (d.act === 'wipe') { prog = {}; best = {}; cur = null; L = null; wiped = Date.now(); asking = false; back.set = 'home'; store(); }
+  if (d.act === 'share') { const url = location.href.split('#')[0]; try { if (navigator.share) await navigator.share({ title: 'Spill', text: 'Pour the paint. Fill the board.', url }); else { await navigator.clipboard.writeText(url); shared = 'link copied'; setTimeout(() => { shared = ''; if (screen === 'set') settings(); }, 2500); } } catch {} }
+  settings(); blip(440); if (asking) $('opts').querySelector('.ask').scrollIntoView({ block: 'nearest' });
+});
+$('looks').addEventListener('click', e => { const t = e.target.closest('[data-theme]')?.dataset.theme; if (!t) return; Object.assign(opt, themed(+t)); changed(); looks(); blip(440); });
+$('looks').addEventListener('input', e => { const { id, value } = e.target; if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); document.querySelectorAll('[data-theme][aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', false)); });
 
 const load = o => { merge({ ...o, opt: null }); if (o?.opt) wear(o.opt); if (o?.cur && o.cur.id in byId) cur = o.cur; };
 try { load(JSON.parse(localStorage.getItem('spill.v2'))); } catch {}
