@@ -39,11 +39,15 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 <button class="main" data-go="packs">Play</button><div class="two"><button data-go="how">How to play</button><button data-go="set">Settings</button></div><p id="total"></p><div id="add" hidden><p></p><button id="install" class="main" hidden>Install</button><button id="noadd" aria-label="Close tip">✕</button></div></section>
 <style>
 #packs .top h2,#set .top h2,#look .top h2,#how .top h2,#levels .top h2{font-size:min(8.200vw,32px);line-height:1.05}
-#packlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;align-content:start;padding-top:4px}
-.col{display:grid;gap:12px}.chip{border-radius:14px;overflow:hidden;background:var(--panel)}.chip.all{grid-column:1/-1}.chip.all>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.chip h3{margin:0;padding:11px 10px 9px;font-size:min(3.700vw,17px);line-height:1.2;font-weight:900;white-space:nowrap}
-.chip button{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%;height:72px;padding:8px 10px;border-radius:0;font-size:20px;line-height:1.1;font-weight:900;text-align:left;background:var(--s);color:var(--t)}.chip button:active{filter:brightness(.92)}.chip button:focus-visible{outline-offset:-4px;outline-color:var(--t)}
-.chip h3 small{display:block;color:var(--soft);font-variant-numeric:tabular-nums}.chip.all h3{display:flex;justify-content:space-between;align-items:baseline}.chip.all button{font-size:min(4.300vw,20px)}.chip small{font-size:13px;font-weight:800;white-space:nowrap}.chip .i{color:inherit}
+#packlist h3{margin:16px 0 8px;font-size:17px;font-weight:900;color:var(--soft)}#packlist h3:first-child{margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.card{display:grid;grid-template-rows:74px auto auto 1fr;padding:0;border-radius:14px;overflow:hidden;text-align:left;line-height:1.2;background:var(--panel)}.card .v{display:grid;place-items:center;padding:9px 8px 5px;min-height:0}.card .v>svg{height:60px;max-width:100%}
+.card b{padding:0 9px;font-size:min(3.750vw,15px);font-weight:900;white-space:nowrap}.card small{padding:1px 9px 9px;font-size:13px;color:var(--soft);white-space:nowrap}
+.sws{display:flex;height:22px;align-self:end}.sws i{flex:1;display:grid;place-items:center;background:var(--s);color:var(--t)}.sws .i{width:13px;height:13px;color:inherit}
+.card.w{grid-column:1/-1;grid-template:1fr auto 22px/112px 1fr}.card.w .v{grid-row:1/3;height:80px}.card.w b{align-self:end;font-size:17px}.card.w small{padding-bottom:18px}.card.w .sws{grid-column:1/-1}
+.card[aria-expanded=true]{box-shadow:0 0 0 3px var(--ink)}.card[aria-expanded=true] .sws{opacity:0}
+#open{grid-column:1/-1;position:relative;z-index:1;border-radius:14px;background:var(--panel)}#open header{padding:11px 12px 12px}#open header div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:20px;font-weight:900}#open header small{font-size:15px;font-weight:800;white-space:nowrap}#open p{margin:3px 0 0;font-size:15px;line-height:1.35;color:var(--soft)}
+.sizes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sizes button{grid-column:span var(--k,1);position:relative;height:74px;padding:0;border-radius:0;background:none;color:var(--t);display:grid;align-content:center;justify-items:center;gap:4px;line-height:1.1}.sizes button>i{position:absolute;inset:0 -.3px 0 0;background:var(--s);transform-origin:0 0}.sizes .l>i{border-bottom-left-radius:14px}.sizes .r>i{border-bottom-right-radius:14px}.sizes b,.sizes small{position:relative;white-space:nowrap}.sizes b{font-size:min(4.800vw,20px);font-weight:900}.sizes .long b{font-size:min(4.200vw,17px)}.sizes small{font-size:min(3.100vw,13px);font-weight:800}.sizes .i{color:inherit}.sizes button:active>i{filter:brightness(.9)}.sizes button:focus-visible{outline-offset:-5px;outline-color:var(--t);z-index:1}
 .ok{color:var(--ok)}#levels .top h2{display:flex;align-items:center;gap:8px;white-space:nowrap}#levels .top .i{font-size:26px}#levels .top.long h2{font-size:min(5.700vw,23px)}#count{font-weight:800;font-size:17px;white-space:nowrap}
 #grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 11px;align-items:start;align-content:start;padding-top:6px}
 #grid button{min-height:0;padding:0;background:none;border-radius:16%/14%;display:block;width:100%;font-size:15px;line-height:20px;content-visibility:auto;contain-intrinsic-size:62px 82px}
@@ -396,19 +400,50 @@ function thumb(p, i) {
   const g = ['', '']; L.cups.forEach(c => { if (c.n < 2) { const [x, y] = pos(L, c.at); g[1] += `<rect x="${x - 27}" y="${y - 27}" width="54" height="54" rx="9" fill="${opt.paint[c.c]}"/>`; } else { const o = laneOf(L, c, c.d, c.n - 1, c.n); g[0] += o[0]; g[1] += o[1]; } });
   bare = false; return `<svg viewBox="${fr}" aria-hidden="true">${base}${paintBox(L, g.join(''))}</svg>`;
 }
+// The pack list: a card for each type of board. Tapping one opens its packs underneath.
+const SECTIONS = [['Classic boards', ['Squares', 'Big squares', 'Rectangles', 'Cutouts']], ['Boards with a twist', ['Crossings', 'Walls', 'Corners', 'Tunnels', 'Wraparound', 'Six ways', 'Mystery']], ['For experts', ['Really hard']]];
+const ABOUT = { Squares: 'Plain square boards. The best place to start.', 'Big squares': 'The same rules with a lot more room.', Rectangles: 'Boards that are taller than they are wide.', Cutouts: 'Boards with pieces missing.', Crossings: 'Two paints cross here: one goes across, one goes up and down.', Walls: 'Paint cannot get through a wall.', Corners: 'Paint turns the corner and keeps going.', Tunnels: 'Paint goes in one tunnel and out of its match.', Wraparound: 'Paint that leaves one side comes back in on the other.', 'Six ways': 'Six ways to pour instead of four.', Mystery: '∞ cans have no set number. You choose, from 2 to 5 tiles.', 'Really hard': 'One level at a time, with no hints and no skipping.' };
+// A level from the pack, most of the way to solved
+const partly = id => { const L = read(byId[id], 0); return picture(L, L.cups.map((c, i) => c.n > 1 && i < L.cups.length * .7 ? c.d : -1)); };
+const PORTRAIT = { Squares: () => partly('s4'), 'Big squares': () => partly('s9'), Rectangles: () => partly('r4x5'), Cutouts: () => partly('shape-small'), 'Really hard': () => partly('h1'),
+  Crossings: () => mini(3, 3, [{ at: 3, n: 3 }, { at: 1, n: 3 }], [1, 2], ' . .+. . '), Walls: () => mini(3, 2, [{ at: 0, n: 2 }, { at: 2, n: 2 }, { at: 3, n: 2 }], [1, 2, 1], null, { walls: new Set(['1:1', '4:1']) }), Corners: () => mini(3, 2, [{ at: 0, n: 4 }], [1], '..\\  .'), Tunnels: () => mini(4, 2, [{ at: 0, n: 4 }], [1], '.a    a.'), Wraparound: () => mini(3, 2, [{ at: 2, n: 3 }, { at: 3, n: 3 }], [1, 1], null, { warp: 1 }), 'Six ways': () => mini(3, 3, [{ at: 0, n: 3 }, { at: 1, n: 2 }, { at: 3, n: 2 }], [2, 2, 2], '.. .... .', { hex: 1 }), Mystery: () => mini(3, 2, [{ at: 0, n: 3, q: 1 }, { at: 3, n: 2, q: 1 }, { at: 5, n: 2 }], [1, -1, -1]) };
+const packsOf = g => PACKS.map((p, i) => i).filter(i => PACKS[i].group === g), sumOf = g => { const m = packsOf(g), n = m.reduce((a, i) => a + tally(i), 0); return `${n === m.length * 50 ? DONE : ''} ${n} of ${m.length * 50}`; };
+const tone = (g, j) => { const m = packsOf(g), c = shade(hue(m[0]), j, m.length); return `--s:${c};--t:${over(c)}`; };
+const cardOf = g => `<button class="card${/Cut|Mys|hard/.test(g) ? ' w' : ''}" data-type="${g}" aria-expanded="${opened === g}"><span class="v" aria-hidden="true">${PORTRAIT[g]()}</span><b>${g}</b><small>${sumOf(g)}</small><span class="sws">${packsOf(g).map((i, j) => `<i style="${tone(g, j)}">${tally(i) === 50 ? DONE : ''}</i>`).join('')}</span></button>`;
+let opened = null, folding = null;
+const cardFor = g => $('packlist').querySelector(`[data-type="${g}"]`);
+// Puts the open packs under the row their card is in
+function unfold(g) {
+  const m = packsOf(g), n = m.length, top = n === 7 ? 4 : n === 6 ? 3 : n, low = n - top, box = document.createElement('div'); box.id = 'open';
+  box.innerHTML = `<header><div><span>${g}</span><small>${sumOf(g)}</small></div><p>${ABOUT[g]}</p></header><div class="sizes" style="--n:${low === 3 && top === 4 ? 12 : top}">${m.map((i, j) => { const last = low ? j >= top : true, t = tally(i); return `<button data-pack="${i}" class="${last && j === (low ? top : 0) ? 'l' : ''} ${j === n - 1 ? 'r' : ''} ${PACKS[i].name.length > 6 ? 'long' : ''}" style="${tone(g, j)}${n === 7 ? `;--k:${j < 4 ? 3 : 4}` : ''}"><i></i><b>${PACKS[i].name}</b><small>${t === 50 ? DONE + ' Done' : t ? t + ' of 50' : 'New'}</small></button>`; }).join('')}</div>`;
+  let at = cardFor(g); at.setAttribute('aria-expanded', true); const y = at.offsetTop; while (at.nextElementSibling && Math.abs(at.nextElementSibling.offsetTop - y) < 4) at = at.nextElementSibling; at.after(box); return box;
+}
+// The small swatches on the card drop down, then spread out into the pack buttons. Closing plays it backwards.
+function slide(g, box, away, done) {
+  if (calm || !box.animate) return done?.();
+  const small = [...cardFor(g).querySelectorAll('.sws i')], T = 400, how = { duration: T, fill: 'both', direction: away ? 'reverse' : 'normal' }, list = $('packlist'), runs = [];
+  box.querySelectorAll('.sizes button').forEach((b, j) => { const p = b.firstChild, A = small[j].getBoundingClientRect(), B = p.getBoundingClientRect(), at = (x, y, w, h) => `translate(${x}px,${y}px) scale(${w},${h})`, sx = A.width / B.width, dx = A.left - B.left;
+    runs.push(p.animate([{ transform: at(dx, A.top - B.top, sx, A.height / B.height), easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: at(dx, 0, sx, 1), offset: .45, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: 'none' }], how));
+    [b.children[1], b.children[2]].forEach(x => runs.push(x.animate([{ opacity: 0 }, { opacity: 0, offset: .65 }, { opacity: 1 }], how))); });
+  runs.push(box.firstChild.animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], how));
+  const grow = box.animate([{ height: '0px', marginBottom: '-9px', easing: 'cubic-bezier(.3,.3,.5,1)' }, { height: box.offsetHeight + 'px', marginBottom: '0px', offset: .42 }, { height: box.offsetHeight + 'px', marginBottom: '0px' }], how); runs.push(grow);
+  // Keep the open packs on screen while they grow
+  const follow = () => { if (folding !== end || away) return; const over = box.getBoundingClientRect().bottom + 8 - list.getBoundingClientRect().bottom; if (over > 0) list.scrollTop += over; requestAnimationFrame(follow); };
+  const end = () => { if (folding !== end) return; follow(); folding = null; runs.forEach(a => a.cancel()); done?.(); }; folding = end; grow.onfinish = end; follow();
+}
+$('packlist').addEventListener('click', e => {
+  const g = e.target.closest('[data-type]')?.dataset.type; if (!g) return; folding?.(); const list = $('packlist'), card = cardFor(g), old = $('open'); blip(440);
+  if (opened === g) { opened = null; return slide(g, old, true, () => { old.remove(); card.setAttribute('aria-expanded', false); }); }
+  if (old) { const y = card.getBoundingClientRect().top; cardFor(opened).setAttribute('aria-expanded', false); old.remove(); list.scrollTop += card.getBoundingClientRect().top - y; }
+  opened = g; slide(g, unfold(g), false);
+});
 function show(s) {
   screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look']) $(x).hidden = x !== s; $('wash').toggleAttribute('hidden', s !== 'home');
   if (s === 'home') {
     const t = PACKS.reduce((a, _, i) => a + tally(i), 0); $('total').textContent = t ? `${t} of ${PACKS.length * 50} completed` : `${PACKS.length} packs, ${PACKS.length * 50} levels`;
   }
   if (s === 'packs') {
-    const y = $('packlist').scrollTop, cols = [[], [], []], tall = [0, 0, 0]; let wideOne = '';
-    groups.forEach(g => {
-      const mine = PACKS.map((p, i) => i).filter(i => PACKS[i].group === g), col = hue(mine[0]), hard = PACKS[mine[0]].hard, all = mine.length * 50, sum = mine.reduce((a, i) => a + tally(i), 0);
-      const card = `<div class="chip${hard ? ' all' : ''}"><h3>${g}<small>${sum === all ? DONE + ' All done' : `${sum} of ${all}`}</small></h3><div>${mine.map((i, j) => { const c = shade(col, j, mine.length), n = tally(i); return `<button data-pack="${i}" style="--s:${c};--t:${over(c)}">${PACKS[i].name}<small>${n === 50 ? DONE + ' All done' : n ? n + ' of 50' : 'New'}</small></button>`; }).join('')}</div></div>`;
-      if (hard) { wideOne = card; return; } const k = tall.indexOf(Math.min(...tall)); cols[k].push(card); tall[k] += mine.length * 72 + 72;
-    });
-    $('packlist').innerHTML = cols.map(c => `<div class="col">${c.join('')}</div>`).join('') + wideOne; $('packlist').scrollTop = y;
+    const y = $('packlist').scrollTop; $('packlist').innerHTML = SECTIONS.map(([name, types]) => `<h3>${name}</h3><div class="cards">${types.map(cardOf).join('')}</div>`).join(''); if (opened) unfold(opened); $('packlist').scrollTop = y;
   }
   if (s === 'levels') {
     const n = tally(pk), mine = cur?.id === PACKS[pk].id ? cur.i : -1, first = Array.from({ length: 50 }, (_, i) => i).find(i => !mark(pk, i)), here = mine >= 0 ? mine : first ?? -1;
