@@ -43,7 +43,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .col{display:grid;gap:12px}.chip{border-radius:14px;overflow:hidden;background:var(--panel)}.chip.all{grid-column:1/-1}.chip.all>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .chip h3{margin:0;padding:11px 10px 9px;font-size:min(3.700vw,17px);line-height:1.2;font-weight:900;white-space:nowrap}
 .chip button{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%;height:72px;padding:8px 10px;border-radius:0;font-size:20px;line-height:1.1;font-weight:900;text-align:left;background:var(--s);color:var(--t)}.chip button:active{filter:brightness(.92)}.chip button:focus-visible{outline-offset:-4px;outline-color:var(--t)}
-.chip.all button{font-size:min(4.300vw,20px)}.chip small{font-size:13px;font-weight:800;white-space:nowrap}.chip .i{color:inherit}
+.chip h3 small{display:block;color:var(--soft);font-variant-numeric:tabular-nums}.chip.all h3{display:flex;justify-content:space-between;align-items:baseline}.chip.all button{font-size:min(4.300vw,20px)}.chip small{font-size:13px;font-weight:800;white-space:nowrap}.chip .i{color:inherit}
 .ok{color:var(--ok)}#levels .top h2{display:flex;align-items:center;gap:8px;white-space:nowrap}#levels .top .i{font-size:26px}#levels .top.long h2{font-size:min(5.700vw,23px)}#count{font-weight:800;font-size:17px;white-space:nowrap}
 #grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 11px;align-items:start;align-content:start;padding-top:6px}
 #grid button{min-height:0;padding:0;background:none;border-radius:16%/14%;display:block;width:100%;font-size:15px;line-height:20px;content-visibility:auto;contain-intrinsic-size:62px 82px}
@@ -363,9 +363,9 @@ function show(s) {
   if (s === 'packs') {
     const y = $('packlist').scrollTop, cols = [[], [], []], tall = [0, 0, 0]; let wideOne = '';
     groups.forEach(g => {
-      const mine = PACKS.map((p, i) => i).filter(i => PACKS[i].group === g), col = hue(mine[0]), hard = PACKS[mine[0]].hard;
-      const card = `<div class="chip${hard ? ' all' : ''}"><h3>${g}</h3><div>${mine.map((i, j) => { const c = shade(col, j, mine.length), n = tally(i); return `<button data-pack="${i}" style="--s:${c};--t:${over(c)}">${PACKS[i].name}<small>${n === 50 ? DONE + ' All done' : n ? n + ' of 50' : 'New'}</small></button>`; }).join('')}</div></div>`;
-      if (hard) { wideOne = card; return; } const k = tall.indexOf(Math.min(...tall)); cols[k].push(card); tall[k] += mine.length * 72 + 54;
+      const mine = PACKS.map((p, i) => i).filter(i => PACKS[i].group === g), col = hue(mine[0]), hard = PACKS[mine[0]].hard, all = mine.length * 50, sum = mine.reduce((a, i) => a + tally(i), 0);
+      const card = `<div class="chip${hard ? ' all' : ''}"><h3>${g}<small>${sum === all ? DONE + ' All done' : `${sum} of ${all}`}</small></h3><div>${mine.map((i, j) => { const c = shade(col, j, mine.length), n = tally(i); return `<button data-pack="${i}" style="--s:${c};--t:${over(c)}">${PACKS[i].name}<small>${n === 50 ? DONE + ' All done' : n ? n + ' of 50' : 'New'}</small></button>`; }).join('')}</div></div>`;
+      if (hard) { wideOne = card; return; } const k = tall.indexOf(Math.min(...tall)); cols[k].push(card); tall[k] += mine.length * 72 + 72;
     });
     $('packlist').innerHTML = cols.map(c => `<div class="col">${c.join('')}</div>`).join('') + wideOne; $('packlist').scrollTop = y;
   }
