@@ -1,6 +1,6 @@
 # Spill
 
-A relaxed puzzle game. Swipe each cup to pour its paint, and fill the whole board. 48 packs, 2,400 levels.
+A relaxed puzzle game. Swipe each can to pour its paint, and fill the whole board. 48 packs, 2,400 levels.
 
 It is a plain web page with no build step and no server. Progress is saved on the player's own device.
 
