@@ -62,7 +62,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 <style>
 .ic{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;display:grid;place-items:center;flex:none}.g{width:22px;height:22px;display:block;flex:none}.top{min-height:44px;gap:10px}
 #out{display:flex;align-items:center;gap:4px;background:none;min-height:44px;padding:0 12px 0 0;margin-left:-4px;font-size:18px}#play .top{justify-content:space-between}
-#head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;height:58px;flex:none;white-space:nowrap}#ltitle{margin:0;font-size:36px;line-height:1.1;font-weight:900}#ltitle .i{font-size:27px;margin-left:8px;vertical-align:-.05em}#left{font-size:17px;font-weight:800}
+#head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;height:58px;flex:none;white-space:nowrap}#ltitle{margin:0;font-size:36px;line-height:1.1;font-weight:900}#ltitle.mine{font-size:min(6.800vw,27px);display:flex;align-items:center;min-width:0}#ltitle.mine span{overflow:hidden;text-overflow:ellipsis}#ltitle .i{font-size:27px;margin-left:8px;vertical-align:-.05em}#left{font-size:17px;font-weight:800}
 #say{margin:0;min-height:2.8em;text-align:center;font-size:15px;line-height:1.4;flex:none}
 #stage{margin:0 -6px;flex:1;min-height:0;position:relative;touch-action:none;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center}#head{padding:0 6px}#sv{flex:none;width:min(100cqw,(100cqh - 58px)*var(--r,1));aspect-ratio:var(--r,1)}
 #bar{display:flex;gap:10px;flex:none}#bar button{flex:1;min-height:66px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;line-height:1.2}#hint[hidden]{display:none}#hint.out{opacity:.45}@media(max-height:640px){#bar button{min-height:52px}}#bar.off{visibility:hidden}
@@ -91,7 +91,30 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 <section class="scr" id="how" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
 <section class="scr" id="set" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Settings</h2></div><div class="prev" id="show" aria-hidden="true"></div><div class="roll" id="opts"></div></section>
 <section class="scr" id="look" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Your own colors</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="looks"></div></section>
-<section class="scr" id="move" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Move my progress</h2></div><div class="roll" id="moving"></div></section>
+<section class="scr" id="move" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Move my progress</h2></div><div class="roll" id="moving"></div></section><style>
+#made{border-radius:14px;background:var(--panel)}#made header{padding:12px 13px 0}#made header div{display:flex;align-items:baseline;gap:12px}#made header b{font-size:min(7.200vw,28px);line-height:1.15;font-weight:900}#made header small{font-size:15px;font-weight:800}#made p{margin:3px 0 12px;font-size:15px;line-height:1.35;color:var(--soft)}
+#made .new{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 26px);margin:0 13px;min-height:50px;font-size:18px;background:var(--ink);color:var(--bg)}#made .paste{display:block;margin:4px auto 6px;min-height:44px;background:none;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;align-items:center;position:relative;border-top:2px solid color-mix(in srgb,var(--ink) 9%,transparent)}.row .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:none;border-radius:12px;padding:9px 0 9px 13px}.row .go>svg{width:64px;height:64px;flex:none}.row .go>span{min-width:0;flex:1}.row b{display:block;font-size:18px;line-height:1.2;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uses{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:5px;align-items:center;color:var(--soft)}.uses svg{width:19px;height:19px}.uses i{font-style:normal;font-size:12.500px;line-height:1;font-weight:800;padding:4px 7px;border-radius:7px;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);white-space:nowrap}
+.more{width:46px;padding:0;display:grid;place-items:center;background:none;margin-right:4px;flex:none}.more svg{width:24px;height:24px}.menu{position:absolute;right:10px;top:62px;z-index:5;width:158px;border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:0 10px 34px #000a}.menu.up{top:auto;bottom:62px}.menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:0;background:none;color:var(--bg);font-size:18px}.menu button+button{border-top:2px solid color-mix(in srgb,var(--bg) 14%,transparent)}.menu svg{width:21px;height:21px}
+#make .top{justify-content:space-between}#mkout{display:flex;align-items:center;gap:4px;background:none;min-height:44px;padding:0 12px 0 0;margin-left:-4px;font-size:18px}#mkhead{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;flex:none}
+#mkname{display:flex;align-items:center;gap:8px;min-width:0;cursor:text}#mkname>span{display:inline-grid;min-width:0;overflow:hidden}#mkname>span::after{content:attr(data-v);visibility:hidden;white-space:pre;grid-area:1/1;padding-right:4px}#mkname input{grid-area:1/1;width:100%;min-width:0;padding:0;margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);outline:none;-webkit-user-select:text;user-select:text}#mkname input:focus{border-color:var(--ink)}#mkname input,#mkname>span::after{font:900 min(6.800vw,27px)/1.3 Nunito,system-ui,sans-serif}.pen{width:20px;height:20px;flex:none;opacity:.6}
+#mkleft{flex:none;font-size:16px;font-weight:800;white-space:nowrap}#mkleft button{min-height:44px;padding:0 20px;font-size:18px;font-weight:900;border-radius:12px;background:#34d76b;color:#10151a}
+#desk{flex:1;min-height:0;margin:0 -6px;container-type:size;display:grid;place-items:center;touch-action:none}#mk{display:block;width:min(100cqw,100cqh*var(--r,1));aspect-ratio:var(--r,1);overflow:visible}
+#tools{flex:none;background:var(--panel);border-radius:18px;padding:8px 8px 10px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:13px;background:color-mix(in srgb,var(--bg) 60%,transparent)}.tabs button{min-height:42px;padding:0;border-radius:10px;font-size:17px;font-weight:900;color:var(--soft);background:none}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+#tray{height:132px;display:flex;flex-direction:column;justify-content:center}.kinds{display:flex;gap:4px;margin:4px 0 8px}.kinds button{flex:auto;min-height:36px;padding:0 6px;border-radius:10px;font-size:min(3.700vw,15px);white-space:nowrap;color:var(--soft);background:none}.kinds [aria-pressed=true]{background:color-mix(in srgb,var(--ink) 20%,var(--bg));color:var(--ink)}
+.pre{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:3px 8px}.pre::-webkit-scrollbar{display:none}.pre button{flex:none;width:68px;min-height:74px;display:grid;justify-items:center;align-content:center;gap:3px;padding:4px 0;border-radius:12px;font-size:13.500px;line-height:1.1;background:color-mix(in srgb,var(--ink) 7%,transparent)}.pre [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}.pre svg{height:40px;width:54px}
+.cans{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:center}.cans button{min-height:52px;padding:0 3px;background:none;touch-action:none;display:grid;place-items:center}.cans svg{height:32px;display:block}
+.sps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.sps button{touch-action:none;min-height:84px;padding:6px 0;display:grid;justify-items:center;align-content:center;gap:4px;border-radius:12px;font-size:min(3.300vw,13px);line-height:1.1;background:color-mix(in srgb,var(--ink) 7%,transparent)}.sps button:disabled{opacity:.35}.sps svg{width:44px;height:44px}
+#mktip{margin:4px 6px 0;height:2.700em;display:grid;place-items:center;text-align:center;font-size:14.500px;line-height:1.35;font-weight:700;color:var(--soft)}#mktip.no{color:var(--bad)}#fly{position:fixed;left:0;top:0;z-index:8;pointer-events:none;filter:drop-shadow(0 9px 7px #0009)}#fly svg{display:block;overflow:visible}
+#pop{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0009;animation:fade .2s both}#pop[hidden]{display:none}#pop>div{width:min(320px,92%);max-height:94%;overflow-y:auto;background:var(--bg);border-top:14px solid var(--c);border-radius:18px;padding:22px 20px 20px;text-align:center;box-shadow:0 14px 50px #000a;animation:up .35s cubic-bezier(.2,1.500,.5,1) both}#pop b{display:block;font-size:30px;line-height:1.15;font-weight:900;color:var(--t);overflow-wrap:anywhere}#pop p{margin:8px 0 6px;font-size:17px;line-height:1.35}#pop button{width:100%;min-height:54px;margin-top:10px;font-size:19px}#pop svg.lv,#pop .pic svg{width:150px;height:150px;margin-bottom:6px}#pop textarea{display:block;width:100%;height:84px;margin:10px 0 0;padding:11px 12px;border:0;border-radius:12px;resize:none;background:var(--panel);color:var(--ink);font:600 16px/1.35 Nunito,system-ui,sans-serif;word-break:break-all;-webkit-user-select:text;user-select:text}
+@media(max-height:660px){#tray{height:112px}.sps button{min-height:76px}.cans button{min-height:46px}#mktip{font-size:13.500px;margin-top:0}}
+</style>
+<section class="scr" id="make" hidden><div class="top"><button id="mkout" aria-label="Back to Creations"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg><span>Creations</span></button><button id="mkundo" class="ic" aria-label="Undo"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 14L4 9.500 8.500 5M4.500 9.500H14a5 5 0 0 1 0 10h-3"/></g></svg></button></div>
+<div id="mkhead"><label id="mkname"><span><input size="1" maxlength="24" aria-label="Level name" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></span><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/></g></svg></label><span id="mkleft"></span></div>
+<div id="desk"><svg id="mk" role="img" aria-label="The level you are making"></svg></div>
+<div id="tools"><div class="tabs" role="tablist"><button role="tab" data-tab="board">Board</button><button role="tab" data-tab="paint">Paint</button><button role="tab" data-tab="special">Special</button></div><div id="tray"></div><p id="mktip" aria-live="polite"></p></div></section>
+<div id="pop" role="dialog" aria-modal="true" hidden><div></div></div>
 <script>
 // Every pack: size, then 100 levels, two letters a cup.
 const PACKS = [
@@ -157,6 +180,7 @@ function over(B, i, d) {
   let r = Math.floor(i / B.W), c = i % B.W, far = false; if (B.walls && B.walls.has(i + ':' + d)) return [-1];
   if (B.hex) { const o = r % 2; if (d === 1) c++; else if (d === 4) c--; else { r += d === 0 || d === 5 ? -1 : 1; c += d < 3 ? o : o - 1; } }
   else { r += VEC[d][1]; c += VEC[d][0]; if (B.warp) { far = r < 0 || c < 0 || r >= B.H || c >= B.W; r = (r + B.H) % B.H; c = (c + B.W) % B.W; } }
+  if (far && B.warps && !B.warps.has(d % 2 ? 'r' + Math.floor(i / B.W) : 'c' + i % B.W)) return [-1];
   return r < 0 || c < 0 || r >= B.H || c >= B.W || B.k[r * B.W + c] === ' ' ? [-1] : [r * B.W + c, far];
 }
 // Tiles covered after the cup, in order, as far as the board allows. Each: tile, layer, heading, how it got there.
@@ -243,7 +267,8 @@ function floorOf(L) {
   if (L.hex) return each((x, y) => hexAt(x, y, 38, opt.board)) + each((x, y) => hexAt(x, y, 28, opt.tile));
   if (k.includes(' ')) s += each((x, y) => `<rect x="${x - 36}" y="${y - 36}" width="72" height="72" rx="10" fill="${opt.board}"/>`);
   else s += `<rect x="-7" y="-7" width="${W * Z + 14}" height="${H * Z + 14}" rx="${rad(40) + 9}" fill="${opt.board}"/>`;
-  if (L.warp) { let a = ''; for (let c = 0; c < W; c++) { const x = c * Z + 30; a += `M${x - 9} -13l9 -9l9 9zM${x - 9} ${H * Z + 13}l9 9l9 -9z`; } for (let c = 0; c < H; c++) { const y = c * Z + 30; a += `M-13 ${y - 9}l-9 9l9 9zM${W * Z + 13} ${y - 9}l9 9l-9 9z`; } s += `<path d="${a}" fill="${onto(opt.bg)}" opacity=".6"/>`; }
+  if (L.warps) s += [...L.warps].map(w => { const n = +w.slice(1) * Z + 30, e = (w[0] === 'r' ? W : H) * Z, m = w[0] === 'r' ? '' : 'transform="matrix(0 1 1 0 0 0)"', col = legible(opt.paint[3], 2.600); return `<g ${m}><path d="M-12 ${n - 9}l-9 9l9 9zM${e + 12} ${n - 9}l9 9l-9 9z" fill="${col}"/><path d="M-4 ${n - 24}v48M${e + 4} ${n - 24}v48" stroke="${col}" stroke-width="6" stroke-linecap="round"/></g>`; }).join('');
+  else if (L.warp) { let a = ''; for (let c = 0; c < W; c++) { const x = c * Z + 30; a += `M${x - 9} -13l9 -9l9 9zM${x - 9} ${H * Z + 13}l9 9l9 -9z`; } for (let c = 0; c < H; c++) { const y = c * Z + 30; a += `M-13 ${y - 9}l-9 9l9 9zM${W * Z + 13} ${y - 9}l9 9l-9 9z`; } s += `<path d="${a}" fill="${onto(opt.bg)}" opacity=".6"/>`; }
   return s + each((x, y, c) => c === '+' ? `<rect x="${x - 19}" y="${y - 30}" width="38" height="60" fill="${opt.tile}"/><rect x="${x - 30}" y="${y - 17}" width="60" height="34" fill="${opt.board}"/><rect x="${x - 30}" y="${y - 14}" width="60" height="28" fill="${opt.tile}"/><path d="M${x - 30} ${y - 16}h60m-60 32h60" stroke="${onto(opt.tile)}" stroke-width="3" opacity=".75"/>` : `<rect x="${x - 27}" y="${y - 27}" width="54" height="54" rx="${rad(48)}" fill="${opt.tile}"/>`);
 }
 // Drawn over the paint: bridge rails once crossed, bends, portals and walls
@@ -324,13 +349,14 @@ const paintBox = (L, s) => L.warp ? `<svg x="0" y="0" width="${L.W * Z}" height=
 function picture(L, pick) { const g = ['', '', ''], got = new Set(); L.cups.forEach((c, i) => { const o = laneOf(L, c, pick[i], pick[i] < 0 ? 0 : c.n - 1, c.n); g.forEach((_, j) => { g[j] += o[j]; }); if (pick[i] >= 0) trail(L, c.at, pick[i], c.n).forEach(x => got.add(x.lay)); }); return `<svg viewBox="${frameOf(L)}">${floorOf(L)}${paintBox(L, g.join(''))}${topOf(L, got)}</svg>`; }
 
 /* saving: everything stays on this device */
-let wiped = 0, prog = {}, best = {}, cur = null;
+let wiped = 0, prog = {}, best = {}, cur = null, made = [];
 // Packs whose puzzles were replaced (v) keep their checks but start fresh on best moves
 const record = () => PACKS[pk].id + (PACKS[pk].v ? '~' + PACKS[pk].v : '') + '.' + lv;
 const mark = (p, i) => +(prog[PACKS[p].id]?.[i] || 0);
-const local = () => { try { localStorage.setItem('spill.v2', JSON.stringify({ prog, best, cur, opt, wiped })); } catch {} };
+const local = () => { try { localStorage.setItem('spill.v2', JSON.stringify({ prog, best, cur, opt, wiped, made })); } catch {} };
 function merge(o) {
-  const w = +o?.wiped || 0; if (w > wiped) { prog = {}; best = {}; cur = null; wiped = w; } if (w < wiped) o = { opt: o?.opt };
+  const w = +o?.wiped || 0; if (w > wiped) { prog = {}; best = {}; cur = null; wiped = w; } if (w < wiped) o = { opt: o?.opt, made: o?.made };
+  if (Array.isArray(o?.made)) keepAll(o.made);
   for (const id in o?.prog || {}) if (id in byId && typeof o.prog[id] === 'string') prog[id] = Array.from({ length: SIZE }, (_, i) => Math.max(+(prog[id]?.[i] || 0), +(o.prog[id][i] || 0) || 0)).join('');
   for (const k in o?.best || {}) if (+o.best[k]) best[k] = Math.min(best[k] || 999, +o.best[k]);
   if (o?.opt && +o.opt.at > opt.at) wear(o.opt);
@@ -468,12 +494,12 @@ $('packlist').addEventListener('click', e => {
   opened = g; slide(g, unfold(g), false);
 });
 function show(s) {
-  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look', 'move']) $(x).hidden = x !== s; $('wash').toggleAttribute('hidden', s !== 'home');
+  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look', 'move', 'make']) $(x).hidden = x !== s; $('wash').toggleAttribute('hidden', s !== 'home');
   if (s === 'home') {
     const t = PACKS.reduce((a, _, i) => a + tally(i), 0); $('total').textContent = t ? `${t} of ${PACKS.length * SIZE} completed` : `${PACKS.length} packs, ${PACKS.length * SIZE} levels`;
   }
   if (s === 'packs') {
-    const y = $('packlist').scrollTop; $('packlist').innerHTML = SECTIONS.map(([name, types]) => `<h3>${name}</h3><div class="cards">${types.map(cardOf).join('')}</div>`).join(''); if (opened) unfold(opened); $('packlist').scrollTop = y;
+    const y = $('packlist').scrollTop; $('packlist').innerHTML = SECTIONS.map(([name, types]) => `<h3>${name}</h3><div class="cards">${types.map(cardOf).join('')}</div>`).join('') + madeList(); if (opened) unfold(opened); $('packlist').scrollTop = y;
   }
   if (s === 'levels') {
     const n = tally(pk), mine = cur?.id === PACKS[pk].id ? cur.i : -1, first = Array.from({ length: SIZE }, (_, i) => i).find(i => !mark(pk, i)), here = mine >= 0 ? mine : first ?? -1;
@@ -483,6 +509,7 @@ function show(s) {
   }
   if (s === 'how') $('howto').innerHTML = HOW();
   if (s === 'set') settings(); if (s === 'look') looks(); if (s === 'move') moving();
+  if (s === 'make') { trayDraw(); deskDraw(); }
   if (s === 'play' && L) { build(); ui(); if (won) $('won').hidden = false; }
 }
 const label = p => { const { group: g, name, hard } = PACKS[p]; return hard || /squares|Rect/i.test(g) ? name : g + ' ' + name; };
@@ -497,13 +524,13 @@ function room(i, d) { const c = L.cups[i], f = taken(i), t = trail(L, c.at, d, c
 const locked = (p, i) => PACKS[p].hard && i > 0 && !mark(p, i - 1) && !mark(p, i);
 const filled = () => taken(-1).size, total = () => L.k.reduce((a, c) => a + (c === ' ' ? 0 : c === '+' ? 2 : 1), 0);
 function open(p, i, back) {
-  if (locked(p, i)) return; pk = p; lv = i; L = read(p, i); drag = null; won = false; msg = ''; prev = null;
+  if (locked(p, i)) return; own = null; pk = p; lv = i; L = read(p, i); drag = null; won = false; msg = ''; prev = null;
   const c = back && cur?.id === PACKS[p].id && cur.i === i && cur.v === PACKS[p].v && cur.pick?.length === L.cups.length ? cur : null;
   pick = c ? c.pick.slice() : L.cups.map(() => -1); order = c ? c.order.slice() : []; moves = c ? c.moves : 0; helped = !!c?.helped; hints = c?.hints ?? 2; stains = Array.isArray(c?.stains) ? c.stains.slice() : []; lens = c?.lens?.length === L.cups.length ? c.lens.slice() : L.cups.map(() => 0); vis = L.cups.map(() => ({ d: -1, len: 0, tip: 0, age: 0 }));
   hold(); show('play');
 }
 // Remembers the level in progress; once it is solved, the marker moves to the next one
-function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped, hints, stains } : lv < SIZE - 1 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
+function hold() { if (own) { own.now = won ? null : { pick: pick.slice(), lens: lens.slice(), order: order.slice(), moves, helped, hints, stains: stains.slice() }; return local(); } cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped, hints, stains } : lv < SIZE - 1 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
 let then = 0;
 function build() {
   const fr = frameOf(L).split(' '); $('sv').setAttribute('viewBox', frameOf(L)); $('sv').style.setProperty('--r', fr[2] / fr[3]); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gs"></g><g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
@@ -533,11 +560,11 @@ function paint(now) {
 }
 const wake = () => { if (!raf && L) raf = requestAnimationFrame(paint); };
 function ui() {
-  const m = mark(pk, lv);
+  const m = own ? own.won : mark(pk, lv);
   const togo = pourable() - order.length;
-  $('from').textContent = label(pk); $('ltitle').innerHTML = `Level ${lv + 1}${m ? DONE : ''}`; $('left').textContent = togo ? `${togo} can${togo > 1 ? 's' : ''} left` : 'All poured';
-  $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? 'Blank cans have no number: 2 to 5 tiles.' : '');
-  $('undo').disabled = !prev; $('reset').disabled = !order.length && !stains.length && hints === 2; $('hints').textContent = `Hint, ${hints} left`; $('hint').classList.toggle('out', !hints); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
+  $('from').textContent = own ? 'Creations' : label(pk); $('ltitle').innerHTML = `${own ? `<span>${esc(own.name)}</span>` : 'Level ' + (lv + 1)}${m ? DONE : ''}`; $('ltitle').classList.toggle('mine', !!own); $('left').textContent = togo ? `${togo} can${togo > 1 ? 's' : ''} left` : 'All poured';
+  $('say').textContent = msg || (!moves && !own ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? 'Blank cans have no number: 2 to 5 tiles.' : '');
+  $('undo').disabled = !prev; $('reset').disabled = !order.length && !stains.length && hints === 2; $('hints').textContent = `Hint, ${hints} left`; $('hint').classList.toggle('out', !hints); $('hint').hidden = !own && !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
   $('bar').classList.toggle('off', won); if (!won) $('won').hidden = true; wake();
 }
 // Paint that is taken back leaves a faint stain where it was. It never blocks anything, the same stain does not get darker,
@@ -560,12 +587,12 @@ const TIPS = { Crossings: 'Crossings need paint across and up-down.', Wraparound
   h1: 'A blank can has no number. Drag it 2 to 5 tiles long.', h2: 'Six ways to pour, and blank cans have no number.', h3: 'Most of these are blank cans, with no number.', h4: 'Corners, a crossing and blank cans.', h5: 'Edges that join up, tunnels and blank cans.', h6: 'Everything at once. Take your time.' };
 const WORDS = ['Awesome!', 'Great job!', 'Nice pour!', 'Well done!', 'Brilliant!'];
 function finish() {
-  won = true; prev = null; const id = PACKS[pk].id, was = tally(pk), a = Array.from({ length: SIZE }, (_, i) => mark(pk, i)); a[lv] = a[lv] || 1; prog[id] = a.join('');
-  const k = record(); best[k] = Math.min(best[k] || 999, moves); store();
-  const col = opt.paint[Math.floor(Math.random() * 6)], last = lv === SIZE - 1, all = was < SIZE && tally(pk) === SIZE;
+  won = true; prev = null; if (own) { own.won = 1; own.t = Date.now(); } const id = PACKS[pk].id, was = tally(pk), a = Array.from({ length: SIZE }, (_, i) => mark(pk, i)); a[lv] = a[lv] || 1; if (!own) prog[id] = a.join('');
+  const k = own ? '' : record(); if (!own) best[k] = Math.min(best[k] || 999, moves); store();
+  const col = opt.paint[Math.floor(Math.random() * 6)], last = lv === SIZE - 1, all = !own && was < SIZE && tally(pk) === SIZE;
   $('won').style.setProperty('--c', col); $('won').style.setProperty('--t', legible(col));
   $('cheer').textContent = moves === pourable() && !helped ? 'Perfect!' : WORDS[Math.floor(Math.random() * WORDS.length)];
-  $('took').textContent = `You solved it in ${moves} moves.${best[k] < moves && best[k] >= pourable() ? ` Your best is ${best[k]}.` : ''}${all ? ` That completes the ${label(pk)} pack!` : ''}`; $('next').textContent = last ? 'Select next pack' : 'Next level';
+  $('took').textContent = `You solved it in ${moves} moves.${best[k] < moves && best[k] >= pourable() ? ` Your best is ${best[k]}.` : ''}${all ? ` That completes the ${label(pk)} pack!` : ''}`; $('next').textContent = own ? 'Back to Creations' : last ? 'Select next pack' : 'Next level';
   // Let the finished board show for a moment first
   const board = L; setTimeout(() => { if (won && L === board && screen === 'play') { $('won').hidden = false; $('next').focus({ preventScroll: true }); } }, calm ? 200 : 950);
   L.cups.forEach((_, i) => { const e = els[i]; setTimeout(() => e.forEach(x => x.classList.add('hop')), 250 + order.indexOf(i) * 300 / L.cups.length); });
@@ -625,9 +652,9 @@ $('hint').onclick = () => {
   const ways = i => VECS().reduce((a, _, d) => a + room(i, d).ends.length, 0), i = L.cups.map((_, i) => i).filter(i => pick[i] < 0 && L.cups[i].n > 1).sort((a, b) => ways(a) - ways(b))[0]; if (i === undefined) return ui();
   hints--; const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This blank can should cover ${L.cups[i].n}.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
 };
-$('replay').onclick = () => open(pk, lv);
-$('next').onclick = () => lv < SIZE - 1 ? open(pk, lv + 1) : show('packs');
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look|move)$/.test(d.go)) back[d.go] = screen; asking = false; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.lv) open(pk, +d.lv, true); });
+$('replay').onclick = () => own ? playMade(own, true) : open(pk, lv);
+$('next').onclick = () => own ? toMade() : lv < SIZE - 1 ? open(pk, lv + 1) : show('packs');
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look|move)$/.test(d.go)) back[d.go] = screen; asking = false; if (d.go === 'levels' && own) toMade(); else show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.lv) open(pk, +d.lv, true); });
 // How every button feels: it gives a little under the finger, holds long enough to be seen on a quick tap, then springs back
 let pressed = null;
 const letGo = quick => { const p = pressed; if (!p) return; pressed = null; clearTimeout(p.wait); if (!p.on && quick) return; if (!p.on) { p.b.classList.add('press'); p.on = performance.now(); } setTimeout(() => p.b.classList.remove('press'), Math.max(0, 110 - (performance.now() - p.on))); };
@@ -643,7 +670,7 @@ document.addEventListener('click', e => {
   const box = b.closest('#opts'); if (!box || calm) return; const at = [...box.querySelectorAll('button')].indexOf(b), flip = d.flip;
   setTimeout(() => { if (b.isConnected) return; const n = box.querySelectorAll('button')[at]; if (!n?.animate) return; const ease = 'cubic-bezier(.2,1.700,.4,1)'; if (!n.closest('.themes')) n.animate([{ transform: getComputedStyle(n).transform === 'none' ? `scale(${flip ? .985 : .92})` : '' }, { transform: 'none' }], { duration: 220, easing: ease }); if (flip) try { n.querySelector('i').animate([{ transform: `translateX(${down ? 24 : -24}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.300,.5,1)', pseudoElement: '::after' }); } catch {} });
 }, true);
-addEventListener('keydown', e => { if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') show('levels'); });
+addEventListener('keydown', e => { if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') own ? toMade() : show('levels'); });
 
 /* how to play and settings */
 const mini = (W, H, cups, pick, k, o) => picture(tint({ W, H, k: k ? [...k] : Array(W * H).fill('.'), cups, ...o }), pick);
@@ -689,6 +716,7 @@ const bestKey = (p, i) => PACKS[p].id + (PACKS[p].v ? '~' + PACKS[p].v : '') + '
 function pack() {
   const out = [], text = t => { const b = new TextEncoder().encode(t); out.push(b.length >> 8, b.length & 255, ...b); }; text(JSON.stringify(opt)); text(cur ? cur.id + '.' + cur.i : '');
   PACKS.forEach((P, p) => { if (!tally(p)) return; text(P.id); const bits = Array(Math.ceil(SIZE / 8)).fill(0), most = []; for (let i = 0; i < SIZE; i++) if (mark(p, i)) { bits[i >> 3] |= 1 << i % 8; most.push(Math.min(255, best[bestKey(p, i)] || 0)); } out.push(...bits, ...most); });
+  made.filter(m => !m.gone).forEach(({ now, ...m }) => { text('~made'); text(JSON.stringify(m)); });
   out.push(...sumUp(out)); return 'SPILL1-' + btoa(out.reduce((a, v) => a + String.fromCharCode(v), '')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 // Reads a code back, or gives null. Nothing is changed until the whole code has been read.
@@ -697,13 +725,13 @@ function unpack(code) {
     const m = code.replace(/\s+/g, '').match(/SPILL1-([\w-]+)/); if (!m) return null; const b = [...atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))].map(c => c.charCodeAt(0)), [x, y] = sumUp(b.slice(0, -2)); if (b.length < 6 || b.at(-2) !== x || b.at(-1) !== y) return null; b.length -= 2;
     let at = 0; const take = n => { if (at + n > b.length) throw 0; at += n; return b.slice(at - n, at); }, text = () => { const [h, l] = take(2); return new TextDecoder().decode(new Uint8Array(take(h * 256 + l))); };
     const o = { opt: JSON.parse(text()), prog: {}, best: {} }, now = text().split('.'); if (now[0] in byId && +now[1] < SIZE) o.cur = { id: now[0], i: +now[1] };
-    while (at < b.length) { const id = text(), bits = take(Math.ceil(SIZE / 8)), on = Array.from({ length: SIZE }, (_, i) => bits[i >> 3] >> i % 8 & 1); o.prog[id] = on.join(''); on.forEach((v, i) => { if (!v) return; const [n] = take(1); if (n && id in byId) o.best[bestKey(byId[id], i)] = n; }); }
+    while (at < b.length) { const id = text(); if (id === '~made') { (o.made ||= []).push(JSON.parse(text())); continue; } const bits = take(Math.ceil(SIZE / 8)), on = Array.from({ length: SIZE }, (_, i) => bits[i >> 3] >> i % 8 & 1); o.prog[id] = on.join(''); on.forEach((v, i) => { if (!v) return; const [n] = take(1); if (n && id in byId) o.best[bestKey(byId[id], i)] = n; }); }
     return o;
   } catch { return null; }
 }
 function moving() {
   const n = PACKS.reduce((a, _, i) => a + tally(i), 0);
-  $('moving').innerHTML = `<h3>1. On your old copy</h3><p>${n ? `This code holds your ${n} finished level${n > 1 ? 's' : ''} and your settings.` : 'You have no finished levels here yet, so this code only holds your settings.'}</p><textarea id="mycode" readonly aria-label="Your code">${pack()}</textarea><button class="main" id="copy">Copy my code</button><p class="told" id="copied" aria-live="polite"></p>
+  $('moving').innerHTML = `<h3>1. On your old copy</h3><p>${n ? `This code holds your ${n} finished level${n > 1 ? 's' : ''}, your creations and your settings.` : 'This code holds your creations and your settings. You have no finished levels here yet.'}</p><textarea id="mycode" readonly aria-label="Your code">${pack()}</textarea><button class="main" id="copy">Copy my code</button><p class="told" id="copied" aria-live="polite"></p>
 <h3>2. On your new copy</h3><p>Open this same page there and paste the code. It adds to what is already there and never erases a finished level.</p><textarea id="yourcode" placeholder="Paste your code here" aria-label="Paste your code here" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button id="bring">Bring it in</button><p class="told" id="brought" aria-live="polite"></p>`;
 }
 $('moving').addEventListener('click', async e => {
@@ -711,7 +739,7 @@ $('moving').addEventListener('click', async e => {
   if (e.target.id === 'copy') { const box = $('mycode'); let ok = false; try { await navigator.clipboard.writeText(box.value); ok = true; } catch { box.focus(); box.setSelectionRange(0, box.value.length); try { ok = document.execCommand('copy'); } catch {} } tell('copied', ok ? 'Copied. Now paste it in your new copy.' : 'Could not copy by itself. Press and hold the code, then choose Copy.', !ok); }
   if (e.target.id === 'bring') {
     const raw = $('yourcode').value; if (!raw.trim()) return tell('brought', 'Paste your code in the box first.', true); const o = unpack(raw); if (!o) return tell('brought', 'That code is not complete. Copy the whole thing and try again.', true);
-    merge({ prog: o.prog, best: o.best, wiped }); wear(o.opt); opt.at = Date.now(); if (o.cur && !cur) cur = o.cur; L = null; if (back.set === 'play') back.set = 'home'; dress(); store(); music(); const n = PACKS.reduce((a, _, i) => a + tally(i), 0); moving(); tell('brought', `Done. You now have ${n} finished level${n === 1 ? '' : 's'} here.`); $('brought').scrollIntoView({ block: 'nearest' });
+    merge({ prog: o.prog, best: o.best, made: o.made, wiped }); wear(o.opt); opt.at = Date.now(); if (o.cur && !cur) cur = o.cur; L = null; if (back.set === 'play') back.set = 'home'; dress(); store(); music(); const n = PACKS.reduce((a, _, i) => a + tally(i), 0); moving(); tell('brought', `Done. You now have ${n} finished level${n === 1 ? '' : 's'}${mine().length ? ` and ${mine().length} creation${mine().length > 1 ? 's' : ''}` : ''} here.`); $('brought').scrollIntoView({ block: 'nearest' });
   }
 });
 const changed = () => { opt.at = Date.now(); dress(); store(); };
@@ -727,9 +755,282 @@ $('opts').addEventListener('click', async e => {
 });
 $('looks').addEventListener('input', e => { const { id, value } = e.target; if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); });
 
+/* creations: levels the player makes */
+// Each one: id, name, code (the whole level), t (last changed), ok (every tile covered), one (exactly one answer), won, from (someone else made it),
+// now (a game in progress) and gone (deleted, kept so another device does not bring it back)
+let own = null, E = null, D = null;
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), SIGN = b => `<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`;
+const SIGNS = { corner: ['Corner', '<path d="M5 5l14 14"/>'], tunnel: ['Tunnel', '<circle cx="12" cy="12" r="7"/>'], cross: ['Crossing', '<path d="M12 3v18M3 8.500h5M16 8.500h5M3 15.500h5M16 15.500h5"/>'], wrap: ['Wrap', '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>'], wall: ['Wall', '<path d="M12 3v18"/>'], blank: ['Blank can', '<rect x="4" y="4" width="16" height="16" rx="4"/>'], hex: ['Six ways', '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/>'] };
+const ACTS = { edit: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>', share: '<path d="M12 15V3M7.500 7L12 3l4.500 4M5 12v8h14v-8"/>', del: '<path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/>', plus: '<path d="M12 5v14M5 12h14"/>' };
+
+// Names are checked against scrambled words, so the list itself cannot be read here. Based on the open List of Dirty, Naughty, Obscene and Otherwise Bad Words (CC BY 4.0).
+const BADANY = new Set('1x7p92t qb5o80 13guo95 z1c1es mqhidl v7s6it 94e4qo 1fp1q5f wjep6w yzgqu6 13yl14k wfe3yz 1sekopn gohosx pfq2hx 19rjbr6 lr5fdj l3vszi 191znty 1htcpx1 1lzueg3 1bra9bu phi02v m2iur4 zwanhs 1jv0kp9 7387iu 1ull9h3 1ubmu64 16jf6u5 1epznmu 1vb8jlq 16op402 1o2jgop 8n9820 1b2r4u1 1nkn9yp 1r3y0zf 1revru5 1eo29j1 fh8483 15vubwk 3ow9ln gwaley yvi33c 1fk6ame tcn9me 1y1pk5v x2reji 5w2ven yx7hki 244vyg 6kxjks p8b2ov 15ctio9 1a6ebii ra21ld rzbhca 1nzdi6s 1a7k2ou t9kdqr cy3lwm 1c9fh6a r0bb7x 132vazu 1pji20e ugx6jf kumiss z75u5u eqorws uqygrm 1ne5s7q n057al 12rsac5 1b9ei9x 19uogts io2faw wpm3td 5kxv08 ykn8e7 q7celv 2ifzen wtru0 1dldqgc 10xihbf 1gb8y0y 1jd80cy owx3az t1kpl7 1ajvsg0 1qlqpv9 8l14l6 1w6fsvs 1xvmuu4 p0p8hf 1u18zvi 1t1hj11 1n7908r 1avte2w j426f4 7la94v 1457wh4 1cqbzld 1gepina 1rd07dn 1vnw7t 1ujn2g7 a1rugb 1fe2xht fr0zu3 18mdytq 1atws4c zoniap cw5sfz dl2lv9 1gtcrsm wrmwfp 12u3rrp 122v6pi 2r1dho kqad62 1mtzxqz 16ics0w t5kgvc qusyl6 qy5s3y 2tpa4e 1m0vbbd 1wdvbgb gc2aul h4g14m miccy7 2g7ttf 1toyv72 1pimn1k 17skmy1 192aknu qn902o 10748qe fi25hm 1snrtdf mw5ahn 10w411u 1jrirfg 1h486qh 1binbgb 1e97kxe 1q9th6o a9pfzc axuga3 lbse55 1yjgybl 1dgkyk4 jl46j eb3vxx pl3si5 1aavov6 yb0krv cahag5 19lk4e2 1p1uv49 40fdvk 1mh66ym nd58u7 1bovjdc 1vc55pm u793ec 1uyoy81 1j8db50 1cien0s 10s314d 1avfmok 6i2x4p 1cnrk16 1j1d1vs 5vjl74 139yxdt 7hj2sn 1smf5ui 1o1ps64 h65tao 17u97tt 131ds1m 19x3vw8 10vvp7m iaifv6 1y8fxld 1gh5t8v 7sm2f6 19pxp57 q46gdk 1a6eaj9 kly2vv zql1i3 1fo8x9s 6e8dxu 1gx5f11 tp9kdf yblboo pj7qbf 1r0q734 1n0vedo 10yzs8e 1ewyjyb 1muzaxv 135k5d 6ilkeh 18qq7p9 ngd4e0 5q8l6p z6loae 1qp8t09 nhk7rp 16cyylz c03x17 1drscr6 oiynjz o3rs8e 16tu8qi 1j0b41h 4vw3ei 124vpgt 1vgj9iw 15qojne 24pvx1 1ycbij3 mbg6m9 1ofe2ey 13plhte shyq6y 122p1jn 1lddeyu pbhlmq fj557c 16hao27 1vu6jsi 5zn972 pehdlk 16ynmf9 nwpd2n w1l9s4 lqohx5 1d1vnt krgari 1jtls70 1kxmpk6 s2vhx0 u74m7v altwf7 1mov0o5 1gqyp30 1kfz62j kp53nv bsmfyb 1wduqff 1pe98ze ivwrkk 1ygd0e9 1hnamxl 1pq875j 1deb7ey 1bqhgx6 1523hgc ulamse 1al0vsb z86d38 185li1t ves15p 1l6rj62 gsuveo evzz1x 1wktobu qzk4k3 1wuhlyc of67m2 aff9i0 1on0gnc x05zqa vg1su4 138pgho 15mz6y3 1fqs3ji 1jub4zb 1mnte35 i091c0 myzw88 1x0ftvd 6ihw0r 1xvlao3 khi14r mrmald f79hgw 10jldem 29c4dz 1fhzz46 b85hk5 15v26mp jvfkxr mt40h7 g0lfnq 1kuh7a6 2bfr91'.split(' ')), BADWORD = new Set('t6hksa 1aa0xqj 1g4wmwe 14fkbtf 18yxyyv 11e8lhw 1m6gtet qv8tqk 19o7sz0 o5pdfr 1npkzk5 gngj42 1uqtr9n 1s5wlrc 1tuoqs8 s31e38 1vvh6gb 1mfsevy 1saxuls 1ddoja5 1ry26ve zpgo8q 13ukwqt 1nc1svm 1t2mg9e alxa6s 1pui64u 12puiis 1ymt139 jr78ya lz42i2 14h9oi0 1m24kth 13kvcww jbold0 hwkbox z4446r 1vhn6s4 1q5twaw 2hglfh 1nmn41y 120hcjv 1mb5nmv 1aphvlf lifv0a 1nqu4as 15wv286 5kl94a 166srnm 1esczzy vy81mf va3sah uaafgl 19o6l49 iq6mrg 16dnyit zk9ty6'.split(' ')), mash = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; return x.toString(36); };
+function okName(t) {
+  const plain = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't'), tight = s => s.replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1');
+  const words = plain.split(/[\s_.,-]+/).map(tight), all = tight(plain), single = words.every(w => w.length < 2);
+  if ([...words, single ? all : ''].some(w => BADWORD.has(mash(w)) || (w.endsWith('s') && BADWORD.has(mash(w.slice(0, -1)))))) return false;
+  for (const w of [...words, all]) for (let i = 0; i < w.length; i++) for (let n = 4; n <= 21 && i + n <= w.length; n++) if (BADANY.has(mash(w.slice(i, i + n)))) return false;
+  return true;
+}
+const tidy = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+
+// A level as text: size, tiles, wraps, walls, cans and name, with a check at the end so a damaged link is turned away
+const CELLS = ' .+/\\abcd';
+function codeOf(B, name) {
+  const b = [1, B.W, B.H, B.hex ? 1 : 0], v = B.k.map(c => CELLS.indexOf(c)); for (let i = 0; i < v.length; i += 2) b.push(v[i] | (v[i + 1] || 0) << 4);
+  b.push(B.warps.size, ...[...B.warps].sort().map(w => (w[0] === 'c' ? 128 : 0) + +w.slice(1))); const wl = [...B.walls].map(w => w.split(':').map(Number)).filter(w => w[1] === 1 || w[1] === 2).sort((a, c) => a[0] - c[0] || a[1] - c[1]); b.push(wl.length, ...wl.flat());
+  b.push(B.cups.length, ...[...B.cups].sort((a, c) => a.at - c.at).flatMap(c => [c.at, c.n | c.d << 3 | (c.q ? 64 : 0)])); const t = new TextEncoder().encode(name); b.push(t.length, ...t); b.push(...sumUp(b));
+  return 'LEVEL1-' + btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const known = new Map();
+function levelOf(code) {
+  if (known.has(code)) return known.get(code); let out = null;
+  try {
+    const m = String(code).replace(/\s+/g, '').match(/LEVEL1-([\w-]+)/), b = [...atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))].map(c => c.charCodeAt(0)), [x, y] = sumUp(b.slice(0, -2)); if (b.at(-2) !== x || b.at(-1) !== y || b[0] !== 1) throw 0; b.length -= 2;
+    let at = 1; const one = () => { if (at >= b.length) throw 0; return b[at++]; }, must = v => { if (!v) throw 0; }; const W = one(), H = one(), hex = one() === 1, k = []; must(W > 0 && H > 0 && W < 16 && H < 16);
+    while (k.length < W * H) { const v = one(); k.push(CELLS[v & 15], CELLS[v >> 4]); } k.length = W * H; must(k.every(c => c));
+    const B = { W, H, k, hex, warps: new Set(), walls: new Set(), cups: [] }; for (let n = one(); n; n--) { const w = one(), i = w & 127; must(!hex && i < (w > 127 ? W : H)); B.warps.add((w > 127 ? 'c' : 'r') + i); }
+    for (let n = one(); n; n--) { const i = one(), d = one(); must(!hex && (d === 1 ? i % W < W - 1 : d === 2 && i + W < W * H) && i < W * H); wallAt(B, i, d); }
+    for (let n = one(); n; n--) { const i = one(), v = one(), c = { at: i, n: v & 7, d: v >> 3 & 7, q: v > 63 }; must(k[i] === '.' && c.n > 1 && c.n < 6 && c.d < (hex ? 6 : 4) && !B.cups.some(o => o.at === i)); B.cups.push(c); }
+    for (const c of 'abcd') must([0, 2].includes(k.filter(v => v === c).length)); must(!hex || !k.some(c => '+/\\'.includes(c))); const len = one(); must(at + len === b.length); B.warp = B.warps.size > 0; out = { name: tidy(new TextDecoder().decode(new Uint8Array(b.slice(at)))), B: tint(B) };
+  } catch { out = null; }
+  if (known.size > 300) known.clear(); known.set(code, out); return out;
+}
+const wallAt = (B, i, d) => { B.walls.add(i + ':' + d); B.walls.add((d === 1 ? i + 1 : i + B.W) + ':' + (d + 2) % 4); };
+const clone = B => ({ ...B, k: B.k.slice(), warps: new Set(B.warps), walls: new Set(B.walls), cups: B.cups.map(c => ({ ...c })) });
+const need = B => B.k.reduce((a, c) => a + (c === ' ' ? 0 : c === '+' ? 2 : 1), 0);
+// Where a can and its paint would sit, or null if the paint cannot run that far or stop there
+function cellsOf(B, c, d = c.d, n = c.n) { if (B.k[c.at] !== '.') return null; const t = trail(B, c.at, d, n); return t.length === n - 1 && B.k[t[n - 2].i] === '.' ? [c.at, ...t.map(x => x.lay)] : null; }
+const coverOf = (B, cups) => new Set(cups.flatMap(c => cellsOf(B, c) || [c.at]));
+const isFull = B => { const all = B.cups.map(c => cellsOf(B, c)); return all.length > 0 && all.every(c => c) && new Set(all.flat()).size === need(B) && all.flat().length === need(B); };
+// Looks for a second way to fill the board: 1 if there is only one, 0 if there are more, null if it takes too long to tell
+function answers(B, ms = 700) {
+  const stop = performance.now() + ms, opts = []; B.cups.forEach((c, i) => { for (let d = 0; d < waysOf(B); d++) for (const n of c.q ? [2, 3, 4, 5] : [c.n]) { const s = cellsOf(B, c, d, n); if (s) opts.push({ i, s }); } });
+  const size = B.k.length * 2, by = Array.from({ length: size + B.cups.length }, () => []); opts.forEach(o => { o.s = [...o.s, size + o.i]; o.s.forEach(x => by[x].push(o)); }); const full = new Uint8Array(size + B.cups.length), todo = by.map((_, i) => i).filter(i => i >= size || (i < B.k.length ? B.k[i] !== ' ' : B.k[i - B.k.length] === '+')); let found = 0, late = false, step = 0;
+  const go = left => {
+    if (found > 1 || late) return; if (!left) { found++; return; } if (!(++step & 63) && performance.now() > stop) { late = true; return; }
+    let best = null; for (const x of todo) { if (full[x]) continue; const f = by[x].filter(o => o.s.every(y => !full[y])); if (!best || f.length < best.length) best = f; if (f.length < 2) break; }
+    for (const o of best) { o.s.forEach(y => { full[y] = 1; }); go(left - o.s.length); o.s.forEach(y => { full[y] = 0; }); }
+  };
+  go(todo.length); return found > 1 ? 0 : late ? null : found;
+}
+
+// Brings in creations saved earlier or on another copy. Anything that does not read as a level is left out.
+function keepAll(list) {
+  for (const m of list.slice(0, 500)) {
+    if (!m || typeof m.id !== 'string' || !/^[\w-]{1,24}$/.test(m.id)) continue; const had = made.find(x => x.id === m.id); if (had && had.t >= (+m.t || 0)) continue;
+    if (m.gone) { const g = { id: m.id, t: +m.t || 0, gone: 1 }; if (had) made[made.indexOf(had)] = g; else made.push(g); continue; }
+    const v = levelOf(m.code); if (!v) continue; const x = { id: m.id, name: tidy(m.name) || 'My level', code: m.code, t: +m.t || 0, ok: isFull(v.B) ? 1 : 0, one: m.one === 1 ? 1 : m.one === 0 ? 0 : null, won: m.won ? 1 : 0, from: m.from ? 1 : 0, now: m.now && typeof m.now === 'object' ? m.now : had?.code === m.code ? had.now : null };
+    if (!okName(x.name)) x.name = 'My level'; if (had) made[made.indexOf(had)] = x; else made.push(x);
+  }
+}
+const mine = () => made.filter(m => !m.gone).sort((a, b) => a.id < b.id ? 1 : -1), byMade = id => made.find(m => m.id === id && !m.gone), newId = () => Date.now().toString(36).padStart(9, '0') + Math.floor(Math.random() * 1296).toString(36).padStart(2, '0');
+const usesOf = B => [B.hex && 'hex', B.k.some(c => '/\\'.includes(c)) && 'corner', B.k.includes('a') || B.k.some(c => 'bcd'.includes(c)) ? 'tunnel' : '', B.k.includes('+') && 'cross', B.warps.size && 'wrap', B.walls.size && 'wall', B.cups.some(c => c.q) && 'blank'].filter(Boolean);
+// Someone else's level shows only its start, so the list does not give the answer away
+const shot = m => { const { B } = levelOf(m.code); return picture(B, B.cups.map(c => m.from && !m.won ? -1 : c.d)); };
+function madeList() {
+  const all = mine();
+  return `<h3>Made by you</h3><div id="made"><header><div><b>Creations</b><small>${all.length ? all.length + ' level' + (all.length > 1 ? 's' : '') : ''}</small></div><p>Design your own levels, play them, and send them to friends.</p></header><button class="new" data-mk="new">${SIGN(ACTS.plus)}Create new</button><button class="paste" data-mk="paste">Add a level from a friend</button>${all.map(m => { const u = usesOf(levelOf(m.code).B); return `<div class="row"><button class="go" data-made="${m.id}">${shot(m)}<span><b>${esc(m.name)}${m.won ? ' ' + DONE : ''}</b><span class="uses">${u.map(k => `<span title="${SIGNS[k][0]}" aria-label="${SIGNS[k][0]}" style="display:flex">${SIGN(SIGNS[k][1])}</span>`).join('')}${m.ok ? m.one ? '<i>One answer</i>' : '' : '<i>Not finished</i>'}</span></span></button><button class="more" data-more="${m.id}" aria-label="More for ${esc(m.name)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.300"/><circle cx="12" cy="12" r="2.300"/><circle cx="12" cy="19" r="2.300"/></svg></button></div>`; }).join('')}</div>`;
+}
+function toMade() { show('packs'); const l = $('packlist'), a = $('made'); l.scrollTop += a.getBoundingClientRect().top - l.getBoundingClientRect().top - 46; }
+
+// One pop-up for everything here
+let popDo = null;
+function pop(title, body, btns, act) {
+  const c = opt.paint[3]; $('pop').style.setProperty('--c', c); $('pop').style.setProperty('--t', legible(c)); popDo = act || (() => {});
+  $('pop').firstElementChild.innerHTML = `${title.pic ? `<div class="pic">${title.pic}</div>` : ''}<b>${esc(title.text ?? title)}</b>${body}${btns.map(([k, t], i) => `<button data-pop="${k}" class="${i ? '' : 'main'}">${t}</button>`).join('')}`; $('pop').hidden = true; void $('pop').offsetWidth; $('pop').hidden = false;
+}
+const popOff = () => { $('pop').hidden = true; };
+$('pop').addEventListener('click', e => { if (e.target === $('pop')) return popOff(); const k = e.target.closest('[data-pop]')?.dataset.pop; if (!k) return; const act = popDo; if (k === 'no') return popOff(); if (act(k) !== true) popOff(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pop').hidden) { popOff(); e.stopImmediatePropagation(); } }, true);
+
+/* sharing: the link holds the whole level, so there is nothing to upload */
+const linkOf = m => (PAGE ? location.href.split('#')[0] : 'https://matthale365.github.io/Spill/') + '#' + codeOf(levelOf(m.code).B, m.name);
+async function shareMade(m) {
+  const url = linkOf(m), text = `Can you solve “${m.name}”? I made it in Spill.`;
+  if (navigator.share) try { await navigator.share({ title: 'Spill', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch {}
+  pop(ok ? 'Link copied' : 'Copy this link', `<p>${ok ? 'Send it to a friend. Tapping it opens this level.' : 'Press and hold the link to copy it, then send it to a friend.'}</p><textarea readonly aria-label="Link to the level">${url}</textarea>`, [['no', 'Done']]);
+}
+function gift(text) {
+  const v = levelOf(text); if (!v || !isFull(v.B)) return pop('That did not work', '<p>The level could not be read. The link may have been cut off, so ask your friend to send it again.</p>', [['no', 'OK']]);
+  const name = v.name && okName(v.name) ? v.name : 'Shared level', code = codeOf(v.B, name), had = made.find(m => !m.gone && m.code === code);
+  pop({ text: name, pic: picture(v.B, v.B.cups.map(() => -1)) }, `<p>${had ? 'You already have this level.' : 'Someone made this level for you.'}</p>`, [['play', 'Play'], ...(had ? [] : [['keep', 'Save for later']]), ['no', 'No thanks']], k => {
+    let m = had; if (!m) { m = { id: newId(), name, code, t: Date.now(), ok: 1, one: answers(v.B), won: 0, from: 1, now: null }; made.push(m); store(); } if (k === 'play') playMade(m); else toMade();
+  });
+}
+function fromLink() { if (!/LEVEL1-/.test(location.hash)) return; const t = decodeURIComponent(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch {} gift(t); }
+function playMade(m, fresh) {
+  own = m; L = tint(clone(levelOf(m.code).B)); drag = null; won = false; msg = ''; prev = null; const c = !fresh && m.now?.pick?.length === L.cups.length && m.now.lens?.length === L.cups.length && Array.isArray(m.now.order) ? m.now : null, none = v => L.cups.map(() => v);
+  pick = c ? c.pick.slice() : none(-1); order = c ? c.order.slice() : []; lens = c ? c.lens.slice() : none(0); moves = c?.moves || 0; helped = !!c?.helped; hints = c?.hints ?? 2; stains = Array.isArray(c?.stains) ? c.stains.slice() : []; vis = L.cups.map(() => ({ d: -1, len: 0, tip: 0, age: 0 })); hold(); show('play');
+}
+
+/* the list */
+$('packlist').addEventListener('click', e => {
+  const b = e.target.closest('button'), d = b?.dataset || {}, menu = $('packlist').querySelector('.menu'), open = menu?.dataset.for; menu?.remove();
+  if (d.mk === 'new') return edit(null);
+  if (d.mk === 'paste') return pop('Add a level', '<p>Paste the link your friend sent you.</p><textarea id="given" placeholder="Paste it here" aria-label="Paste the link here" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>', [['add', 'Open it'], ['no', 'Cancel']], () => { const t = $('given').value; if (!t.trim()) { $('given').focus(); return true; } gift(t); return true; });
+  if (d.made) { const m = byMade(d.made); return m.ok ? playMade(m) : edit(m); }
+  if (d.more && open !== d.more) { const m = byMade(d.more), box = b.closest('.row'), up = box.getBoundingClientRect().bottom + 140 > $('packlist').getBoundingClientRect().bottom && box.offsetTop > 180; box.insertAdjacentHTML('beforeend', `<div class="menu${up ? ' up' : ''}" data-for="${m.id}"><button data-do="edit">${SIGN(ACTS.edit)}Edit</button>${m.ok ? `<button data-do="share">${SIGN(ACTS.share)}Share</button>` : ''}<button data-do="del">${SIGN(ACTS.del)}Delete</button></div>`); return; }
+  if (d.do) {
+    const m = byMade(open); if (d.do === 'edit') return edit(m); if (d.do === 'share') return shareMade(m);
+    pop('Delete it?', `<p>${esc(m.name)} will be gone for good.</p>`, [['keep', 'Keep it'], ['del', 'Delete']], k => { if (k !== 'del') return; made[made.indexOf(m)] = { id: m.id, t: Date.now(), gone: 1 }; if (own === m) own = null; store(); const y = $('packlist').scrollTop; show('packs'); $('packlist').scrollTop = y; });
+  }
+});
+
+/* the editor */
+const blankOf = (W, H, k, hex) => ({ W, H, k: k ? [...k].map(c => c === '#' ? '.' : ' ') : Array(W * H).fill('.'), hex: !!hex, warp: false, warps: new Set(), walls: new Set(), cups: [] });
+const KINDS = { Squares: () => PACKS.filter(p => /quares/.test(p.group)).map(p => [p.name, () => blankOf(p.w, p.h)]), Rectangles: () => PACKS.filter(p => p.group === 'Rectangles').map(p => [p.name, () => blankOf(p.w, p.h)]), Cutouts: () => PACKS.filter(p => p.masks).flatMap(p => p.masks.map(([w, m]) => ['', () => blankOf(w, m.length / w, m)])), 'Six ways': () => PACKS.filter(p => p.group === 'Six ways').map(p => [p.name, () => blankOf(p.w, p.h, p.base, 1)]) };
+const say = (t = '', no) => { E.say = t; E.no = !!no; tipDraw(); };
+const TELL = { board: 'Pick a size or a shape. Slide for more.', paint: 'Drag a can on. Drag its paint to turn it. Drag it off to remove it.', special: 'Drag one on. Paint takes the new path. Tap a corner to flip it.' };
+const tipDraw = () => { $('mktip').textContent = E.say || (E.tab === 'special' && E.B.hex ? 'Boards with six ways can use tunnels.' : TELL[E.tab]); $('mktip').classList.toggle('no', !!E.no); };
+function edit(m) {
+  const v = m && levelOf(m.code); let n = 1; const names = new Set(mine().map(x => x.name)); while (names.has('My level ' + n)) n++;
+  E = { id: m?.id || newId(), B: v ? clone(v.B) : blankOf(6, 6), name: m?.name || 'My level ' + n, named: !!m, tab: m ? 'paint' : 'board', kind: v?.B.hex ? 'Six ways' : 'Squares', past: [], say: '', no: false, fresh: new Map() }; D = null; show('make');
+}
+const snapE = () => { E.past.push(clone(E.B)); if (E.past.length > 80) E.past.shift(); };
+// Saved after every change, finished or not. An untouched new board is not kept.
+function keepE() {
+  const B = E.B, had = byMade(E.id), code = codeOf(B, E.name); if (!had && !B.cups.length && !E.named && B.k.every(c => ' .'.includes(c)) && !B.walls.size && !B.warps.size) return null;
+  if (had && had.code === code && had.name === E.name) return had; const same = had && codeOf(levelOf(had.code).B, '') === codeOf(B, ''), m = { id: E.id, name: E.name, code, t: Date.now(), ok: isFull(B) ? 1 : 0, one: same ? had.one : null, won: same ? had.won : 0, from: had?.from || 0, now: same ? had.now : null };
+  if (had) { made[made.indexOf(had)] = m; if (own === had) own = m; } else made.push(m); store(); return m;
+}
+const change = () => { E.B.warp = E.B.warps.size > 0; keepE(); deskDraw(); };
+function leaveE() { $('mkname').querySelector('input').blur(); const m = keepE(); if (m?.ok && m.one === null) m.one = answers(levelOf(m.code).B); if (m) store(); toMade(); }
+
+const canPic = (n, c, q) => { const T = { W: n, H: 1, k: Array(n).fill('.'), cups: [] }; return `<svg viewBox="2 2 ${n * Z - 2} 56" style="width:${((n * Z - 2) * 32 / 56).toFixed(0)}px" aria-hidden="true">${laneOf(T, { at: 0, n, d: 1, c, q }, 1, n - 1, n).join('')}</svg>`; };
+const spPic = s => { const ink = onto(opt.tile), ln = (d, w = 7, c = ink) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`, am = opt.paint[3]; return `<svg viewBox="-32 -32 64 64" aria-hidden="true"><rect x="-27" y="-27" width="54" height="54" rx="8" fill="${opt.tile}"/>${{ corner: ln('M-17 -17L17 17'), tunnel: `<circle r="14" fill="${opt.board}" stroke="${ink}" stroke-width="5"/>`, cross: ln('M-27 -15H27M-27 15H27', 4), wall: ln('M27 -23V23'), wrap: ln('M-27 -22V22', 7, am) + `<path d="M10 -11L-6 0L10 11z" fill="${am}"/>` }[s]}</svg>`; };
+function trayDraw() {
+  const { B, tab, kind } = E; $('tools').querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); const box = $('mkname').querySelector('input'); if (document.activeElement !== box) box.value = E.name; box.parentNode.dataset.v = box.value || ' ';
+  if (tab === 'board') {
+    const x = $('tray').querySelector('.pre')?.dataset.kind === kind ? $('tray').querySelector('.pre').scrollLeft : 0, is = b => b.W === B.W && b.H === B.H && !!b.hex === !!B.hex && b.k.every((c, i) => (c === ' ') === (B.k[i] === ' '));
+    $('tray').innerHTML = `<div class="kinds">${Object.keys(KINDS).map(k => `<button data-kind="${k}" aria-pressed="${k === kind}">${k}</button>`).join('')}</div><div class="pre" data-kind="${kind}">${KINDS[kind]().map(([n, f], i) => { const b = f(); return `<button data-pre="${i}" aria-pressed="${is(b)}" aria-label="${n || 'Shape ' + (i + 1)}"><svg viewBox="${frameOf(b)}" aria-hidden="true">${b.k.map((c, j) => { if (c === ' ') return ''; const [x, y] = pos(b, j); return b.hex ? hexAt(x, y, 24, 'currentColor') : `<rect x="${x - 26}" y="${y - 26}" width="52" height="52" rx="10" fill="currentColor"/>`; }).join('')}</svg>${n}</button>`; }).join('')}</div>`; $('tray').querySelector('.pre').scrollLeft = x;
+  } else if (tab === 'paint') $('tray').innerHTML = `<div class="cans">${[[5, 0], [4, 1], [3, 2], [2, 3], [3, 4, 1]].map(([n, c, q]) => `<button data-can="${n}" data-c="${c}" ${q ? 'data-q="1"' : ''} aria-label="${q ? 'Blank can' : 'Can that covers ' + n}">${canPic(n, c, q)}</button>`).join('')}</div>`;
+  else $('tray').innerHTML = `<div class="sps">${['corner', 'tunnel', 'cross', 'wall', 'wrap'].map(s => `<button data-sp="${s}" ${B.hex && s !== 'tunnel' ? 'disabled' : ''}>${spPic(s)}${SIGNS[s][0]}</button>`).join('')}</div>`;
+  tipDraw();
+}
+let eraf = 0, elast = 0;
+function deskDraw(now) {
+  eraf = 0; if (screen !== 'make') return; const { B } = E, fr = frameOf(B.hex ? B : { ...B, warp: true }), v = fr.split(' '), g = ['', '', ''], got = new Set(), k = now && elast ? Math.min(3, (now - elast) / 16.700) : 1; elast = now || 0;
+  B.cups.forEach((c, i) => { if (D?.i === i && D.type === 'can') return; let a = E.fresh.get(c); if (a !== undefined) { a = calm ? 1 : Math.min(1, a + .045 * k); if (a < 1) E.fresh.set(c, a); else E.fresh.delete(c); } else a = 1; const run = 1 - (1 - Math.min(1, a * 1.600)) ** 3; laneOf(B, c, c.d, (c.n - 1) * run, c.n, 1, a).forEach((s, j) => { g[j] += s; }); trail(B, c.at, c.d, c.n).forEach(x => got.add(x.lay)); });
+  $('mk').setAttribute('viewBox', fr); $('mk').style.setProperty('--r', v[2] / v[3]); $('mk').innerHTML = floorOf(B) + paintBox(B, g.join('')) + topOf(B, got) + (D ? aimDraw() : '');
+  const left = need(B) - coverOf(B, B.cups).size, full = isFull(B), key = full ? 'save' : left; if ($('mkleft').dataset.k !== String(key)) { $('mkleft').dataset.k = key; $('mkleft').innerHTML = full ? '<button id="mksave">Save</button>' : `${left} tile${left === 1 ? '' : 's'} left`; } $('mkundo').disabled = !E.past.length;
+  if (E.fresh.size) eraf ||= requestAnimationFrame(deskDraw); else elast = 0;
+}
+// Shows where the thing under the finger would land
+function aimDraw() {
+  const { B } = E, ink = onto(opt.board), a = D.aim; if (a === null || a === undefined) return ''; const ring = (x, y) => B.hex ? hexAt(x, y, 25, 'none').replace(/stroke="none"/, `stroke="${ink}"`).replace('stroke-width="5"', 'stroke-width="3.500" stroke-dasharray="9 7"') : `<rect x="${x - 25}" y="${y - 25}" width="50" height="50" rx="8" fill="none" stroke="${ink}" stroke-width="3.500" stroke-dasharray="9 7"/>`;
+  if (D.type === 'can') return cellsOf(B, a).map(i => ring(...pos(B, i % B.k.length))).join('');
+  if (typeof a === 'number') return ring(...pos(B, a));
+  if (a.w) { const [x, y] = pos(B, a.w[0]), p = a.w[1] === 1 ? `M${x + 30} ${y - 24}v48` : `M${x - 24} ${y + 30}h48`; return `<path d="${p}" stroke="${ink}" stroke-width="7" stroke-dasharray="8 7"/>`; }
+  const n = +a.r.slice(1) * Z + 30, e = (a.r[0] === 'r' ? B.W : B.H) * Z; return `<path ${a.r[0] === 'r' ? '' : 'transform="matrix(0 1 1 0 0 0)"'} d="M-4 ${n - 24}v48M${e + 4} ${n - 24}v48" stroke="${legible(opt.paint[3], 2.600)}" stroke-width="7" stroke-dasharray="8 7"/>`;
+}
+const deskAt = (x, y) => { const m = $('mk').getScreenCTM(); return [(x - m.e) / m.a, (y - m.f) / m.d, m.a]; };
+const tileAt = (x, y, far = .72) => { let t = -1, b = Z * far; E.B.k.forEach((c, i) => { if (c === ' ') return; const [a, d] = pos(E.B, i), q = Math.hypot(a - x, d - y); if (q < b) { b = q; t = i; } }); return t; };
+// Can c go at this tile, trying the way it already points first?
+function place4(B, cups, c, at, d = c.d) {
+  const used = coverOf(B, cups), ok = (d, n) => { const s = cellsOf(B, { ...c, at }, d, n); return s && s.every(x => !used.has(x)); }, ns = c.q ? [c.n, 3, 2, 4, 5].filter((n, i, a) => a.indexOf(n) === i) : [c.n]; if (B.k[at] !== '.' || used.has(at)) return null;
+  for (const n of ns) for (let j = 0; j < waysOf(B); j++) { const e = (d + j) % waysOf(B); if (ok(e, n)) return { ...c, at, d: e, n }; } return null;
+}
+// After a special tile lands or leaves, paint on it takes its new path. A can with no room left goes back.
+function settle(B, was) {
+  const same = [], moved = []; B.cups.forEach(c => { const a = cellsOf(was, c), b = cellsOf(B, c); (a && b && a.join() === b.join() ? same : moved).push(c); }); const cups = same.slice(); let turned = 0, lost = 0;
+  for (const c of moved) { const n = place4(B, cups, c, c.at); if (n) { if (n.d !== c.d || n.n !== c.n) turned++; cups.push(n); E.fresh.set(n, .25); } else lost++; } B.cups = cups; B.warp = B.warps.size > 0; return { B, lost, turned };
+}
+const headAt = t => E.B.cups.some(c => c.at === t);
+// Where a special piece may go from here: a tile, a wall between two tiles, or a row or column that wraps
+function spAim(s, x, y, from) {
+  const { B } = E;
+  if (s === 'wall') { let b = 30, out = null; B.k.forEach((c, i) => { if (c === ' ') return; for (const d of [1, 2]) { const j = d === 1 ? (i % B.W < B.W - 1 ? i + 1 : -1) : i + B.W; if (j < 0 || j >= B.k.length || B.k[j] === ' ') continue; const [a, e] = pos(B, i), q = Math.hypot(a + (d === 1 ? 30 : 0) - x, e + (d === 2 ? 30 : 0) - y); if (q < b) { b = q; out = { w: [i, d] }; } } }); return out; }
+  if (s === 'wrap') { let b = 62, out = null; const test = (r, a, e) => { const q = Math.hypot(a - x, e - y); if (q < b) { b = q; out = { r }; } }; for (let i = 0; i < B.H; i++) if (B.k[i * B.W] !== ' ' && B.k[i * B.W + B.W - 1] !== ' ') { test('r' + i, 0, i * Z + 30); test('r' + i, B.W * Z, i * Z + 30); } for (let i = 0; i < B.W; i++) if (B.k[i] !== ' ' && B.k[(B.H - 1) * B.W + i] !== ' ') { test('c' + i, i * Z + 30, 0); test('c' + i, i * Z + 30, B.H * Z); } return out; }
+  const t = tileAt(x, y); if (t < 0) return null; if (t !== from && (B.k[t] !== '.' || headAt(t))) return 'There is already something there.';
+  if (s === 'cross' && [0, 1, 2, 3].some(d => globalThis.over({ ...B, walls: null }, t, d)[0] < 0)) return 'A crossing needs a tile on all four sides.'; return t;
+}
+// Puts a special piece down (and lifts it from where it was). Gives back the new board, or words to say why not.
+function spPut(s, aim, from, flip) {
+  const was = E.B, base = clone(was); let keep = null; if (from !== null && from !== undefined) { if (from.w) { const [i, d] = from.w; base.walls.delete(i + ':' + d); base.walls.delete((d === 1 ? i + 1 : i + base.W) + ':' + (d + 2) % 4); } else if (from.r) base.warps.delete(from.r); else { keep = base.k[from]; base.k[from] = '.'; if (s === 'tunnel' && aim === null) base.k = base.k.map(c => c === keep ? '.' : c); } }
+  const go = B => { const f = E.fresh; E.fresh = new Map(f); const r = settle(B, was); r.fresh = E.fresh; E.fresh = f; return r; }, best = list => list.map(go).sort((a, b) => a.lost - b.lost || a.turned - b.turned)[0]; if (aim === null) return go(base);
+  if (aim.w) { wallAt(base, ...aim.w); return go(base); } if (aim.r) { base.warps.add(aim.r); base.warp = true; return go(base); }
+  if (s === 'cross') { base.k[aim] = '+'; return go(base); }
+  if (s === 'corner') { const as = c => { const b = clone(base); b.k[aim] = c; return b; }; if (keep) return go(as(flip ? keep === '/' ? '\\' : '/' : keep)); return best([as('\\'), as('/')]); }
+  if (keep) { base.k[aim] = keep; return go(base); } const l = [...'abcd'].find(c => !base.k.includes(c)); if (!l) return 'Four pairs of tunnels is the most.'; base.k[aim] = l;
+  const used = coverOf(was, was.cups), [x, y] = pos(base, aim), spots = base.k.map((c, i) => i).filter(i => base.k[i] === '.' && !used.has(i)).sort((a, b) => { const f = i => { const [p, q] = pos(base, i); return Math.abs(Math.hypot(p - x, q - y) - Z * 2.600); }; return f(a) - f(b); }).slice(0, 14); if (!spots.length) return 'A tunnel needs a free tile for its match.';
+  return best(spots.map(i => { const b = clone(base); b.k[i] = l; return b; }));
+}
+function spDo(r) { if (typeof r === 'string') return say(r, true); snapE(); E.B = r.B; E.fresh = r.fresh; say(r.lost ? `${r.lost === 1 ? 'One can' : r.lost + ' cans'} had no room and went back. Undo brings ${r.lost === 1 ? 'it' : 'them'} back.` : ''); blip(r.lost ? 160 : 330, .1); change(); }
+
+// The piece under the finger
+function flyDraw() {
+  let f = $('fly'); if (!f) { f = document.createElement('div'); f.id = 'fly'; document.body.append(f); } const s = deskAt(0, 0)[2];
+  if (D.type === 'can') { const T = { W: 11, H: 11, hex: E.B.hex, k: Array(121).fill('.'), cups: [] }, c = D.aim || D.can, [x, y] = pos(T, 60), key = [c.d, c.n, s].join(); if (f.dataset.k !== key) { f.dataset.k = key; f.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 1 1">${laneOf(T, { ...D.can, at: 60, d: c.d, n: c.n }, c.d, c.n - 1, c.n).join('')}</svg>`; } f.style.transform = `translate(${D.x - x * s}px,${D.y - y * s}px)`; }
+  else { if (f.dataset.k !== D.s) { f.dataset.k = D.s; f.innerHTML = spPic(D.s).replace('<svg ', `<svg width="${64 * s}" height="${64 * s}" `); } f.style.transform = `translate(${D.x - 32 * s}px,${D.y - 32 * s}px)`; }
+}
+function dragMove(px, py) {
+  if (!D) return; if (!D.on && Math.hypot(px - D.px, py - D.py) < 7) return; const first = !D.on; D.on = true; const { B } = E;
+  if (D.type === 'turn') {
+    const c = B.cups[D.i], [x, y] = deskAt(px, py), [a, b] = pos(B, c.at), dx = x - a, dy = y - b, far = Math.hypot(dx, dy); if (far < Z * .55) return; let d = 0, m = -1e9; (B.hex ? HEX : VEC).forEach(([p, q], j) => { const v = p * dx + q * dy; if (v > m) { m = v; d = j; } });
+    const others = coverOf(B, B.cups.filter(o => o !== c)), fits = n => { const s = cellsOf(B, c, d, n); return s && s.every(t => !others.has(t)); }, want = Math.max(2, Math.min(5, Math.round(far / Z) + 1)), n = c.q ? [2, 3, 4, 5].filter(fits).sort((p, q) => Math.abs(p - want) - Math.abs(q - want))[0] : fits(c.n) ? c.n : 0; if (!n) { if (d !== c.d) say('No room that way.', true); return; } if (d === c.d && n === c.n) return;
+    if (!D.saved) { snapE(); D.saved = true; } const w = { ...c, d, n }; B.cups[D.i] = w; E.fresh.delete(c); E.fresh.set(w, d === c.d ? .6 : .1); say(); return deskDraw();
+  }
+  if (first && D.i !== undefined && D.type === 'can') deskDraw();
+  D.x = px - D.ox; D.y = py - D.oy; const [x, y] = deskAt(D.x, D.y); D.why = '';
+  if (D.type === 'can') { const t = tileAt(x, y); D.aim = t < 0 ? null : place4(B, B.cups.filter((_, i) => i !== D.i), D.can, t, D.can.d); D.over = t >= 0 || inside(x, y); }
+  else { const a = spAim(D.s, x, y, typeof D.from === 'number' ? D.from : -1); D.why = typeof a === 'string' ? a : ''; D.aim = D.why ? null : a; D.over = inside(x, y) || a !== null; }
+  flyDraw(); deskDraw();
+}
+const inside = (x, y) => x > -20 && y > -20 && x < E.B.W * Z + 20 && y < E.B.H * Z + 20;
+function dragEnd(cancel) {
+  const d = D; if (!d) return; D = null; $('fly')?.remove(); const { B } = E; if (cancel) { if (d.type === 'turn' && d.saved) keepE(); return deskDraw(); }
+  if (d.type === 'turn') { if (d.on) { if (d.saved) { blip(300, .1); change(); } return; } const c = B.cups[d.i], n = place4(B, B.cups.filter(o => o !== c), c, c.at, (c.d + 1) % waysOf(B)); if (!n || n.d === c.d) return say('It has no other way to go.', true); snapE(); B.cups[d.i] = n; E.fresh.set(n, .1); say(); blip(300, .1); return change(); }
+  if (d.type === 'can') {
+    if (!d.on) { if (d.i !== undefined) { D = null; d.type = 'turn'; D = d; return dragEnd(); } for (let t = 0; t < B.k.length; t++) { const c = place4(B, B.cups, d.can, t, B.hex ? 1 : 1); if (c) { d.aim = c; break; } } if (!d.aim) return say('There is no room left for that can.', true); }
+    if (d.aim) { snapE(); const c = d.aim; if (d.i !== undefined) B.cups[d.i] = c; else { c.c = tone12(B, c.at); B.cups.push(c); } say(); blip(330, .1); return change(); }
+    if (d.i !== undefined && !d.over) { snapE(); B.cups.splice(d.i, 1); say(); blip(200, .08); return change(); } if (d.over) { say('No room for it there.', true); blip(130, .1); } return deskDraw();
+  }
+  if (!d.on) { if (typeof d.from === 'number' && d.s === 'corner') return spDo(spPut('corner', d.from, d.from, true)); return d.from === undefined ? say('Drag it onto the board.') : undefined; }
+  if (d.why) { say(d.why, true); blip(130, .1); return deskDraw(); }
+  if (d.aim === null) { if (d.from !== undefined && !d.over) return spDo(spPut(d.s, null, d.from)); return deskDraw(); }
+  if (d.aim.w && B.walls.has(d.aim.w.join(':')) || d.aim.r && B.warps.has(d.aim.r) || d.aim === d.from) return deskDraw(); spDo(spPut(d.s, d.aim, d.from ?? null));
+}
+// A color that stands out from the cans close by
+function tone12(B, at) { const bad = Array(12).fill(0), [x, y] = pos(B, at); B.cups.forEach(o => { const [a, b] = pos(B, o.at); bad[o.c] += 1 / (1 + ((a - x) ** 2 + (b - y) ** 2) / 3600) + .02; }); const pool = Math.min(12, Math.max(6, B.cups.length + 1)); let b = 0; for (let j = 1; j < pool; j++) if (bad[j] < bad[b] - 1e-9) b = j; return b; }
+function grab(e, d) { if (D || e.button) return; D = { ...d, px: e.clientX, py: e.clientY, id: e.pointerId, on: false }; E.say = ''; tipDraw(); }
+$('tray').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-can],[data-sp]'); if (!b || b.disabled) return; const lift = e.pointerType === 'mouse' ? 0 : 34, d = b.dataset; try { b.releasePointerCapture(e.pointerId); } catch {}
+  grab(e, d.can ? { type: 'can', can: { n: +d.can, q: !!d.q, d: 1, c: +d.c }, ox: 0, oy: lift } : { type: 'sp', s: d.sp, ox: 0, oy: lift });
+});
+$('desk').addEventListener('pointerdown', e => {
+  const { B } = E, [x, y, s] = deskAt(e.clientX, e.clientY), t = tileAt(x, y, .62), head = B.cups.findIndex(c => c.at === t); $('mkname').querySelector('input').blur(); if (e.target.setPointerCapture && $('desk').hasPointerCapture?.(e.pointerId)) $('desk').releasePointerCapture(e.pointerId);
+  const special = () => {
+    if (t >= 0 && '+/\\abcd'.includes(B.k[t])) { const [a, b] = pos(B, t); grab(e, { type: 'sp', s: B.k[t] === '+' ? 'cross' : 'abcd'.includes(B.k[t]) ? 'tunnel' : 'corner', from: t, ox: (x - a) * s, oy: (y - b) * s }); return true; }
+    for (const w of B.warps) { const n = +w.slice(1) * Z + 30, len = (w[0] === 'r' ? B.W : B.H) * Z, [a, b] = w[0] === 'r' ? [x, y] : [y, x]; if (Math.abs(b - n) < 30 && (Math.abs(a + 6) < 20 || Math.abs(a - len - 6) < 20)) { grab(e, { type: 'sp', s: 'wrap', from: { r: w }, ox: 0, oy: 0 }); return true; } } return false;
+  };
+  const wall = () => { for (const w of B.walls) { const [i, d] = w.split(':').map(Number); if (d !== 1 && d !== 2) continue; const [a, b] = pos(B, i), p = Math.abs(x - a - (d === 1 ? 30 : 0)), q = Math.abs(y - b - (d === 2 ? 30 : 0)); if ((d === 1 ? p : q) < 13 && (d === 1 ? q : p) < 28) { grab(e, { type: 'sp', s: 'wall', from: { w: [i, d] }, ox: 0, oy: 0 }); return true; } } return false; };
+  if (E.tab === 'special' && (wall() || special())) return;
+  if (head >= 0) { const c = B.cups[head], [a, b] = pos(B, t); return grab(e, { type: 'can', i: head, can: { ...c }, ox: (x - a) * s, oy: (y - b) * s }); }
+  const i = t < 0 ? -1 : B.cups.findIndex(c => trail(B, c.at, c.d, c.n).some(q => q.i === t)); if (i >= 0) return grab(e, { type: 'turn', i }); if (E.tab !== 'special') special();
+});
+addEventListener('pointermove', e => { if (D && e.pointerId === D.id) dragMove(e.clientX, e.clientY); }, { passive: true });
+addEventListener('pointerup', e => { if (D && e.pointerId === D.id) dragEnd(); }); addEventListener('pointercancel', e => { if (D && e.pointerId === D.id) dragEnd(true); });
+$('tools').addEventListener('click', e => {
+  const d = e.target.closest('button')?.dataset; if (!d) return; if (d.tab) { E.tab = d.tab; E.say = ''; E.no = false; trayDraw(); } if (d.kind) { E.kind = d.kind; trayDraw(); }
+  if (d.pre) { const B = KINDS[E.kind]()[+d.pre][1](), had = E.B.cups.length; snapE(); E.B = B; trayDraw(); say(had ? 'New board. Undo brings the old one back.' : ''); change(); }
+});
+$('mkundo').onclick = () => { if (!E.past.length) return; E.B = E.past.pop(); E.fresh.clear(); say(); trayDraw(); change(); };
+$('mkout').onclick = leaveE;
+{
+  const box = $('mkname').querySelector('input'), fit = () => { box.parentNode.dataset.v = box.value || ' '; }; box.oninput = fit; box.onfocus = () => { if (!E.named) box.select(); };
+  box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') box.blur(); };
+  box.onblur = () => { const t = tidy(box.value); if (t && t !== E.name) { if (okName(t)) { E.name = t; E.named = true; say(); keepE(); } else say('Please pick a different name.', true); } box.value = E.name; fit(); };
+}
+$('mkleft').addEventListener('click', e => {
+  if (!e.target.closest('#mksave')) return; const m = keepE(); if (!m?.ok) return; if (m.one === null) { m.one = answers(levelOf(m.code).B); store(); }
+  pop('Looks good!', `<p>${esc(m.name)} is ready${m.one ? ' and has exactly one answer' : ''}.<br>What do you want to do?</p>`, [['save', 'Save'], ['play', 'Play'], ['share', 'Share']], k => { if (k === 'save') toMade(); if (k === 'play') playMade(m, true); if (k === 'share') { shareMade(m); return !!navigator.share; } });
+});
+
 const load = o => { merge({ ...o, opt: null }); if (o?.opt) wear(o.opt); if (o?.cur && o.cur.id in byId) cur = o.cur; };
 try { load(JSON.parse(localStorage.getItem('spill.v2'))); } catch {}
-dress(); show('home');
+dress(); show('home'); fromLink(); addEventListener('hashchange', fromLink);
 
 /* adding it to the Home Screen, and playing offline */
 const asApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone, apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);

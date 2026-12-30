@@ -31,3 +31,7 @@ Replace the changed files and push. Players get the new version the second time 
 - `sw.js`: offline play
 - `manifest.webmanifest`, `icons/`: name and icon on the Home Screen
 - `fonts/`: Nunito, under the SIL Open Font License
+
+## Creations
+
+Players can build their own levels under **Made by you** at the bottom of the pack list. A shared link holds the whole level after the `#`, so there is no server. Level names go through a basic filter whose words are based on the [List of Dirty, Naughty, Obscene, and Otherwise Bad Words](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) (CC BY 4.0).
