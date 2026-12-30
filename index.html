@@ -16,7 +16,10 @@
 :root{--bg:#14121d;--ink:#fff;--board:#08070d;--tile:#262338;--ok:#5fe39a;--bad:#ff9aa2;--panel:color-mix(in srgb,var(--ink) 10%,var(--bg));--soft:color-mix(in srgb,var(--ink) 72%,var(--bg))}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overscroll-behavior:none}@supports(height:100dvh){html,body{height:100dvh}}
 body{margin:0;color:var(--ink);font:600 17px/1.4 Nunito,"Avenir Next",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;font-weight:800;color:inherit;border:0;border-radius:14px;min-height:48px;padding:0 12px;background:var(--panel);cursor:pointer;touch-action:manipulation}
+button{font:inherit;font-weight:800;color:inherit;border:0;border-radius:14px;min-height:48px;padding:0 12px;background:var(--panel);cursor:pointer;touch-action:manipulation;transition:transform .22s cubic-bezier(.2,1.700,.4,1),filter .22s,opacity .22s}
+button.press{transform:scale(.95);filter:brightness(var(--press,1.300));transition-duration:.07s}.main.press{filter:none;opacity:.82}.ic.press,.vol button.press,#grid button.press{transform:scale(.9)}.card.press{transform:scale(.97)}.flip.press{transform:scale(.985)}
+.sizes button.press,.themes button.press,.card[aria-expanded=true].press{transform:none}.sizes button>:is(b,small),.themes button>*,.card .v{transition:transform .22s cubic-bezier(.2,1.700,.4,1)}.sizes .press>:is(b,small),.themes .press>*,.card[aria-expanded=true].press .v{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){button.press,button.press *{transform:none!important}}
 button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .main{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -48,7 +51,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .card{position:relative}.card[aria-expanded=true]{margin-bottom:-9px;border-radius:14px 14px 0 0;background:var(--shape)}.card[aria-expanded=true] :is(b,small,.sws){visibility:hidden}.card[aria-expanded=true] .v{position:absolute;inset:4px 0 0;height:auto;padding:8px}.card[aria-expanded=true] .v>svg{height:104px}
 #packlist{--shape:color-mix(in srgb,var(--ink) 19%,var(--bg))}#open{grid-column:1/-1;position:relative;z-index:1;border-radius:14px;background:var(--shape)}#open header{padding:9px 13px 13px}#open header div{display:flex;align-items:center;gap:14px}#open header span{font-size:min(7.200vw,28px);line-height:1.15;font-weight:900;white-space:nowrap}#open aside{display:grid;justify-items:start;line-height:1.25}#open aside small{font-size:15px;font-weight:800;white-space:nowrap}#open aside small:last-child{color:var(--soft)}.nook{position:absolute;top:-9px;width:9px;height:9px;background:radial-gradient(circle at 0 0,transparent 8.600px,var(--shape) 9.100px)}.nook.far{background:radial-gradient(circle at 100% 0,transparent 8.600px,var(--shape) 9.100px)}
 #open p{margin:3px 0 0;font-size:15px;line-height:1.35;color:var(--soft)}
-.sizes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sizes button{grid-column:span var(--k,1);position:relative;height:74px;padding:0;border-radius:0;background:none;color:var(--t);display:grid;align-content:center;justify-items:center;gap:4px;line-height:1.1}.sizes button>i{position:absolute;inset:0 -.3px 0 0;background:var(--s);transform-origin:0 0}.sizes .l>i{border-bottom-left-radius:14px}.sizes .r>i{border-bottom-right-radius:14px}.sizes b,.sizes small{position:relative;white-space:nowrap}.sizes b{font-size:min(4.800vw,20px);font-weight:900}.sizes .long b{font-size:min(4.200vw,17px)}.sizes small{font-size:min(3.100vw,13px);font-weight:800}.sizes .i{color:inherit}.sizes button:active>i{filter:brightness(.9)}.sizes button:focus-visible{outline-offset:-5px;outline-color:var(--t);z-index:1}
+.sizes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sizes button{grid-column:span var(--k,1);position:relative;height:74px;padding:0;border-radius:0;background:none;color:var(--t);display:grid;align-content:center;justify-items:center;gap:4px;line-height:1.1}.sizes button>i{position:absolute;inset:0 -.3px 0 0;background:var(--s);transform-origin:0 0}.sizes .l>i{border-bottom-left-radius:14px}.sizes .r>i{border-bottom-right-radius:14px}.sizes b,.sizes small{position:relative;white-space:nowrap}.sizes b{font-size:min(4.800vw,20px);font-weight:900}.sizes .long b{font-size:min(4.200vw,17px)}.sizes small{font-size:min(3.100vw,13px);font-weight:800}.sizes .i{color:inherit}.sizes button:focus-visible{outline-offset:-5px;outline-color:var(--t);z-index:1}
 .ok{color:var(--ok)}#levels .top h2{display:flex;align-items:center;gap:8px;white-space:nowrap}#levels .top .i{font-size:26px}#levels .top.long h2{font-size:min(5.700vw,23px)}#count{font-weight:800;font-size:17px;white-space:nowrap}
 #grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 11px;align-items:start;align-content:start;padding-top:6px}
 #grid button{min-height:0;padding:0;background:none;border-radius:16%/14%;display:block;width:100%;font-size:15px;line-height:20px;content-visibility:auto;contain-intrinsic-size:62px 82px}
@@ -194,7 +197,7 @@ const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) 
 const onto = h => lum(h) > .22 ? '#1b1730' : '#ffffff';
 function dress() {
   const s = document.documentElement.style, ink = onto(opt.bg), light = ink !== '#ffffff';
-  s.setProperty('--bg', opt.bg); s.setProperty('--ink', ink); s.setProperty('--board', opt.board); s.setProperty('--tile', opt.tile); s.setProperty('--ok', light ? '#0d6a32' : '#5fe39a'); s.setProperty('--bad', light ? '#9c1526' : '#ff9aa2');
+  s.setProperty('--bg', opt.bg); s.setProperty('--ink', ink); s.setProperty('--board', opt.board); s.setProperty('--tile', opt.tile); s.setProperty('--press', light ? '.93' : '1.300'); s.setProperty('--ok', light ? '#0d6a32' : '#5fe39a'); s.setProperty('--bad', light ? '#9c1526' : '#ff9aa2');
   document.body.style.colorScheme = light ? 'light' : 'dark';
   $('logo').innerHTML = [...'Spill'].map((c, i) => `<span style="color:${readable(opt.paint[[0, 3, 2, 1, 4][i]])}">${c}</span>`).join('');
   document.querySelector('meta[name=theme-color]').content = opt.bg;
@@ -368,6 +371,18 @@ let ac; function blip(f, d = .12, v = .08) {
   } catch {}
 }
 
+// A soft, round tap for buttons, a little different each time. Going back and switching off sit lower, switching on sits higher.
+let puff = null;
+function tap(kind = 'tap') {
+  if (opt.tone === 'off' || !opt.vol) return;
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, v = .13 * opt.vol / 60, f = { tap: 420, back: 330, on: 520, off: 360 }[kind] * (.975 + Math.random() * .05), low = ac.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 1700; low.connect(ac.destination);
+    const env = (node, peak, d) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + d); node.connect(g).connect(low); node.start(t); node.stop(t + d + .02); };
+    const a = ac.createOscillator(); a.frequency.setValueAtTime(f * 1.300, t); a.frequency.exponentialRampToValueAtTime(f, t + .035); env(a, v, .1); const b = ac.createOscillator(); b.type = 'triangle'; b.frequency.value = f * 2.010; env(b, v * .16, .05);
+    if (!puff) { puff = ac.createBuffer(1, 1100, 44100); const p = puff.getChannelData(0); for (let i = 0; i < p.length; i++) p[i] = Math.random() * 2 - 1; } const n = ac.createBufferSource(); n.buffer = puff; env(n, v * .22, .022);
+  } catch {}
+}
+
 // Level complete: a root, fifth and high third, each a warm electric piano note, one after another with a long tail
 let chordBuf = null;
 function chord() {
@@ -389,7 +404,7 @@ function chord() {
 }
 
 /* screens */
-let hints = 2, back = {}, screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, drag = null, raf = 0;
+let hints = 2, back = {}, screen = 'home', pk = 0, lv = 0, L, pick, order, vis, els, prev, moves, helped, won, msg, lens, stains = [], drag = null, raf = 0;
 const tally = p => [...(prog[PACKS[p].id] || '')].filter(c => c > 0).length;
 const groups = [...new Set(PACKS.map(p => p.group))], hue = p => opt.paint[[0, 3, 5, 2, 1, 4, 7, 9, 8, 10, 6, 11][groups.indexOf(PACKS[p].group)]];
 // Each group is a paint strip that runs from a light shade to a dark one
@@ -447,7 +462,7 @@ function slide(g, box, away, done) {
   const end = () => { if (folding !== end) return; follow(); folding = null; runs.forEach(a => a.cancel()); done?.(); }; folding = end; grow.onfinish = end; follow();
 }
 $('packlist').addEventListener('click', e => {
-  const g = e.target.closest('[data-type]')?.dataset.type; if (!g) return; folding?.(); const list = $('packlist'), card = cardFor(g), old = $('open'); blip(440);
+  const g = e.target.closest('[data-type]')?.dataset.type; if (!g) return; folding?.(); const list = $('packlist'), card = cardFor(g), old = $('open'); card.style.transition = 'none'; card.classList.remove('press'); requestAnimationFrame(() => { card.style.transition = ''; });
   if (opened === g) { opened = null; return slide(g, old, true, () => { old.remove(); card.setAttribute('aria-expanded', false); }); }
   if (old) { const y = card.getBoundingClientRect().top; cardFor(opened).setAttribute('aria-expanded', false); old.remove(); list.scrollTop += card.getBoundingClientRect().top - y; }
   opened = g; slide(g, unfold(g), false);
@@ -484,15 +499,15 @@ const filled = () => taken(-1).size, total = () => L.k.reduce((a, c) => a + (c =
 function open(p, i, back) {
   if (locked(p, i)) return; pk = p; lv = i; L = read(p, i); drag = null; won = false; msg = ''; prev = null;
   const c = back && cur?.id === PACKS[p].id && cur.i === i && cur.v === PACKS[p].v && cur.pick?.length === L.cups.length ? cur : null;
-  pick = c ? c.pick.slice() : L.cups.map(() => -1); order = c ? c.order.slice() : []; moves = c ? c.moves : 0; helped = !!c?.helped; hints = c?.hints ?? 2; lens = c?.lens?.length === L.cups.length ? c.lens.slice() : L.cups.map(() => 0); vis = L.cups.map(() => ({ d: -1, len: 0, tip: 0, age: 0 }));
+  pick = c ? c.pick.slice() : L.cups.map(() => -1); order = c ? c.order.slice() : []; moves = c ? c.moves : 0; helped = !!c?.helped; hints = c?.hints ?? 2; stains = Array.isArray(c?.stains) ? c.stains.slice() : []; lens = c?.lens?.length === L.cups.length ? c.lens.slice() : L.cups.map(() => 0); vis = L.cups.map(() => ({ d: -1, len: 0, tip: 0, age: 0 }));
   hold(); show('play');
 }
 // Remembers the level in progress; once it is solved, the marker moves to the next one
-function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped, hints } : lv < SIZE - 1 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
+function hold() { cur = !won ? { id: PACKS[pk].id, i: lv, v: PACKS[pk].v, pick, lens, order, moves, helped, hints, stains } : lv < SIZE - 1 ? { id: PACKS[pk].id, i: lv + 1 } : null; local(); }
 let then = 0;
 function build() {
-  const fr = frameOf(L).split(' '); $('sv').setAttribute('viewBox', frameOf(L)); $('sv').style.setProperty('--r', fr[2] / fr[3]); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
-  els = L.cups.map(() => ['gv', 'gh', 'gc'].map(id => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); $(id).append(e); return e; })); vis.forEach(v => { v.stale = true; }); paint();
+  const fr = frameOf(L).split(' '); $('sv').setAttribute('viewBox', frameOf(L)); $('sv').style.setProperty('--r', fr[2] / fr[3]); $('sv').innerHTML = `<g>${floorOf(L)}</g>${paintBox(L, '<g id="gs"></g><g id="gv"></g><g id="gh"></g><g id="gc"></g>')}<g id="gr"></g>`;
+  els = L.cups.map(() => ['gv', 'gh', 'gc'].map(id => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); $(id).append(e); return e; })); vis.forEach(v => { v.stale = true; }); smear(); paint();
 }
 function paint(now) {
   raf = 0; let busy = false; const k = now && then ? Math.min(3, (now - then) / 16.700) : 1; then = now || 0;
@@ -522,13 +537,23 @@ function ui() {
   const togo = pourable() - order.length;
   $('from').textContent = label(pk); $('ltitle').innerHTML = `Level ${lv + 1}${m ? DONE : ''}`; $('left').textContent = togo ? `${togo} can${togo > 1 ? 's' : ''} left` : 'All poured';
   $('say').textContent = msg || (!moves ? TIPS[PACKS[pk].hard ? PACKS[pk].id : PACKS[pk].group] || '' : L.cups.some(c => c.q) ? 'Blank cans have no number: 2 to 5 tiles.' : '');
-  $('undo').disabled = !prev; $('reset').disabled = !order.length && hints === 2; $('hints').textContent = `Hint, ${hints} left`; $('hint').classList.toggle('out', !hints); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
+  $('undo').disabled = !prev; $('reset').disabled = !order.length && !stains.length && hints === 2; $('hints').textContent = `Hint, ${hints} left`; $('hint').classList.toggle('out', !hints); $('hint').hidden = !!PACKS[pk].hard; $('gr').innerHTML = topOf(L, taken(-1));
   $('bar').classList.toggle('off', won); if (!won) $('won').hidden = true; wake();
+}
+// Paint that is taken back leaves a faint stain where it was. It never blocks anything, the same stain does not get darker,
+// and new paint covers it. Each one: can, direction, length.
+function smear() {
+  const plain = opt.look === 'simple', strong = lum(opt.board) > .5 ? .3 : lum(opt.board) > .06 ? .24 : .17; if (plain) bare = true;
+  $('gs').innerHTML = stains.map(([i, d, n]) => { const c = L.cups[i]; return c ? `<g opacity="${strong}">${laneOf(L, c, d, n - 1, n, 0, 1).slice(0, 2).join('')}</g>` : ''; }).join(''); if (plain) bare = false;
+}
+// Compares the board with how it was and marks whatever paint has gone
+function soil(was) {
+  was.pick.forEach((d, i) => { const n = L.cups[i].q ? was.lens[i] : L.cups[i].n; if (d < 0 || (pick[i] === d && span(i) >= n) || stains.some(s => s[0] === i && s[1] === d && s[2] === n)) return; stains.push([i, d, n]); }); smear();
 }
 const snap = () => { prev = { pick: pick.slice(), lens: lens.slice(), order: order.slice() }; };
 const lift = i => { pick[i] = -1; order = order.filter(k => k !== i); };
 function place(i, d, n) {
-  snap(); lift(i); pick[i] = d; lens[i] = n; order.push(i); moves++; msg = ''; blip(260 + 420 * order.length / pourable(), .16);
+  snap(); lift(i); pick[i] = d; lens[i] = n; order.push(i); soil(prev); moves++; msg = ''; blip(260 + 420 * order.length / pourable(), .16);
   if (filled() === total()) { if (order.length === pourable()) finish(); else msg = 'Full, but every can has to pour.'; } else if (order.length === pourable()) msg = 'Every can is poured, but there are gaps.'; hold(); ui();
 }
 const TIPS = { Crossings: 'Crossings need paint across and up-down.', Wraparound: 'Paint that leaves one side comes back in on the other.', Walls: 'Paint cannot get through a wall.', Corners: 'A corner turns your paint.', Tunnels: 'Paint goes in one tunnel and out of its match.', 'Six ways': 'Swipe any of six ways: sideways or on a slant.', 'Free pour': 'A blank can has no number. Drag it 2 to 5 tiles long.',
@@ -565,7 +590,7 @@ function along(g, x, y) {
   }
   return s;
 }
-const takeBack = i => { snap(); lift(i); msg = ''; blip(200, .08); hold(); ui(); };
+const takeBack = i => { snap(); lift(i); soil(prev); msg = ''; blip(200, .08); hold(); ui(); };
 stage.onpointerdown = e => {
   if (won || drag) return; const [x, y, z] = spot(e); let t = -1, b = Z * .62; L.k.forEach((k, j) => { if (k !== ' ' && near(x, y, j) < b) { b = near(x, y, j); t = j; } });
   let grab = null, i = L.cups.findIndex(k => k.at === t); if (i < 0 && t >= 0 && L.k[t] !== '+') { i = L.cups.findIndex((k, j) => pick[j] >= 0 && lane(j).some(q => q.i === t)); if (i >= 0) grab = gripOf(i, x, y); }
@@ -592,23 +617,38 @@ stage.onpointerup = stage.onpointercancel = e => {
   if (q.fits) { const want = Math.round(far) + 1, n = c.q ? q.ends.reduce((a, b) => Math.abs(b - want) < Math.abs(a - want) ? b : a) : c.n; if (d === pick[i] && n === span(i)) return wake(); return place(i, d, n); }
   msg = q.stuck || (c.q && q.m) ? 'Paint has to stop on a plain tile.' : c.q ? 'No room that way.' : `Only room for ${q.m + 1} that way. This can needs ${c.n}.`; blip(130, .1); ui();
 };
-$('undo').onclick = () => { if (!prev) return; ({ pick, lens, order } = prev); prev = null; msg = 'Undo is ready again after your next pour.'; blip(220, .08); hold(); ui(); };
-$('reset').onclick = () => { pick = pick.map(() => -1); order = []; prev = null; moves = 0; helped = false; hints = 2; msg = ''; hold(); ui(); };
+$('undo').onclick = () => { if (!prev) return; const was = { pick, lens }; ({ pick, lens, order } = prev); prev = null; soil(was); msg = 'Undo is ready again after your next pour.'; blip(220, .08); hold(); ui(); };
+$('reset').onclick = () => { pick = pick.map(() => -1); order = []; prev = null; stains = []; smear(); moves = 0; helped = false; hints = 2; msg = ''; hold(); ui(); };
 $('hint').onclick = () => {
   if (!hints) { msg = 'No hints left. Start over to get 2 more.'; return ui(); }
-  helped = true; snap(); const keepPrev = prev; L.cups.forEach((c, i) => { if (pick[i] >= 0 && (pick[i] !== c.d || span(i) !== c.n)) lift(i); });
+  helped = true; snap(); const keepPrev = prev; L.cups.forEach((c, i) => { if (pick[i] >= 0 && (pick[i] !== c.d || span(i) !== c.n)) lift(i); }); soil(prev);
   const ways = i => VECS().reduce((a, _, d) => a + room(i, d).ends.length, 0), i = L.cups.map((_, i) => i).filter(i => pick[i] < 0 && L.cups[i].n > 1).sort((a, b) => ways(a) - ways(b))[0]; if (i === undefined) return ui();
   hints--; const sure = ways(i) === 1; place(i, L.cups[i].d, L.cups[i].n); if (!won) { prev = keepPrev; msg = L.cups[i].q ? `This blank can should cover ${L.cups[i].n}.` : sure ? `This ${L.cups[i].n} only had one way to go.` : `This ${L.cups[i].n} goes here.`; ui(); }
 };
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < SIZE - 1 ? open(pk, lv + 1) : show('packs');
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look|move)$/.test(d.go)) back[d.go] = screen; asking = false; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.lv) open(pk, +d.lv, true); });
+// How every button feels: it gives a little under the finger, holds long enough to be seen on a quick tap, then springs back
+let pressed = null;
+const letGo = quick => { const p = pressed; if (!p) return; pressed = null; clearTimeout(p.wait); if (!p.on && quick) return; if (!p.on) { p.b.classList.add('press'); p.on = performance.now(); } setTimeout(() => p.b.classList.remove('press'), Math.max(0, 110 - (performance.now() - p.on))); };
+document.addEventListener('pointerdown', e => {
+  letGo(true); const b = e.target.closest?.('button'); if (!b || b.disabled || e.button) return; const p = pressed = { b, on: 0, home: b.closest('#opts') }; p.at = p.home ? [...p.home.querySelectorAll('button')].indexOf(b) : -1;
+  p.wait = setTimeout(() => { b.classList.add('press'); p.on = performance.now(); }, 30); // a short wait, so that starting to scroll does not press anything
+}, { passive: true });
+addEventListener('pointerup', () => letGo(false), { passive: true }); addEventListener('pointercancel', () => letGo(true), { passive: true });
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('button'); if (!b) return; const d = b.dataset, down = b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-expanded') === 'true';
+  if (b.id !== 'undo' && b.id !== 'hint' && d.step !== 'vol') tap(d.back || b.id === 'out' || b.id === 'reset' || (screen !== 'home' && d.go === 'home') || (screen === 'levels' && d.go === 'packs') || d.act === 'keep' ? 'back' : d.flip || d.type ? down ? 'off' : 'on' : 'tap');
+  // Settings are drawn again after each change, so the new button finishes the old one's movement
+  const box = b.closest('#opts'); if (!box || calm) return; const at = [...box.querySelectorAll('button')].indexOf(b), flip = d.flip;
+  setTimeout(() => { if (b.isConnected) return; const n = box.querySelectorAll('button')[at]; if (!n?.animate) return; const ease = 'cubic-bezier(.2,1.700,.4,1)'; if (!n.closest('.themes')) n.animate([{ transform: getComputedStyle(n).transform === 'none' ? `scale(${flip ? .985 : .92})` : '' }, { transform: 'none' }], { duration: 220, easing: ease }); if (flip) try { n.querySelector('i').animate([{ transform: `translateX(${down ? 24 : -24}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.300,.5,1)', pseudoElement: '::after' }); } catch {} });
+}, true);
 addEventListener('keydown', e => { if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') show('levels'); });
 
 /* how to play and settings */
 const mini = (W, H, cups, pick, k, o) => picture(tint({ W, H, k: k ? [...k] : Array(W * H).fill('.'), cups, ...o }), pick);
 const HOW = () => [
-  [mini(3, 3, [{ at: 0, n: 3 }, { at: 6, n: 3 }, { at: 5, n: 3 }], [1, -1, -1]), 'Swipe a can', 'Its paint pours in a straight line, any of four ways. Tap poured paint to take it back.'],
+  [mini(3, 3, [{ at: 0, n: 3 }, { at: 6, n: 3 }, { at: 5, n: 3 }], [1, -1, -1]), 'Swipe a can', 'Its paint pours in a straight line, any of four ways. Tap poured paint to take it back. It leaves a faint stain, but new paint covers it and Start over cleans it up.'],
   [mini(3, 1, [{ at: 0, n: 3 }], [1]), 'The number is the length', 'A 3 covers three tiles, counting the one it sits on.'],
   [mini(3, 3, [{ at: 0, n: 3 }, { at: 6, n: 3 }, { at: 5, n: 3 }], [1, 1, 3]), 'Fill every tile', 'Every can gets poured, with no gaps left. Each level has exactly one answer.'],
   [DONE, 'Completed', 'A finished level turns into a picture of its painted board. Finish all 100 and the pack is done.'],
@@ -671,19 +711,19 @@ $('moving').addEventListener('click', async e => {
   if (e.target.id === 'copy') { const box = $('mycode'); let ok = false; try { await navigator.clipboard.writeText(box.value); ok = true; } catch { box.focus(); box.setSelectionRange(0, box.value.length); try { ok = document.execCommand('copy'); } catch {} } tell('copied', ok ? 'Copied. Now paste it in your new copy.' : 'Could not copy by itself. Press and hold the code, then choose Copy.', !ok); }
   if (e.target.id === 'bring') {
     const raw = $('yourcode').value; if (!raw.trim()) return tell('brought', 'Paste your code in the box first.', true); const o = unpack(raw); if (!o) return tell('brought', 'That code is not complete. Copy the whole thing and try again.', true);
-    merge({ prog: o.prog, best: o.best, wiped }); wear(o.opt); opt.at = Date.now(); if (o.cur && !cur) cur = o.cur; L = null; if (back.set === 'play') back.set = 'home'; dress(); store(); music(); const n = PACKS.reduce((a, _, i) => a + tally(i), 0); moving(); tell('brought', `Done. You now have ${n} finished level${n === 1 ? '' : 's'} here.`); blip(440); $('brought').scrollIntoView({ block: 'nearest' });
+    merge({ prog: o.prog, best: o.best, wiped }); wear(o.opt); opt.at = Date.now(); if (o.cur && !cur) cur = o.cur; L = null; if (back.set === 'play') back.set = 'home'; dress(); store(); music(); const n = PACKS.reduce((a, _, i) => a + tally(i), 0); moving(); tell('brought', `Done. You now have ${n} finished level${n === 1 ? '' : 's'} here.`); $('brought').scrollIntoView({ block: 'nearest' });
   }
 });
 const changed = () => { opt.at = Date.now(); dress(); store(); };
 $('opts').addEventListener('click', async e => {
   const d = e.target.closest('button')?.dataset; if (!d || d.go) return;
-  if (d.step) { const [, on, yes] = STEP[d.step], n = Math.max(0, Math.min(10, loud(d.step) + +d.by)); opt[on] = n ? yes : 'off'; opt[d.step] = n * 10; changed(); settings(); music(); if (d.step === 'vol') blip(440); $('opts').querySelector(`[data-step=${d.step}][data-by="${d.by}"]`)?.focus({ preventScroll: true }); return; }
+  if (d.step) { const [, on, yes] = STEP[d.step], n = Math.max(0, Math.min(10, loud(d.step) + +d.by)); opt[on] = n ? yes : 'off'; opt[d.step] = n * 10; changed(); settings(); music(); if (d.step === 'vol') tap(); $('opts').querySelector(`[data-step=${d.step}][data-by="${d.by}"]`)?.focus({ preventScroll: true }); return; }
   if (d.flip) { const k = Object.keys(CHOICE[d.flip][1]); opt[d.flip] = k[(k.indexOf(opt[d.flip]) + 1) % k.length]; if (d.flip === 'mode') opt.bg = back4(opt.theme, opt.mode); changed(); }
   if (d.theme) { Object.assign(opt, themed(+d.theme, opt.mode)); changed(); }
   if (d.act === 'ask' || d.act === 'keep') asking = d.act === 'ask';
   if (d.act === 'wipe') { prog = {}; best = {}; cur = null; L = null; wiped = Date.now(); asking = false; back.set = 'home'; store(); }
   if (d.act === 'share') { const url = location.href.split('#')[0]; try { if (navigator.share) await navigator.share({ title: 'Spill', text: 'Pour the paint. Fill the board.', url }); else { await navigator.clipboard.writeText(url); shared = 'link copied'; setTimeout(() => { shared = ''; if (screen === 'set') settings(); }, 2500); } } catch {} }
-  settings(); blip(440); if (asking) $('opts').querySelector('.ask').scrollIntoView({ block: 'nearest' });
+  settings(); if (asking) $('opts').querySelector('.ask').scrollIntoView({ block: 'nearest' });
 });
 $('looks').addEventListener('input', e => { const { id, value } = e.target; if (id[0] === 'p') opt.paint[+id.slice(1)] = value; else opt[id.slice(2)] = value; opt.theme = -1; e.target.parentNode.style.background = value; changed(); $('preview').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]); });
 
