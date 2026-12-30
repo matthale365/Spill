@@ -82,11 +82,13 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sw label,.big label{position:relative;display:block;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent);cursor:pointer}
 .sw input,.big input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.big span{display:block;text-align:center;font-size:15px;margin-top:3px}
+#move .top h2{font-size:min(7.200vw,28px);line-height:1.05}#moving h3{margin:22px 0 4px;font-size:20px;font-weight:900}#moving h3:first-child{margin-top:4px}#moving p{margin:0 0 10px;color:var(--soft)}#moving textarea{display:block;width:100%;height:84px;margin:0 0 10px;padding:11px 12px;border:0;border-radius:12px;resize:none;background:var(--panel);color:var(--ink);font:600 16px/1.35 Nunito,system-ui,sans-serif;word-break:break-all;-webkit-user-select:text;user-select:text}#moving textarea::placeholder{color:var(--soft)}#moving textarea:focus-visible{outline:3px solid var(--ink)}#moving button{width:100%;font-size:18px}#moving .told{min-height:1.4em;margin:10px 0 0;color:var(--ink);font-weight:800}#moving .told.no{color:var(--bad)}
 .note{color:var(--soft);font-size:15px;margin:8px 0 0}
 </style>
 <section class="scr" id="how" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>How to play</h2></div><div class="roll" id="howto"></div></section>
 <section class="scr" id="set" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Settings</h2></div><div class="prev" id="show" aria-hidden="true"></div><div class="roll" id="opts"></div></section>
 <section class="scr" id="look" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Your own colors</h2></div><div class="prev" id="preview" aria-hidden="true"></div><div class="roll" id="looks"></div></section>
+<section class="scr" id="move" hidden><div class="top"><button data-back="1" aria-label="Back" class="ic"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></g></svg></button><h2>Move my progress</h2></div><div class="roll" id="moving"></div></section>
 <script>
 // Every pack: size, then 100 levels, two letters a cup.
 const PACKS = [
@@ -451,7 +453,7 @@ $('packlist').addEventListener('click', e => {
   opened = g; slide(g, unfold(g), false);
 });
 function show(s) {
-  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look']) $(x).hidden = x !== s; $('wash').toggleAttribute('hidden', s !== 'home');
+  screen = s; for (const x of ['home', 'packs', 'levels', 'play', 'how', 'set', 'look', 'move']) $(x).hidden = x !== s; $('wash').toggleAttribute('hidden', s !== 'home');
   if (s === 'home') {
     const t = PACKS.reduce((a, _, i) => a + tally(i), 0); $('total').textContent = t ? `${t} of ${PACKS.length * SIZE} completed` : `${PACKS.length} packs, ${PACKS.length * SIZE} levels`;
   }
@@ -465,7 +467,7 @@ function show(s) {
     const at = $('grid').querySelector('.now'); $('grid').scrollTop = at && here > 14 ? at.offsetTop - $('grid').offsetTop - $('grid').clientHeight / 2 : 0;
   }
   if (s === 'how') $('howto').innerHTML = HOW();
-  if (s === 'set') settings(); if (s === 'look') looks();
+  if (s === 'set') settings(); if (s === 'look') looks(); if (s === 'move') moving();
   if (s === 'play' && L) { build(); ui(); if (won) $('won').hidden = false; }
 }
 const label = p => { const { group: g, name, hard } = PACKS[p]; return hard || /squares|Rect/i.test(g) ? name : g + ' ' + name; };
@@ -600,7 +602,7 @@ $('hint').onclick = () => {
 };
 $('replay').onclick = () => open(pk, lv);
 $('next').onclick = () => lv < SIZE - 1 ? open(pk, lv + 1) : show('packs');
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look)$/.test(d.go)) back[d.go] = screen; asking = false; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.lv) open(pk, +d.lv, true); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.back) show(back[screen] || 'home'); else if (d.go) { if (/^(set|how|look|move)$/.test(d.go)) back[d.go] = screen; asking = false; show(d.go); } else if (d.pack) { pk = +d.pack; show('levels'); } else if (d.lv) open(pk, +d.lv, true); });
 addEventListener('keydown', e => { if (screen !== 'play' || e.ctrlKey || e.metaKey) return; if (e.key === 'z') $('undo').click(); if (e.key === 'r') $('reset').click(); if (e.key === 'Escape') show('levels'); });
 
 /* how to play and settings */
@@ -629,7 +631,7 @@ function settings() {
   $('show').innerHTML = picture(DEMO, [1, 2, 3, -1, -1]);
   $('opts').innerHTML = `<div class="themes">${THEMES.map((t, i) => { const b = back4(i, opt.mode); return `<button data-theme="${i}" aria-pressed="${opt.theme === i}" style="background:${b};color:${onto(b)}"><i>${SETS[t[5]].slice(0, 4).map(c => `<u style="background:${c}"></u>`).join('')}</i><span>${opt.theme === i ? DONE.replace(' ok', '') : ''}${t[0]}</span></button>`; }).join('')}</div>
 <div>${flip('mode')}${flip('look')}</div><div>${step('mvol', 1)}${step('vol', 2)}</div>
-<div class="pair"><button data-go="how">How to play</button><button data-go="look">Your own colors</button>${PAGE ? `<button data-act="share" style="grid-column:1/-1">${shared || 'Share Spill'}</button>` : ''}</div>`
+<div class="pair"><button data-go="how">How to play</button><button data-go="look">Your own colors</button>${PAGE ? `<button data-act="share">${shared || 'Share Spill'}</button>` : ''}<button data-go="move" ${PAGE ? '' : 'style="grid-column:1/-1"'}>Move my progress</button></div>`
     + (asking ? '<div class="ask"><p>Erase every completed level and best score? This cannot be undone.</p><div class="pair"><button data-act="keep">Keep them</button><button data-act="wipe" class="yes">Erase all</button></div></div>' : '<button class="wipe" data-act="ask">Reset progress</button>')
     + `<p class="note">Your levels and look are saved on this device. Clearing your browser data erases them.</p>`;
   $('opts').scrollTop = y;
@@ -640,6 +642,38 @@ function looks() {
   $('looks').innerHTML = `<p class="note" style="margin:0 0 10px">Tap a color to change it. Picking a theme in Settings brings its colors back.</p><div class="big">${box('c-bg', opt.bg, 'Background')}${box('c-board', opt.board, 'Board')}</div><div class="sw" style="margin-top:10px">${opt.paint.map((c, i) => box('p' + i, c, 'Paint ' + (i + 1))).join('')}</div>`;
   $('looks').scrollTop = y;
 }
+/* moving progress to another copy of the game: everything worth keeping, packed into one code */
+// SPILL1- then: settings, the level being played, and for each started pack which levels are done and the best moves for each.
+// The last two bytes are a sum of the rest, so a code that was cut short or mistyped is turned away.
+const bestKey = (p, i) => PACKS[p].id + (PACKS[p].v ? '~' + PACKS[p].v : '') + '.' + i, sumUp = b => { let x = 1, y = 0; for (const v of b) { x = (x + v) % 251; y = (y + x) % 251; } return [x, y]; };
+function pack() {
+  const out = [], text = t => { const b = new TextEncoder().encode(t); out.push(b.length >> 8, b.length & 255, ...b); }; text(JSON.stringify(opt)); text(cur ? cur.id + '.' + cur.i : '');
+  PACKS.forEach((P, p) => { if (!tally(p)) return; text(P.id); const bits = Array(Math.ceil(SIZE / 8)).fill(0), most = []; for (let i = 0; i < SIZE; i++) if (mark(p, i)) { bits[i >> 3] |= 1 << i % 8; most.push(Math.min(255, best[bestKey(p, i)] || 0)); } out.push(...bits, ...most); });
+  out.push(...sumUp(out)); return 'SPILL1-' + btoa(out.reduce((a, v) => a + String.fromCharCode(v), '')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+// Reads a code back, or gives null. Nothing is changed until the whole code has been read.
+function unpack(code) {
+  try {
+    const m = code.replace(/\s+/g, '').match(/SPILL1-([\w-]+)/); if (!m) return null; const b = [...atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))].map(c => c.charCodeAt(0)), [x, y] = sumUp(b.slice(0, -2)); if (b.length < 6 || b.at(-2) !== x || b.at(-1) !== y) return null; b.length -= 2;
+    let at = 0; const take = n => { if (at + n > b.length) throw 0; at += n; return b.slice(at - n, at); }, text = () => { const [h, l] = take(2); return new TextDecoder().decode(new Uint8Array(take(h * 256 + l))); };
+    const o = { opt: JSON.parse(text()), prog: {}, best: {} }, now = text().split('.'); if (now[0] in byId && +now[1] < SIZE) o.cur = { id: now[0], i: +now[1] };
+    while (at < b.length) { const id = text(), bits = take(Math.ceil(SIZE / 8)), on = Array.from({ length: SIZE }, (_, i) => bits[i >> 3] >> i % 8 & 1); o.prog[id] = on.join(''); on.forEach((v, i) => { if (!v) return; const [n] = take(1); if (n && id in byId) o.best[bestKey(byId[id], i)] = n; }); }
+    return o;
+  } catch { return null; }
+}
+function moving() {
+  const n = PACKS.reduce((a, _, i) => a + tally(i), 0);
+  $('moving').innerHTML = `<h3>1. On your old copy</h3><p>${n ? `This code holds your ${n} finished level${n > 1 ? 's' : ''} and your settings.` : 'You have no finished levels here yet, so this code only holds your settings.'}</p><textarea id="mycode" readonly aria-label="Your code">${pack()}</textarea><button class="main" id="copy">Copy my code</button><p class="told" id="copied" aria-live="polite"></p>
+<h3>2. On your new copy</h3><p>Open this same page there and paste the code. It adds to what is already there and never erases a finished level.</p><textarea id="yourcode" placeholder="Paste your code here" aria-label="Paste your code here" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button id="bring">Bring it in</button><p class="told" id="brought" aria-live="polite"></p>`;
+}
+$('moving').addEventListener('click', async e => {
+  const tell = (id, t, no) => { $(id).textContent = t; $(id).classList.toggle('no', !!no); };
+  if (e.target.id === 'copy') { const box = $('mycode'); let ok = false; try { await navigator.clipboard.writeText(box.value); ok = true; } catch { box.focus(); box.setSelectionRange(0, box.value.length); try { ok = document.execCommand('copy'); } catch {} } tell('copied', ok ? 'Copied. Now paste it in your new copy.' : 'Could not copy by itself. Press and hold the code, then choose Copy.', !ok); }
+  if (e.target.id === 'bring') {
+    const raw = $('yourcode').value; if (!raw.trim()) return tell('brought', 'Paste your code in the box first.', true); const o = unpack(raw); if (!o) return tell('brought', 'That code is not complete. Copy the whole thing and try again.', true);
+    merge({ prog: o.prog, best: o.best, wiped }); wear(o.opt); opt.at = Date.now(); if (o.cur && !cur) cur = o.cur; L = null; if (back.set === 'play') back.set = 'home'; dress(); store(); music(); const n = PACKS.reduce((a, _, i) => a + tally(i), 0); moving(); tell('brought', `Done. You now have ${n} finished level${n === 1 ? '' : 's'} here.`); blip(440); $('brought').scrollIntoView({ block: 'nearest' });
+  }
+});
 const changed = () => { opt.at = Date.now(); dress(); store(); };
 $('opts').addEventListener('click', async e => {
   const d = e.target.closest('button')?.dataset; if (!d || d.go) return;
